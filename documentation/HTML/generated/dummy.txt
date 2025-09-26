@@ -1,0 +1,52 @@
+<LINK REL="stylesheet" HREF="..\static\styles.css">
+<HTML>
+<HEAD>
+<TITLE>Channel::get3DCustomRolloff</TITLE>
+</HEAD>
+<BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Firelight Technologies FMOD Ex</TD></TR>
+</TABLE>
+<H1>Channel::get3DCustomRolloff</H1>
+<P>
+Retrieves a pointer to the sound's current custom rolloff curve.&nbsp
+</P>
+<P class=blue><B>C++ Syntax</B></P>
+<PRE class=syntax><CODE><B>FMOD_RESULT Channel::get3DCustomRolloff(</B>
+<B>  FMOD_VECTOR **  </B><I>points</I><B>, </B>
+<B>  int *  </B><I>numpoints</I>
+<B>);</B>
+</CODE></PRE>
+<P class=blue><B>C Syntax</B></P>
+<PRE class=syntax><CODE><B>FMOD_RESULT FMOD_Channel_Get3DCustomRolloff(</B>
+<B>  FMOD_CHANNEL *  channel,
+</B><B>  FMOD_VECTOR **  </B><I>points</I><B>, </B>
+<B>  int *  </B><I>numpoints</I>
+<B>);</B>
+</CODE></PRE>
+<P class=blue><B>Parameters</B></P>
+<P class=dt><I>points</I></P>
+<P class=indent>Address of a variable to receive the pointer to the current custom rolloff point list.  Optional.  Specify 0 or NULL to ignore. </P>
+<P class=dt><I>numpoints</I></P>
+<P class=indent>Address of a variable to receive the number of points int he current custom rolloff point list.  Optional.  Specify 0 or NULL to ignore. </P>
+&nbsp;<P>
+<P class=blue><B>Return Values</B></P><P>
+If the function succeeds then the return value is <A HREF="fmod_result.html">FMOD_OK</A>.<BR>
+If the function fails then the return value will be one of the values defined in the <A HREF="fmod_result.html">FMOD_RESULT</A> enumeration.<BR>
+</P>
+&nbsp;<P>
+<P class=blue><B>Platforms Supported</B></P><P>
+Win32, Win64, Linux, Linux64, Macintosh, Xbox, Xbox360, PlayStation 2, GameCube, PlayStation Portable, PlayStation 3, Wii, Solaris
+<P>
+&nbsp;<P>
+<P class=blue><B>See Also</B>
+<UL type=disc>
+<LI><A HREF="FMOD_VECTOR.html">FMOD_VECTOR</A></LI>
+<LI><A HREF="FMOD_Channel_Set3DCustomRolloff.html">Channel::set3DCustomRolloff</A></LI>
+<LI><A HREF="FMOD_Sound_Set3DCustomRolloff.html">Sound::set3DCustomRolloff</A></LI>
+<LI><A HREF="FMOD_Sound_Get3DCustomRolloff.html">Sound::get3DCustomRolloff</A></LI>
+</UL>
+<P>
+<P>&nbsp;<P>&nbsp;<P align=center><font size=-2>Version 4.23.00 Built on Apr 23, 2009</font></P>&nbsp;<P>
+</HTML>

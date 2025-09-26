@@ -1,0 +1,183 @@
+<LINK REL="stylesheet" HREF="styles.css">
+<HTML>
+<HEAD>
+<TITLE>FMOD Designer API programmer's tutorial</TITLE>
+</HEAD>
+<BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Firelight Technologies FMOD Ex</TD></TR>
+</TABLE>
+
+<H1>FMOD DESIGNER API PROGRAMMER'S TUTORIAL</H1>
+
+<H2>Introduction.</H2>
+This section provides more technical information on how to use the FMOD designer API, and how resource allocation is handled to allow the programmer to account for performance and memory issues.<br>
+Just to provide some background information, the whole FMOD designer API sits on top of the low level FMOD API.  This means it contains an FMOD::System object and uses all of the low level functions of the FMOD api to achieve its functionality.<br>
+<br>
+<H2>Files should you receive from the sound designer.</H2>
+
+When the sound designer provides you with a project, they must provide you with the following files.<br>
+<br>
+<li>1 <b>.FEV</b> file.  An FEV file is the compiled sound designer project which you will load with <a href="..\generated\FMOD_EventSystem_Load.html">EventSystem::load</a>.
+<li>1 or more <b>.FSB</b> files.  These files are raw audio data.  They do not contain any event or sound designer data.
+<li>Optionally, a project report <b><i>project name</i>.txt</b>.  This is a file that describes the events to the programmer and any associated notes, along with the parameters for each event and their min/max values.
+<li>Other files are working files (such as .cache), do not ship these.
+<br>
+<br>
+<H2>The programmer must work with the sound designer to organize banks and event groups to conserve memory!</H2>
+Event groups should be used to control loading strategies, they are not just for aesthetic purposes, they are for loading purposes.<br>
+The branches of an event tree are what you use to load when in the game code.<br>
+See the "<b>Event tree group strategies and loading / memory allocation issues</b>" section below for very important issues related to loading and memory usage.<br>
+<br>
+<H2>Creating and initializing the EventSystem object.</H2>
+
+Here is a typical bit of initialization code that you would call at the start of your project.<br>
+<br>
+<PRE>
+FMOD::EventSystem *eventsystem = 0;
+
+result = FMOD::EventSystem_Create(&eventsystem);
+ERRCHECK(result);
+
+result = eventsystem->init(256, FMOD_INIT_NORMAL, 0);
+ERRCHECK(result);
+</PRE>
+<br>
+If you want to configure the lower level FMOD engine before initializing the event system (ie select sound card driver, set speaker mode etc), then call <a href="..\generated\FMOD_EventSystem_GetSystemObject.html">EventSystem::getSystemObject</a>.<br>
+<br>
+<PRE>
+FMOD::EventSystem *eventsystem = 0;
+FMOD::System *system = 0;
+
+result = FMOD::EventSystem_Create(&eventsystem);
+ERRCHECK(result);
+
+result = eventsystem->getSystemObject(&system);
+ERRCHECK(result);
+
+(..Use System API here from fmod.hpp..)
+
+result = eventsystem->init(256, FMOD_INIT_NORMAL, 0);
+ERRCHECK(result);
+</PRE>
+<br>
+<b>Do not create your own FMOD::System object</b> using <a href="..\generated\FMOD_System_Create.html">FMOD::System_Create</a>.<br>
+<br>
+This will cause 2 system objects to be active (the one you just created plus the one within the EventSystem), which means it will try to open the sound device twice.  It also means 2 software mixers would be spawned.  This is A Bad Thing.<br>
+<br>
+Also do not try to create multiple EventSystem objects.  If you want to load multiple projects, simply load them from the one EventSystem.<br>
+<br>
+<b>Important memory management issue for consoles (Xbox, Xbox 360, PlayStation2, GameCube, PlayaStation Portable, PlayStation 3):</b><br>
+<br>
+Memory management is a consideration that must be taken note of.  On certain machines the default memory allocation is inefficient (ie the page size is way too big on Xbox 360 meaning megabytes of lost memory), or certain FMOD features just wont work without a memory pool (ie Xbox must have one single block of contiguous memory for audio buffers, and on Xbox 360 XMA buffers MUST reside within memory allocated with XPhysicalAlloc, otherwise the system will crash).<br>
+<br>
+Before calling any fmod functions, first allocate a block of memory and pass it to FMOD.  From then on it will not allocate any more memory itself.
+<PRE>
+result = FMOD::Memory_Initialize(memblock, MEMSIZE, 0, 0, 0);
+ERRCHECK(result);
+</PRE>
+On Xbox 360 use XPhysicalAlloc.<br>
+<br>
+Note that is the memory FMOD uses for all audio data including wave data, unless it is a machine with dedicated sound ram such as PlayStation 2 and GameCube.<br>
+In general it is usually a good idea to start off with a large memory block, then use <a href="..\generated\FMOD_Memory_GetStats.html">FMOD::Memory_GetStats</a> to find out the maximum memory usage by FMOD during the progress of the game.<br>
+<a href="..\generated\FMOD_RESULT.html">FMOD_ERR_MEMORY</a> will be returned from FMOD functions if it runs out of memory.<br>
+<br>
+<br>
+<b>Virtual Voices.</b><br>
+The value you pass to <a href="..\generated\FMOD_EventSystem_Init.html">EventSystem::Init</a> for the number of 'channels' should be a high number resembling the highest number of voices you want to have playing at once (not audible! there is a difference).<br>
+<br>
+The hardware may only have 32 hardware voices, but this number can be 64, 128, 256 or 1000, because FMOD has a <a href="virtualvoices.html">Virtual Voice System</a>.<br>
+If you do not give this a high number, then voice stealing will take effect, and voices will drop out seemingly at random.<br>
+That is because new, more important sounds will be played, kicking out older voices.<br>
+<br>
+With a high enough number of virtual voices, no voices will be stolen, and FMOD will automatically swap voices in and out based on distance and priority.  See the <a href="virtualvoices.html">virtual voice tutorial</a> in the tutorial for more information on this.<br>
+
+<br>
+<br>
+
+
+
+
+<H2>Load the project.</H2>
+Load the FEV file with <a href="..\generated\FMOD_EventSystem_Load.html">EventSystem::load</a>.  This only allocates memory for the event tree structure.  It does not allocate memory for sample data / wave bank data or even the memory for the even instances, which are the things you use to play and control the events later in the code.<br>
+At this point the memory usage should be low and the memory allocated is for the low level software mixing engine and low level channel structures etc.<br>
+You can load multiple FEV files with this function into <b>EventProjects</b>.<br>
+<br>
+<br>
+<H2>Traversing the event tree and getting events.</H2>
+<img src = "events.png"></img><br>
+<br>
+To traverse a tree you start at the root by calling <a href="..\generated\FMOD_EventProject_GetGroup.html">EventProject::getGroup</a> or <a href="..\generated\FMOD_EventProject_GetGroupByIndex.html">EventProject::getGroupByIndex</a> by specifying an event group at the root of the tree (ie 'examples' in this case).<br>
+From there you can call <a href="..\generated\FMOD_EventGroup_GetGroup.html">EventGroup::getGroup</a> / <a href="..\generated\FMOD_EventGroup_GetGroupByIndex.html">EventGroup::getGroupByIndex</a> to enter subgroups within the tree.<br>
+A full path can be entered within the GetGroup function, so that you don't have to manually traverse it yourself one at a time.<br>
+Finally you get a handle to an event with <a href="..\generated\FMOD_EventGroup_GetEvent.html">EventGroup::getEvent</a> / <a href="..\generated\FMOD_EventGroup_GetEventByIndex.html">EventGroup::getEventByIndex</a>.<br>
+<br>
+These functions have loading (disk access) and memory allocation issues, which need to be considered in the next section.<br>
+<br>
+<br>
+
+
+
+
+
+<H2>Event tree group strategies and loading / memory allocation issues. (Important!)</H2>
+<b><u>Terminology.</u></b><br>
+<br>
+<b>event</b> - The leaf node in the tree.  The thing you will obtain a handle to so that you can play it (and update its parameters).<br>
+<b>event group</b> - 'Folders' that contain events and other event groups.  These are used for organizational and loading purposes.<br>
+<b>wave banks</b> - The .FSB files to be loaded. When memory allocation occurs for these, it means allocation for the raw PCM or compressed audio data.<br>
+<b>event instance memory</b> - Memory required to play the event(s).  If an event has a 'max playbacks' value set in the designer tool, FMOD will allocate memory for that many instances, so that they can play simultaneously. Generally the memory footprint for this is small unless the sound designer has specified memory intensive DSP effects such as reverb, echo, chorus or flange.  Other types of DSP effects generally do not allocate any memory (IIR effects such as lowpass filter, distortion).<br>
+<br>
+<b><u>Organization of event hierarchy and banks.</u></b><br>
+<br>
+The event tree should be set up by grouping events into logical groups that will be loaded or used together, for example levels in a game, and common data.<br>
+The reason for this is that you can load an entire branch's audio data with <a href="..\generated\FMOD_EventGroup_LoadEventData.html">EventGroup::loadEventData</a>.
+This data in particular is the (usually) larger <b>wave bank data</b>.  This means it will load the waves from the <b>FSB files</b> referenced by the events in the tree.  If it has already loaded sounds from the same FSB referenced from another event group, it will of course not try to re-load them.<br>
+<br>
+<b>Note:</b>  Sounds are either loaded selectively from an FSB, meaning you can pretty much put every sound into 1 wavebank, or you, as a programmer may prefer to preload a whole wavebank at once (ie <a href="..\generated\FMOD_EventSystem_preloadFSB.html">EventSystem::preloadFSB</a>) which means you may want to split waves into logical wavebank groups.<br>
+<br>
+<b><u>Loading / Allocation overview:</u></b>
+<li><a href="..\generated\FMOD_EventSystem_Load.html">EventSystem::load</a> loads the FEV file, and only allocates a small amount of memory to hold the <b>event tree structure</b>.
+<br>
+<br>
+<li><a href="..\generated\FMOD_EventGroup_LoadEventData.html">EventGroup::loadEventData</a> loads all of the waves from the FSB files, necessary for the <b>specified group and its subgroups</b>.  This function is recursive and traverses all subgroups.
+<li>If you do not call <a href="..\generated\FMOD_EventGroup_LoadEventData.html">EventGroup::loadEventData</a>, FMOD loads the event's wave data, when it needs to when you call <a href="..\generated\FMOD_EventGroup_GetEvent.html">EventGroup::getEvent</a> / <a href="..\generated\FMOD_EventGroup_GetEventByIndex.html">EventGroup::getEventByIndex</a>.  If you do call <a href="..\generated\FMOD_EventGroup_LoadEventData.html">EventGroup::loadEventData</a> this won't happen.  Calling the getevent function without loading the data first will mean a stall occurs as it loads.  This is usually undesirable.
+<br>
+<br>
+<li><a href="..\generated\FMOD_EventSystem_GetGroup.html">EventSystem::getGroup</a> / <a href="..\generated\FMOD_EventGroup_GetGroup.html">EventGroup::getGroup</a> / <a href="..\generated\FMOD_EventGroup_GetGroupByIndex.html">EventGroup::getGroupByIndex</a> allocate the <b>event instance memory</b> (including any DSP effect allocations) for the events in that group only, <a href="..\generated\FMOD_EVENT_MODE.html">EVENT_CACHEEVENTS</a> flag is used</b>.  This function is not recursive and does <b>NOT</b> traverse into subgroups.
+<li>If <b>cachevents = false</b> when getting a group, then FMOD will simply allocate the memory for the <b>event</b> when you try to get it.  This means <a href="..\generated\FMOD_EventGroup_GetEvent.html">EventGroup::getEvent</a> / <a href="..\generated\FMOD_EventGroup_GetEventByIndex.html">EventGroup::getEventByIndex</a> does the allocation.
+<li><a href="..\generated\FMOD_EventGroup_FreeEventData.html">EventGroup::freeEventData</a> unloads any wave data <b>AND</b> frees event instance memory for that group and all groups below it.   This function is recursive and <b>DOES</b> traverse into subgroups.
+<br>
+<br>
+<li><a href="..\generated\FMOD_EventGroup_GetEvent.html">EventGroup::getEvent</a> / <a href="..\generated\FMOD_EventGroup_GetEventByIndex.html">EventGroup::getEventByIndex</a> will not do any disk access if <a href="..\generated\FMOD_EventGroup_LoadEventData.html">EventGroup::loadEventData</a> was called, or allocate any memory if you have precached it with a <b>GetGroup</b> function with <b>cacheevents = true</b>.
+<br>
+<br>
+<b><u>Just remember these things:</u></b><br>
+1. Load your data at the loading phase of the game, with <a href="..\generated\FMOD_EventGroup_LoadEventData.html">EventGroup::loadEventData</a> from the root of a tree, generally for <b>static banks</b>.<br>
+2. Be selective when it comes to events using <b>streaming banks</b> that are in groups.  If you only wanted 1 stream to play out of 10 in a group (ie all the tracks in your music group), then don't call <a href="..\generated\FMOD_EventGroup_LoadEventData.html">EventGroup::loadEventData</a> on the group, just call <a href="..\generated\FMOD_EventGroup_GetEvent.html">EventGroup::getEvent</a> / <a href="..\generated\FMOD_EventGroup_GetEventByIndex.html">EventGroup::getEventByIndex</a> without having called <a href="..\generated\FMOD_EventGroup_LoadEventData.html">EventGroup::loadEventData</a> on the group, or using <b>cacheevents = true</b> on a <b>GetGroup</b> function.<br>
+3. <a href="..\generated\FMOD_EventGroup_FreeEventData.html">EventGroup::freeEventData</a> frees all memory related to a group and its children, including <b>wave bank</b> data and the <b>event instance memory</b>.  If you call this then it will have to re-load and reallocate the data if you try to use that group again.<br>
+<br>
+<br>
+
+
+
+<H2>FMOD event system CPU usage.</H2>
+Now that the programmer has less control over the content of audio in the title, it may be easier to accidentally use more CPU than desired.<br>
+It is generally easy to find out FMOD cpu usage by using the low level functionality of FMOD with <a href="..\generated\FMOD_EventSystem_GetSystemObject.html">EventSystem::getSystemObject</a> and <a href="..\generated\FMOD_System_GetCPUUsage.html">System::getCPUUsage</a>.
+If the sound designer is using too many DSP effects, then the 'dsp' value will be high.<br>
+<br>
+By default FMOD Designer puts all sounds in hardware, unless there is a DSP effect applied to the event.  If there is then FMOD will load it into main ram, and mix the event on the CPU instead of in the audio chip.<br>
+<br>
+Note all FMOD DSP effects are gradually being optimized using whatever SIMD capabilities are available on the machine.  If an effect seems slower than it should be, it may possibly not be optimized, and request through support@fmod.org to have it done.<br>
+There are 12 effects and 11 platforms to optimize, which means 132 routines have to be optimized, and they also have to be optimized for mono/stereo and multichannel purposes so that is 396 loops to write, so as you can see the most important effects and platforms will be targeted first as we make our way through them.<br>
+
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+</BODY>
+</HTML>

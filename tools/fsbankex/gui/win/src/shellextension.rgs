@@ -1,0 +1,11 @@
+HKCR
+{
+	NoRemove AppID
+	{
+		'%APPID%' = s 'FSBankShellExtension64'
+		'shellextension64.DLL'
+		{
+			val AppID = s '%APPID%'
+		}
+	}
+}

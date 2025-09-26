@@ -1,0 +1,87 @@
+<LINK REL="stylesheet" HREF="styles.css">
+<HTML>
+<HEAD>
+<TITLE>Channel management and virtual voices.</TITLE>
+</HEAD>
+<BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Firelight Technologies FMOD Ex</TD></TR>
+</TABLE>
+
+<H1>CHANNEL MANAGEMENT AND VIRTUAL VOICES.</H1>
+
+<h2>Introduction</h2>
+	FMOD Ex now includes an efficient virtual voice management system.  This tutorial will explain how it works and what is the advantage of using virtual voices.
+
+<h2>What are virtual voices?</h2>
+	What is a virtual voice and how is this different to a hardware or software voice?<br>
+	<br>
+	<img src = "virtualvoices.gif"></img><br>
+	<br>
+	Notice this screenshot of the FMOD Ex virtual voices example.  It is playing 50 sounds at once, but only 10 are audible.<br>
+	On limited sound hardware, which generally only has 32 to 64 voices, it can be challenging to manage your whole game's audio voice allocation when you want to have hundreds or even thousands of sounds playing at once in world (for example in a dungeon there might be 200 torches burning on walls in various places all playing a crackling burn noise).<br>
+	<br>
+	FMOD Ex now allows the user to play as many sounds as they require, and will automatically allocate the limited number of hardware or software voices to the most important sounds to the listener.<br>
+	This could mean in as in the above example, in a 3D world the 10 closest sounds are audible and the rest become 'virtual'.<br>
+	Notice in the above screenshot red sounds are audible, and the blue sounds are inaudible and 'virtual'.  According to the user though, there are actually 50 sounds playing at once.<br>
+	<br>
+	'Virtual' voices are not allocated to a hardware or software voice, and are usually the least important sounds to the listener.  These are 'emulated' voices.<br>
+	They will update their play cursors and seem to be playing like a normal sound, but will not be audible.
+	<br>
+	As the user moves around the world, or a 'virtual' voice suddenly becomes more important than one that is actually audible, FMOD's virtual voice manager will swap the two voices, and the sound that was previously virtual will now become audible at its correct position in time.<br>
+	<br>
+	A voice can be queried if it is virtual or not by using the <a href="..\generated\FMOD_Channel_IsVirtual.html">Channel::isVirtual</a> function.  This is usually only for informational purposes.
+
+<h2>What if some sounds are more important than others?</h2>
+	First we will take the case of 2D sounds that are all playing at the same volume.  How do you make sure one sound stays audible and the others possibly become virtual if too many sounds are playing?<br>
+	The answer is to use the <a href="..\generated\FMOD_Channel_SetPriority.html">Channel::setPriority</a> or <a href="..\generated\FMOD_Sound_SetDefaults.html">Sound::setDefaults</a> function.<br>
+	<br>
+	By making one sound have a higher priority than another, it will be given priority to be audible while its competitor will be swapped out and become virtual. <br>
+	For example if there were 10 sounds playing and only 10 real voices, and an 11th voice wants to be played.  If the new sound has a higher priority than the voices playing, it will be played as audible and one of the original 10 will become virtual, because the new sound is more important.<br>
+	Important sounds should have higher priority and it is up to the user to decide if some sounds should be more important than others.  An example of an important sound might be a 2D menu or GUI sound or beep that needs to be heard above all other sounds.<br>
+	<br>
+	Volume of a sound is a secondary determining factor between sounds of equal priority.  If a group of sounds have the same priority, the loudest sound will be the most important.  In a 3d world this usually means the closest sounds will be more important and the further away sounds, or the quieter sounds will be less important and will possibly become virtual.<br>
+
+<h2>What if I run out of virtual voices?</h2>
+	If you try to play more sounds than there are virtual voices, then FMOD Ex channel manager will try to find the least important sound and replace it with the new sound.  This means the channel that has been replaced will stop and become invalid.<br>
+	<br>
+	If a channel handle that has been kicked out by a new channel becomes invalid, any commands that are used on that channel handle will return <a href="..\generated\FMOD_RESULT.html">FMOD_ERR_INVALID_HANDLE</a>.<br>
+
+<h2>How do I set the number of real voices and virtual voices?</h2>
+	To set the number of virtual voices FMOD Ex will use, call <a href="..\generated\FMOD_System_Init.html">System::init</a> with the number of virtual voices specified in the maxchannels parameter.<br>
+	<br>
+	For hardware voices, generally you don't set the number of these available on a sound device, such as on a console or sound card.  Usually you are provided with a number of hardware channels to use.  For example, PlayStation 2 always has 48 hardware voices.<br>
+	On a sound card, this is variable depending on the manufacturer.  You can find out the number of available hardware channels with <a href="..\generated\FMOD_System_GetHardwareChannels.html">System::getHardwareChannels</a>.<br>
+	If you want to limit the number of hardware channels below its capacity, you can use <a href="..\generated\FMOD_System_SetHardwareChannels.html">System::setHardwareChannels</a>.<br>
+	This type of voice is used if the sound is created with <a href="..\generated\FMOD_MODE.html">FMOD_HARDWARE</a> flag.<br>
+	<br>
+	To set the number of software mixed channels available, use <a href="..\generated\FMOD_System_SetSoftwareChannels.html">System::setSoftwareChannels</a>.  You can set this to 0 if you don't want any software mixed voices.<br>
+	This type of voice is used if the sound is created with <a href="..\generated\FMOD_MODE.html">FMOD_SOFTWARE</a> flag.<br>
+
+<h2>How many virtual voices should I set?</h2>
+	How many sounds are you trying to play at once without losing control of the channel handles?<br>
+	This figure is up to you, but remember that more channels = more CPU and memory usage.<br>
+	<br>
+	If you have 32 real hardware or software channels available to you and don't want to play more than this at once, then you might only need 32 virtual voices.  This will mean a 1 to 1 relationship between real voices and virtual voices and sounds will never become emulated and be swapped out.  Instead if you play more than the specified amount of channels, it will 'kick out' other lower priority channels.<br>
+	<br>
+	If you have 32 real hardware or software channels available and you want to be able to safely play 100 at once, or 1000 at once, then set it to 100 or 1000 at once.  Figures around the 1000 mark playing at once might start to show non negligible amounts of CPU and memory usage so be wary of this.  Use <a href="..\generated\FMOD_System_GetCPUUsage.html">System::getCPUUsage</a> and <a href="..\generated\FMOD_Memory_GetStats.html">FMOD::Memory_GetStats</a> to determine this.<br>
+
+<h2>Can I make silent sounds go virtual?</h2>
+	Yes.  To do this enable the <a href="..\generated\FMOD_INITFLAGS.html">FMOD_INIT_VOL0_BECOMES_VIRTUAL</a> flag in <a href="..\generated\FMOD_System_Init.html">System::init</a>.<br>
+	<br>
+	To configure this even further, you can change it from volume 0, to a higher volume, between 0 and 1.  For example if you set the level for voices to go virtual at 0.1, everything below this audibility would go virtual.  Warning if this is set too high, sounds may appear to 'cut out' before they are silent.<br>
+	Use <a href="..\generated\FMOD_System_SetAdvancedSettings.html">System::setAdvancedSettings</a>, and the 'vol0virtualvol' member of <a href="..\generated\FMOD_ADVANCEDSETTINGS.html">FMOD_ADVANCEDSETTINGS</a>.<br>
+
+<h2>How do I tell if a Channel is virtual or not?</h2>
+	See <a href="..\generated\FMOD_Channel_IsVirtual.html">Channel::isVirtual</a><br>
+
+<h2>What if I don't like the sound of a voice going from virtual to real and playing half way through the sound, or near the end of the sound? (sounds like a bug!)</h2>
+	You can either use Sound or Channel priorities to stop it going virtual in the first place, or you have the option to have a voice start a from the beginning instead of half way through, by using the <a href="..\generated\FMOD_MODE.html">FMOD_VIRTUAL_PLAYFROMSTART</a> flag with <a href="..\generated\FMOD_System_CreateSound.html">System::createSound</a>, <a href="..\generated\FMOD_System_CreateStream.html">System::createStream</a>, <a href="..\generated\FMOD_Sound_SetMode.html">Sound::setMode</a> or <a href="..\generated\FMOD_Channel_SetMode.html">Channel::setMode</a>.<br>
+	As described above, only the quietest, least important sounds should be swapping in and out, so you shouldn't notice sounds 'swapping in', but if you have a low number of real voices, and they are all loud, then this behaviour could become more noticable and may sound bad.<br>
+	Another option is to simply call <a href="..\generated\FMOD_Channel_IsVirtual.html">Channel::isVirtual</a> and stop the sound, but don't do this until after a <a href="..\generated\FMOD_System_Update.html">System::update</a>!  After playsound, the virtual voice sorting needs to be done in <a href="..\generated\FMOD_System_Update.html">System::update</a> to process what is really virtual and what isn't.<br>
+
+<P>
+&nbsp;<P>
+</BODY>
+</HTML>

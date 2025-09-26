@@ -1,0 +1,388 @@
+material Sandbox/Ground
+{
+	technique
+	{
+		pass
+		{
+            texture_unit
+            {
+                texture checkerboard.png
+            }
+		}
+	}
+}
+
+
+material Sandbox/Skybox
+{
+	technique
+	{
+		pass
+		{
+			lighting off
+			depth_write off
+
+			texture_unit
+			{
+
+				cubic_texture fmod_background.png fmod_background.png fmod_background.png fmod_background.png fmod_background.png fmod_background.png separateUV
+				tex_address_mode clamp
+			}
+		}
+	}
+}
+
+
+material Sandbox/Green
+{
+	technique
+	{
+		pass
+		{
+            diffuse  0.000000 1.000000 0.000000
+            ambient  0.000000 1.000000 0.000000
+		}
+	}
+}
+
+
+material Sandbox/Red
+{
+	technique
+	{
+		pass
+		{
+            diffuse  1.000000 0.000000 0.000000
+            ambient  1.000000 0.000000 0.000000
+		}
+	}
+}
+
+
+material Sandbox/YellowWire
+{
+	technique
+	{
+		pass
+		{
+            ambient 1.000000 1.000000 0.000000 0.150000
+            diffuse 1.000000 1.000000 0.000000 0.150000      
+
+            cull_hardware none
+            cull_software none
+            polygon_mode wireframe
+            scene_blend src_alpha one
+            depth_write off
+            max_lights 0
+		}
+	}
+}
+
+
+
+material Sandbox/Playing
+{
+	technique
+	{
+		pass
+		{
+            diffuse  0.800000 0.800000 4.000000
+            ambient  0.150000 0.150000 0.600000
+		}
+	}
+}
+
+material Sandbox/PlayingNoChannels
+{
+	technique
+	{
+		pass
+		{
+            diffuse  1.000000 1.000000 1.000000
+            ambient  0.300000 0.300000 0.300000
+		}
+	}
+}
+
+material Sandbox/Waiting
+{
+	technique
+	{
+		pass
+		{
+            ambient 0.000000 0.000000 0.800000
+            diffuse 0.150000 0.150000 0.600000          
+		}
+	}
+}
+
+material Sandbox/Stopped
+{
+	technique
+	{
+		pass
+		{
+            ambient 0.010000 0.010000 0.010000
+            diffuse 0.200000 0.200000 0.200000        
+		}
+	}
+}
+
+
+
+material Sandbox/Path
+{
+	technique
+	{
+		pass
+		{
+            diffuse  0.500000 0.500000 0.600000 0.900000
+            ambient  0.500000 0.500000 0.600000 0.900000
+            scene_blend src_alpha one
+            depth_write off 
+		}
+	}
+}
+
+
+material Sandbox/SolidRed
+{
+	technique
+	{
+		pass
+		{
+            cull_hardware none
+            cull_software none
+            lighting off
+            depth_func always_pass  
+		}
+
+		pass
+		{
+            cull_hardware none
+            cull_software none
+            depth_func always_pass  
+            emissive 1.000000 0.000000 0.000000 0.9000000
+            scene_blend src_alpha one_minus_src_alpha
+		}
+	}
+}
+
+
+material Sandbox/SolidGreen
+{
+	technique
+	{
+		pass
+		{
+            cull_hardware none
+            cull_software none
+            lighting off
+            depth_func always_pass 
+		}
+
+		pass
+		{
+            cull_hardware none
+            cull_software none
+            depth_func always_pass  
+            emissive 0.000000 1.000000 0.000000 0.900000
+            scene_blend src_alpha one_minus_src_alpha
+		}
+	}
+}
+
+
+material Sandbox/SolidBlue
+{
+	technique
+	{
+		pass
+		{
+            cull_hardware none
+            cull_software none
+            lighting off
+            depth_func always_pass 
+		}
+
+		pass
+		{
+            cull_hardware none
+            cull_software none
+            depth_func always_pass 
+            emissive 0.000000 0.000000 1.000000 0.900000
+            scene_blend src_alpha one_minus_src_alpha
+		}
+	}
+}
+
+material Sandbox/SolidYellow
+{
+	technique
+	{
+		pass
+		{
+            cull_hardware none
+            cull_software none
+            lighting off
+            depth_func always_pass  
+		}
+
+		pass
+		{
+            cull_hardware none
+            cull_software none
+            depth_func always_pass  
+            emissive 1.000000 1.000000 0.000000 0.900000
+            scene_blend src_alpha one_minus_src_alpha
+		}
+	}
+}
+
+material Sandbox/TransparentLightBlue
+{
+	technique
+	{
+		pass
+		{
+            ambient 0.450000 0.450000 0.950000 0.250000
+            diffuse 0.450000 0.450000 0.950000 0.250000
+
+            cull_hardware none
+            cull_software none
+            polygon_mode wireframe
+            scene_blend src_alpha one
+            depth_write off
+		}
+
+		pass
+		{
+            ambient 0.450000 0.450000 0.950000 0.250000
+            diffuse 0.450000 0.450000 0.950000 0.250000
+   
+            cull_hardware none
+            cull_software none
+            scene_blend src_alpha one
+            depth_write off
+		}
+	}
+}
+
+material Sandbox/TransparentDarkBlue
+{
+	technique
+	{
+		pass
+		{
+            ambient 0.130000 0.130000 0.250000 0.950000
+            diffuse 0.130000 0.130000 0.250000 0.950000            
+
+            cull_hardware none
+            cull_software none
+            polygon_mode wireframe
+            scene_blend src_alpha one
+            depth_write off
+		}
+
+		pass
+		{
+            ambient 0.130000 0.130000 0.250000 0.950000
+            diffuse 0.130000 0.130000 0.250000 0.950000      
+
+            cull_hardware none
+            cull_software none
+            scene_blend src_alpha one
+            depth_write off
+		}
+	}
+}
+
+material Sandbox/OverlayMaterial
+{ 
+	technique
+	{
+		pass
+		{
+            //ambient 0.500000 0.500000 0.500000
+            //scene_blend alpha_blend
+            
+            texture_unit
+            {
+                //texture overlay_texture.png
+            }
+		}
+	}
+} 
+
+
+// For Speaker Mesh
+material Ring Inner
+{
+	receive_shadows on
+	technique
+	{
+		pass
+		{
+			ambient 0.500000 0.500000 0.500000 1.000000
+			diffuse 0.640000 0.640000 0.640000 1.000000
+			specular 1.000000 1.000000 1.000000 1.000000 12.500000
+			emissive 0.000000 0.000000 0.000000 1.000000
+		}
+	}
+}
+material Shell
+{
+	receive_shadows on
+	technique
+	{
+		pass
+		{
+			ambient 0.500000 0.500000 0.500000 1.000000
+			diffuse 0.800000 0.800000 0.800000 1.000000
+			specular 0.000000 0.000000 0.000000 1.000000 12.500000
+			emissive 0.000000 0.000000 0.000000 1.000000
+		}
+	}
+}
+material Cone
+{
+	receive_shadows on
+	technique
+	{
+		pass
+		{
+			ambient 0.500000 0.500000 0.500000 1.000000
+			diffuse 0.304870 0.304870 0.304870 1.000000
+			specular 0.000000 0.000000 0.000000 1.000000 12.500000
+			emissive 0.000000 0.000000 0.000000 1.000000
+		}
+	}
+}
+material Ring Outer
+{
+	receive_shadows on
+	technique
+	{
+		pass
+		{
+			ambient 0.500000 0.500000 0.500000 1.000000
+			diffuse 0.225781 0.225781 0.225781 1.000000
+			specular 1.000000 1.000000 1.000000 1.000000 12.500000
+			emissive 0.000000 0.000000 0.000000 1.000000
+		}
+	}
+}
+material Centre
+{
+	receive_shadows on
+	technique
+	{
+		pass
+		{
+			ambient 0.500000 0.500000 0.500000 1.000000
+			diffuse 0.244980 0.244980 0.244980 1.000000
+			specular 0.000000 0.000000 0.000000 1.000000 12.500000
+			emissive 0.000000 0.000000 0.000000 1.000000
+		}
+	}
+}

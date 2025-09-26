@@ -1,0 +1,9 @@
+; shellextension.def : Declares the module parameters.
+
+LIBRARY      "shellextension.DLL"
+
+EXPORTS
+	DllCanUnloadNow		PRIVATE
+	DllGetClassObject	PRIVATE
+	DllRegisterServer	PRIVATE
+	DllUnregisterServer	PRIVATE

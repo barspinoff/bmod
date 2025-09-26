@@ -1,0 +1,1 @@
+// Note: Contents relocated to fmod_eventlayer.cpp to fix mysterious linker errors for Wii-U

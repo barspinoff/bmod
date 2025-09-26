@@ -1,0 +1,15 @@
+// The name of the overlay comes first
+Sandbox/FullScreenFader
+{
+    zorder 200
+
+    container Panel(MyOverlayElements/TestPanel)
+    {
+        left 0
+        top 0
+        width 1
+        height 1 
+        
+        //material Sandbox/OverlayMaterial
+    }
+}   

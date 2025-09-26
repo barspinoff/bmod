@@ -1,0 +1,137 @@
+<LINK REL="stylesheet" href="styles.css">
+<HTML>
+<HEAD>
+<TITLE>FMOD_NONBLOCKING Tutorial</TITLE>
+</HEAD>
+<BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Firelight Technologies FMOD Ex</TD></TR>
+</TABLE>
+
+<H1>FMOD_NONBLOCKING flag and asynchronously loading data</H1>
+
+<H2>Introduction</H2>
+<a href="..\generated\FMOD_MODE.html">FMOD_NONBLOCKING</a> flag is used so that sounds can be loaded without affecting the framerate of the application.<br>
+Normally loading operations can take a large or significant amount of time, but with this feature, sounds can be loaded in the background without the application skipping a beat.
+
+<h2>Creating the sound.</h2>
+Simply create the sound as you normally would but add the <a href="..\generated\FMOD_MODE.html">FMOD_NONBLOCKING</a> flag.<br>
+<PRE>
+FMOD::Sound *sound;
+result = system->createStream("../media/wave.mp3", FMOD_NONBLOCKING, 0, &sound); <b>// Creates a handle to a stream then commands the FMOD Async loader to open the stream in the background.</b>
+ERRCHECK(result);
+</PRE>
+
+Now the sound will open in the background, and you will get a handle to the sound immediately.  You cannot do anything with this sound handle except call <a href="..\generated\FMOD_Sound_GetOpenState.html">Sound::getOpenState</a>.  Any other attempts to use this sound handle will result in the function returning <a href="..\generated\FMOD_RESULT.html">FMOD_ERR_NOTREADY</a>.
+
+<h2>Getting a callback when the sound loads.</h2>
+When the sound loads or the stream opens, you can specify a callback using the nonblockcallback member of the <a href="..\generated\FMOD_CREATESOUNDEXINFO.html">FMOD_CREATESOUNDEXINFO</a> structure that is called when the operation is completed.<br>
+Firstly the callback definition.<br>
+
+<PRE>
+FMOD_RESULT F_CALLBACK nonblockcallback(FMOD_SOUND *sound, FMOD_RESULT result)
+{
+    FMOD::Sound *snd = (FMOD::Sound *)sound;
+
+    printf("Sound loaded! (%d) %s\n", result, FMOD_ErrorString(result)); 
+
+    return FMOD_OK;
+}
+</PRE>
+
+And then the createSound call.
+
+<PRE>
+FMOD_RESULT result;
+FMOD::Sound *sound;
+FMOD_CREATESOUNDEXINFO exinfo;
+
+memset(&exinfo, 0, sizeof(FMOD_CREATESOUNDEXINFO));
+exinfo.cbsize = sizeof(FMOD_CREATESOUNDEXINFO);
+exinfo.nonblockcallback = nonblockcallback;
+
+result = system->createStream("../media/wave.mp3", FMOD_NONBLOCKING, &exinfo, &sound);
+ERRCHECK(result);
+</PRE>
+
+<h2>Waiting for the sound to be ready and using it.</h2>
+
+As mentioned, you will have to call <a href="..\generated\FMOD_Sound_GetOpenState.html">Sound::getOpenState</a> to wait for the sound to load in the background.   You could do this, or just continually try to call the function you want to call (ie <a href="..\generated\FMOD_System_PlaySound.html">System::playSound</a>) until it succeeds.<br>
+Here is an example of polling the sound until it is ready, then playing it.<br>
+<PRE>
+FMOD_RESULT result;
+FMOD::Sound *sound;
+result = system->createStream("../media/wave.mp3", FMOD_NONBLOCKING, 0, &sound); <b>// Creates a handle to a stream then commands the FMOD Async loader to open the stream in the background.</b>
+ERRCHECK(result);
+
+do
+{
+	FMOD_OPENSTATE state;
+
+	result = tmpsnd->getOpenState(&state, 0, 0);
+	ERRCHECK(result);
+	
+	if (state == FMOD_OPENSTATE_READY && !channel)
+	{
+		result = system->playSound(FMOD_CHANNEL_FREE, sound, false, &channel);
+		ERRCHECK(result);
+	}
+
+	GameCode();
+} while (1)
+</PRE>
+
+or
+
+<PRE>
+do
+{
+	if (!channel)
+	{
+		result = system->playSound(FMOD_CHANNEL_FREE, sound, false, &channel);
+		if (result != FMOD_ERR_NOTREADY)
+		{
+			ERRCHECK(result);
+		}
+	}
+
+	GameCode();
+} while (1)
+</PRE>
+
+The second loop will simply retry playsound until it succeeds.
+
+<h2>Creating the sound as a streamed FSB file.</h2>
+An FSB file will have subsounds in it, so if you open it as a stream, you may not want FMOD seeking to the first subsound and wasting time.  You can use the initialsubsound member of the <a href="..\generated\FMOD_CREATESOUNDEXINFO.html">FMOD_CREATESOUNDEXINFO</a> structure to make the non-blocking open seek to the subsound of your choice.<br>
+<PRE>
+FMOD_RESULT result;
+FMOD::Sound *sound;
+FMOD_CREATESOUNDEXINFO exinfo;
+
+memset(&exinfo, 0, sizeof(FMOD_CREATESOUNDEXINFO));
+exinfo.cbsize = sizeof(FMOD_CREATESOUNDEXINFO);
+exinfo.initialsubsound = 1;
+
+result = system->createStream("../media/sounds.fsb", FMOD_NONBLOCKING, &exinfo, &sound);
+ERRCHECK(result);
+</PRE>
+Then get the subsound you wanted with <a href="..\generated\FMOD_Sound_GetSubSound.html">Sound::getSubSound</a>.<br>
+
+<h2>Getting a subsound.</h2>
+
+<a href="..\generated\FMOD_Sound_GetSubSound.html">Sound::getSubSound</a> is a free function call normally, all it does is return a pointer to the subsound, whether it be a sample or a stream.  It does not execute any special code besides this.<br>
+What it would cause if it was a blocking stream though, is <a href="..\generated\FMOD_System_PlaySound.html">System::playSound</a> stalling several milliseconds or more while it seeks and reflushes the stream buffer.  Time taken can depend on the file format and media.<br>
+<br>
+If the parent sound was opened using <a href="..\generated\FMOD_MODE.html">FMOD_NONBLOCKING</a>, then it will set the <b>subsound</b> to be <a href="..\generated\FMOD_OPENSTATE.html">FMOD_OPENSTATE_SEEKING</a> and it will become not ready again until the seek and stream buffer flush has completed.<br>
+When the stream is ready and <a href="..\generated\FMOD_System_PlaySound.html">System::playSound</a> is called, then the playsound will not stall and will execute immediately because the stream has been flushed.<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+
+<P>
+&nbsp;<P>
+</BODY>
+</HTML>

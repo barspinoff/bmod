@@ -1,0 +1,7 @@
+<RCC>
+    <qresource prefix="/Profiler" >
+        <file>icon-options-down.png</file>
+        <file>icon-options-up.png</file>
+        <file>node-faceplate.png</file>
+    </qresource>
+</RCC>

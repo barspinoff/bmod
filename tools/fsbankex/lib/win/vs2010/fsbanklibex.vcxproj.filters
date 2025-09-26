@@ -1,0 +1,293 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="dsp">
+      <UniqueIdentifier>{d00fe7cf-7aff-41f4-92a5-3fd00990d49f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="encoders">
+      <UniqueIdentifier>{b3581ea3-84c1-4e41-a766-5df7529d6de8}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="encoders\external">
+      <UniqueIdentifier>{b3ce6f42-a7c2-47c0-a07e-36035ebcf0f1}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="encoders\external\imaadpcm">
+      <UniqueIdentifier>{505f9e07-b601-40e6-8d0d-096cc78171a4}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="encoders\external\mp3">
+      <UniqueIdentifier>{86b8df16-594a-444c-8698-f7ddb5f88cb8}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="encoders\external\mp2">
+      <UniqueIdentifier>{8a8f23b1-2c3b-492a-95a8-17dd8b4b1ebe}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="encoders\external\xma">
+      <UniqueIdentifier>{bb4553dc-26ee-4586-8fb7-bed8a690432f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="encoders\external\vag">
+      <UniqueIdentifier>{fbc10dfc-905b-42a2-9be9-65aa5d2736e7}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="encoders\external\hevag">
+      <UniqueIdentifier>{78ad3e49-b722-4296-98d4-2978abacf7b4}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="fmod">
+      <UniqueIdentifier>{03bd67fb-95de-4ec4-9383-6977906f008d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="fmod\kernel">
+      <UniqueIdentifier>{eaa90ff9-3b86-4cf6-bf97-2623d98cc9b3}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="fmod\kernel\dlmalloc">
+      <UniqueIdentifier>{c0c6acea-d33d-4ba9-a7cf-53c14882f303}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="encoders\external\at9">
+      <UniqueIdentifier>{e717a1a5-1632-4917-a6d8-452b3c7598cc}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="encoders\external\xwma">
+      <UniqueIdentifier>{80d6d88c-240e-403e-b6b2-0d7301376e67}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="fmod\platform">
+      <UniqueIdentifier>{4c73e8fb-af3d-433e-8625-380d69abff23}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="..\..\src\fsbank_dsp_convert.cpp">
+      <Filter>dsp</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\fsbank_dsp_lowpass.cpp">
+      <Filter>dsp</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\fsbank_dsp_resampler.cpp">
+      <Filter>dsp</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\fsbank_encoder.cpp">
+      <Filter>encoders</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\fsbank_encoder_celt.cpp">
+      <Filter>encoders</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\fsbank_encoder_gcadpcm.cpp">
+      <Filter>encoders</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\fsbank_encoder_hevag.cpp">
+      <Filter>encoders</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\fsbank_encoder_imaadpcm.cpp">
+      <Filter>encoders</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\fsbank_encoder_mpeg.cpp">
+      <Filter>encoders</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\fsbank_encoder_mpeg_layer2.cpp">
+      <Filter>encoders</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\fsbank_encoder_mpeg_layer3.cpp">
+      <Filter>encoders</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\fsbank_encoder_pcm.cpp">
+      <Filter>encoders</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\fsbank_encoder_vag.cpp">
+      <Filter>encoders</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\fsbank_encoder_xma.cpp">
+      <Filter>encoders</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\lib\imaadpcm\src\imaadpcm.cpp">
+      <Filter>encoders\external\imaadpcm</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\..\src\fmod_dsp_resampler_spline.cpp">
+      <Filter>fmod</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\..\src\fmod_globals.cpp">
+      <Filter>fmod</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\..\win\src\fmod_os_misc.cpp">
+      <Filter>fmod\platform</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\..\win\src\MeteredSection.cpp">
+      <Filter>fmod\platform</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\..\src\fmod_debug.cpp">
+      <Filter>fmod\kernel</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\..\src\fmod_memory.cpp">
+      <Filter>fmod\kernel</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\..\src\fmod_string.cpp">
+      <Filter>fmod\kernel</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\..\src\fmod_stringw.cpp">
+      <Filter>fmod\kernel</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\..\src\fmod_thread.cpp">
+      <Filter>fmod\kernel</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\..\lib\dlmalloc\dlmalloc.cpp">
+      <Filter>fmod\kernel\dlmalloc</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\fsbank.cpp" />
+    <ClCompile Include="..\..\src\fsbank_analyser.cpp" />
+    <ClCompile Include="..\..\src\fsbank_cache.cpp" />
+    <ClCompile Include="..\..\src\fsbank_decoder.cpp" />
+    <ClCompile Include="..\..\src\fsbank_dispatcher.cpp" />
+    <ClCompile Include="..\..\src\fsbank_dispatchjob.cpp" />
+    <ClCompile Include="..\..\src\fsbank_file.cpp" />
+    <ClCompile Include="..\..\src\fsbank_file_disk.cpp" />
+    <ClCompile Include="..\..\src\fsbank_file_memory.cpp" />
+    <ClCompile Include="..\..\src\fsbank_logmanager.cpp" />
+    <ClCompile Include="..\..\src\fsbank_md5hash.cpp" />
+    <ClCompile Include="..\..\src\fsbank_misc.cpp" />
+    <ClCompile Include="..\..\src\fsbank_platform_compat.cpp" />
+    <ClCompile Include="..\..\src\fsbank_rawsound.cpp" />
+    <ClCompile Include="..\..\src\fsbank_system.cpp" />
+    <ClCompile Include="..\..\src\fsbank_writer_fsb4.cpp" />
+    <ClCompile Include="..\..\src\fsbank_writer_fsb5.cpp" />
+    <ClCompile Include="..\..\src\fsbank_encoder_at9.cpp">
+      <Filter>encoders</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\fsbank_encoder_xwma.cpp">
+      <Filter>encoders</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\fsbank_encoder_vorbis.cpp">
+      <Filter>encoders</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="..\..\src\fsbank_dsp_convert.h">
+      <Filter>dsp</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\src\fsbank_dsp_lowpass.h">
+      <Filter>dsp</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\src\fsbank_dsp_resampler.h">
+      <Filter>dsp</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\src\fsbank_encoder.h">
+      <Filter>encoders</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\src\fsbank_encoder_celt.h">
+      <Filter>encoders</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\src\fsbank_encoder_gcadpcm.h">
+      <Filter>encoders</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\src\fsbank_encoder_hevag.h">
+      <Filter>encoders</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\src\fsbank_encoder_imaadpcm.h">
+      <Filter>encoders</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\src\fsbank_encoder_mpeg.h">
+      <Filter>encoders</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\src\fsbank_encoder_mpeg_layer2.h">
+      <Filter>encoders</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\src\fsbank_encoder_mpeg_layer3.h">
+      <Filter>encoders</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\src\fsbank_encoder_pcm.h">
+      <Filter>encoders</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\src\fsbank_encoder_vag.h">
+      <Filter>encoders</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\src\fsbank_encoder_xma.h">
+      <Filter>encoders</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\lib\imaadpcm\inc\imaadpcm.h">
+      <Filter>encoders\external\imaadpcm</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\lib\mp2\inc\twolame.h">
+      <Filter>encoders\external\mp2</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\lib\xma\inc\xmaencoder.h">
+      <Filter>encoders\external\xma</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\lib\vag\inc\encvag.h">
+      <Filter>encoders\external\vag</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\lib\hevag\inc\vagconv2.h">
+      <Filter>encoders\external\hevag</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\src\fsbank.h" />
+    <ClInclude Include="..\..\src\fsbank_analyser.h" />
+    <ClInclude Include="..\..\src\fsbank_cache.h" />
+    <ClInclude Include="..\..\src\fsbank_decoder.h" />
+    <ClInclude Include="..\..\src\fsbank_dispatcher.h" />
+    <ClInclude Include="..\..\src\fsbank_dispatchjob.h" />
+    <ClInclude Include="..\..\src\fsbank_errors.h" />
+    <ClInclude Include="..\..\src\fsbank_file.h" />
+    <ClInclude Include="..\..\src\fsbank_file_disk.h" />
+    <ClInclude Include="..\..\src\fsbank_file_memory.h" />
+    <ClInclude Include="..\..\src\fsbank_logmanager.h" />
+    <ClInclude Include="..\..\src\fsbank_md5hash.h" />
+    <ClInclude Include="..\..\src\fsbank_misc.h" />
+    <ClInclude Include="..\..\src\fsbank_platform_compat.h" />
+    <ClInclude Include="..\..\src\fsbank_rawsound.h" />
+    <ClInclude Include="..\..\src\fsbank_subsoundsource.h" />
+    <ClInclude Include="..\..\src\fsbank_system.h" />
+    <ClInclude Include="..\..\src\fsbank_writer.h" />
+    <ClInclude Include="..\..\src\fsbank_writer_fsb4.h" />
+    <ClInclude Include="..\..\src\fsbank_writer_fsb5.h" />
+    <ClInclude Include="..\..\lib\mp3\inc\lame.h">
+      <Filter>encoders\external\mp3</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\lib\at9\inc\libatrac9.h">
+      <Filter>encoders\external\at9</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\src\fsbank_encoder_at9.h">
+      <Filter>encoders</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\src\fsbank_encoder_xwma.h">
+      <Filter>encoders</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\lib\xwma\inc\xwmaencoder.h">
+      <Filter>encoders\external\xwma</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\src\fsbank_encoder_vorbis.h">
+      <Filter>encoders</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="..\src\fsbanklibex.rc">
+      <Filter>fmod\platform</Filter>
+    </ResourceCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <CustomBuildStep Include="..\..\..\..\..\src\fmod_dsp_resampler_spline.h">
+      <Filter>fmod</Filter>
+    </CustomBuildStep>
+    <CustomBuildStep Include="..\..\..\..\..\src\fmod_globals.h">
+      <Filter>fmod</Filter>
+    </CustomBuildStep>
+    <CustomBuildStep Include="..\..\..\..\..\src\fmod_os_misc.h">
+      <Filter>fmod\platform</Filter>
+    </CustomBuildStep>
+    <CustomBuildStep Include="..\..\..\..\..\win\src\MeteredSection.h">
+      <Filter>fmod\platform</Filter>
+    </CustomBuildStep>
+    <CustomBuildStep Include="..\..\..\..\..\src\fmod_autocleanup.h">
+      <Filter>fmod\kernel</Filter>
+    </CustomBuildStep>
+    <CustomBuildStep Include="..\..\..\..\..\src\fmod_debug.h">
+      <Filter>fmod\kernel</Filter>
+    </CustomBuildStep>
+    <CustomBuildStep Include="..\..\..\..\..\src\fmod_memory.h">
+      <Filter>fmod\kernel</Filter>
+    </CustomBuildStep>
+    <CustomBuildStep Include="..\..\..\..\..\src\fmod_string.h">
+      <Filter>fmod\kernel</Filter>
+    </CustomBuildStep>
+    <CustomBuildStep Include="..\..\..\..\..\src\fmod_stringw.h">
+      <Filter>fmod\kernel</Filter>
+    </CustomBuildStep>
+    <CustomBuildStep Include="..\..\..\..\..\src\fmod_thread.h">
+      <Filter>fmod\kernel</Filter>
+    </CustomBuildStep>
+    <CustomBuildStep Include="..\..\..\..\..\src\fmod_types.h">
+      <Filter>fmod\kernel</Filter>
+    </CustomBuildStep>
+    <CustomBuildStep Include="..\..\..\..\..\lib\dlmalloc\dlmalloc.h">
+      <Filter>fmod\kernel\dlmalloc</Filter>
+    </CustomBuildStep>
+  </ItemGroup>
+</Project>

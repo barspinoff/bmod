@@ -1,0 +1,554 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 45;
+	objects = {
+
+/* Begin PBXAggregateTarget section */
+		AF36358F0DC5624100C7B30F /* Process Qt */ = {
+			isa = PBXAggregateTarget;
+			buildConfigurationList = AF3635920DC5627000C7B30F /* Build configuration list for PBXAggregateTarget "Process Qt" */;
+			buildPhases = (
+				AF36358E0DC5624100C7B30F /* ShellScript */,
+			);
+			dependencies = (
+			);
+			name = "Process Qt";
+			productName = "Process Qt";
+		};
+/* End PBXAggregateTarget section */
+
+/* Begin PBXBuildFile section */
+		AF3635840DC55E6900C7B30F /* fmod_musicplayer.cpp in Sources */ = {isa = PBXBuildFile; fileRef = AF3635810DC55E6900C7B30F /* fmod_musicplayer.cpp */; };
+		AF3635850DC55E6900C7B30F /* main.cpp in Sources */ = {isa = PBXBuildFile; fileRef = AF3635830DC55E6900C7B30F /* main.cpp */; };
+		AF3635960DC562B600C7B30F /* FMOD_Icon.icns in Resources */ = {isa = PBXBuildFile; fileRef = AF36358B0DC55FFF00C7B30F /* FMOD_Icon.icns */; };
+		AF3635A00DC5637300C7B30F /* moc_fmod_musicplayer.cpp in Sources */ = {isa = PBXBuildFile; fileRef = AF36359C0DC5637300C7B30F /* moc_fmod_musicplayer.cpp */; };
+		AF3635A10DC5637300C7B30F /* qrc_resources.cpp in Sources */ = {isa = PBXBuildFile; fileRef = AF36359D0DC5637300C7B30F /* qrc_resources.cpp */; };
+		AF36366F0DC5680800C7B30F /* Carbon.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = AF36366E0DC5680800C7B30F /* Carbon.framework */; };
+		AF3637320DC5687900C7B30F /* libz.1.dylib in Frameworks */ = {isa = PBXBuildFile; fileRef = AF3637310DC5687900C7B30F /* libz.1.dylib */; };
+		AF3638000DC5691C00C7B30F /* libfmodex.a in Frameworks */ = {isa = PBXBuildFile; fileRef = AF3637FD0DC5690000C7B30F /* libfmodex.a */; };
+		AF3638130DC5694700C7B30F /* libfmodevent.a in Frameworks */ = {isa = PBXBuildFile; fileRef = AF36380E0DC5692D00C7B30F /* libfmodevent.a */; };
+		AF36382F0DC569C700C7B30F /* CoreAudio.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = AF36382E0DC569C700C7B30F /* CoreAudio.framework */; };
+		AF3638320DC569D800C7B30F /* AudioUnit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = AF3638310DC569D800C7B30F /* AudioUnit.framework */; };
+		AF3638350DC56A8000C7B30F /* AppKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = AF3638340DC56A8000C7B30F /* AppKit.framework */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		AF3635930DC5628F00C7B30F /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 20286C28FDCF999611CA2CEA /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = AF36358F0DC5624100C7B30F;
+			remoteInfo = "Process Qt";
+		};
+		AF3637F80DC5690000C7B30F /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = AF3637E70DC5690000C7B30F /* fmodex.xcodeproj */;
+			proxyType = 2;
+			remoteGlobalIDString = 8B30565B09064244009DEA0C;
+			remoteInfo = fmodex;
+		};
+		AF3637FC0DC5690000C7B30F /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = AF3637E70DC5690000C7B30F /* fmodex.xcodeproj */;
+			proxyType = 2;
+			remoteGlobalIDString = AF949D170C4C9791002FBE8C;
+			remoteInfo = fmodex_static;
+		};
+		AF3637FE0DC5691400C7B30F /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = AF3637E70DC5690000C7B30F /* fmodex.xcodeproj */;
+			proxyType = 1;
+			remoteGlobalIDString = AF949D160C4C9791002FBE8C;
+			remoteInfo = fmodex_static;
+		};
+		AF36380B0DC5692D00C7B30F /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = AF3638010DC5692D00C7B30F /* fmod_event.xcodeproj */;
+			proxyType = 2;
+			remoteGlobalIDString = 8BE28CFD090788F500AC5C0A;
+			remoteInfo = fmod_event;
+		};
+		AF36380D0DC5692D00C7B30F /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = AF3638010DC5692D00C7B30F /* fmod_event.xcodeproj */;
+			proxyType = 2;
+			remoteGlobalIDString = AF6CDB540C8537B7001CC4E9;
+			remoteInfo = fmod_event_static;
+		};
+		AF36380F0DC5692D00C7B30F /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = AF3638010DC5692D00C7B30F /* fmod_event.xcodeproj */;
+			proxyType = 2;
+			remoteGlobalIDString = AF38DF180C5861920091C69A;
+			remoteInfo = fmod_event_static_tool;
+		};
+		AF3638110DC5693800C7B30F /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = AF3638010DC5692D00C7B30F /* fmod_event.xcodeproj */;
+			proxyType = 1;
+			remoteGlobalIDString = AF6CDB390C8537B7001CC4E9;
+			remoteInfo = fmod_event_static;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		508344B209E5C41E0093A071 /* fmod_musicplayer.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = fmod_musicplayer.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		AF3635810DC55E6900C7B30F /* fmod_musicplayer.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = fmod_musicplayer.cpp; path = ../src/fmod_musicplayer.cpp; sourceTree = SOURCE_ROOT; };
+		AF3635820DC55E6900C7B30F /* fmod_musicplayer.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = fmod_musicplayer.h; path = ../src/fmod_musicplayer.h; sourceTree = SOURCE_ROOT; };
+		AF3635830DC55E6900C7B30F /* main.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = main.cpp; path = ../src/main.cpp; sourceTree = SOURCE_ROOT; };
+		AF3635870DC55F9200C7B30F /* resources.qrc */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; name = resources.qrc; path = ../images/resources.qrc; sourceTree = SOURCE_ROOT; };
+		AF3635890DC55FF700C7B30F /* Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = Info.plist; path = Resources/Info.plist; sourceTree = "<group>"; };
+		AF36358B0DC55FFF00C7B30F /* FMOD_Icon.icns */ = {isa = PBXFileReference; lastKnownFileType = image.icns; name = FMOD_Icon.icns; path = Resources/FMOD_Icon.icns; sourceTree = "<group>"; };
+		AF36359B0DC5637300C7B30F /* fmod_musicplayer.moc */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; name = fmod_musicplayer.moc; path = GeneratedFiles/fmod_musicplayer.moc; sourceTree = "<group>"; };
+		AF36359C0DC5637300C7B30F /* moc_fmod_musicplayer.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = moc_fmod_musicplayer.cpp; path = GeneratedFiles/moc_fmod_musicplayer.cpp; sourceTree = "<group>"; };
+		AF36359D0DC5637300C7B30F /* qrc_resources.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = qrc_resources.cpp; path = GeneratedFiles/qrc_resources.cpp; sourceTree = "<group>"; };
+		AF36359E0DC5637300C7B30F /* ui_fmod_musicplayer.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = ui_fmod_musicplayer.h; path = GeneratedFiles/ui_fmod_musicplayer.h; sourceTree = "<group>"; };
+		AF36366E0DC5680800C7B30F /* Carbon.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Carbon.framework; path = /System/Library/Frameworks/Carbon.framework; sourceTree = "<absolute>"; };
+		AF3637310DC5687900C7B30F /* libz.1.dylib */ = {isa = PBXFileReference; lastKnownFileType = "compiled.mach-o.dylib"; name = libz.1.dylib; path = /usr/lib/libz.1.dylib; sourceTree = "<absolute>"; };
+		AF3637E70DC5690000C7B30F /* fmodex.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; name = fmodex.xcodeproj; path = ../../../mac/fmodex.xcodeproj; sourceTree = SOURCE_ROOT; };
+		AF3638010DC5692D00C7B30F /* fmod_event.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; name = fmod_event.xcodeproj; path = ../../fmod_event/mac/fmod_event.xcodeproj; sourceTree = SOURCE_ROOT; };
+		AF36382E0DC569C700C7B30F /* CoreAudio.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreAudio.framework; path = /System/Library/Frameworks/CoreAudio.framework; sourceTree = "<absolute>"; };
+		AF3638310DC569D800C7B30F /* AudioUnit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AudioUnit.framework; path = /System/Library/Frameworks/AudioUnit.framework; sourceTree = "<absolute>"; };
+		AF3638340DC56A8000C7B30F /* AppKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AppKit.framework; path = /System/Library/Frameworks/AppKit.framework; sourceTree = "<absolute>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		8D0C4E910486CD37000505A6 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AF3638130DC5694700C7B30F /* libfmodevent.a in Frameworks */,
+				AF3638000DC5691C00C7B30F /* libfmodex.a in Frameworks */,
+				AF36366F0DC5680800C7B30F /* Carbon.framework in Frameworks */,
+				AF3637320DC5687900C7B30F /* libz.1.dylib in Frameworks */,
+				AF36382F0DC569C700C7B30F /* CoreAudio.framework in Frameworks */,
+				AF3638320DC569D800C7B30F /* AudioUnit.framework in Frameworks */,
+				AF3638350DC56A8000C7B30F /* AppKit.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		195DF8CFFE9D517E11CA2CBB /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				508344B209E5C41E0093A071 /* fmod_musicplayer.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		20286C29FDCF999611CA2CEA /* fmod_musicplayer */ = {
+			isa = PBXGroup;
+			children = (
+				AF3635860DC55E7F00C7B30F /* Generated */,
+				AF3635800DC55E3000C7B30F /* Libraries */,
+				20286C2AFDCF999611CA2CEA /* Sources */,
+				20286C2CFDCF999611CA2CEA /* Resources */,
+				195DF8CFFE9D517E11CA2CBB /* Products */,
+			);
+			name = fmod_musicplayer;
+			sourceTree = "<group>";
+		};
+		20286C2AFDCF999611CA2CEA /* Sources */ = {
+			isa = PBXGroup;
+			children = (
+				AF3635810DC55E6900C7B30F /* fmod_musicplayer.cpp */,
+				AF3635820DC55E6900C7B30F /* fmod_musicplayer.h */,
+				AF3635830DC55E6900C7B30F /* main.cpp */,
+			);
+			name = Sources;
+			sourceTree = "<group>";
+		};
+		20286C2CFDCF999611CA2CEA /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				AF36358B0DC55FFF00C7B30F /* FMOD_Icon.icns */,
+				AF3635890DC55FF700C7B30F /* Info.plist */,
+				AF3635870DC55F9200C7B30F /* resources.qrc */,
+			);
+			name = Resources;
+			sourceTree = "<group>";
+		};
+		AF3635800DC55E3000C7B30F /* Libraries */ = {
+			isa = PBXGroup;
+			children = (
+				AF3637E60DC568D200C7B30F /* FMOD */,
+				AF36366D0DC567DF00C7B30F /* System */,
+			);
+			name = Libraries;
+			sourceTree = "<group>";
+		};
+		AF3635860DC55E7F00C7B30F /* Generated */ = {
+			isa = PBXGroup;
+			children = (
+				AF36359B0DC5637300C7B30F /* fmod_musicplayer.moc */,
+				AF36359C0DC5637300C7B30F /* moc_fmod_musicplayer.cpp */,
+				AF36359D0DC5637300C7B30F /* qrc_resources.cpp */,
+				AF36359E0DC5637300C7B30F /* ui_fmod_musicplayer.h */,
+			);
+			name = Generated;
+			sourceTree = "<group>";
+		};
+		AF36366D0DC567DF00C7B30F /* System */ = {
+			isa = PBXGroup;
+			children = (
+				AF3638340DC56A8000C7B30F /* AppKit.framework */,
+				AF3638310DC569D800C7B30F /* AudioUnit.framework */,
+				AF36366E0DC5680800C7B30F /* Carbon.framework */,
+				AF36382E0DC569C700C7B30F /* CoreAudio.framework */,
+				AF3637310DC5687900C7B30F /* libz.1.dylib */,
+			);
+			name = System;
+			sourceTree = "<group>";
+		};
+		AF3637E60DC568D200C7B30F /* FMOD */ = {
+			isa = PBXGroup;
+			children = (
+				AF3638010DC5692D00C7B30F /* fmod_event.xcodeproj */,
+				AF3637E70DC5690000C7B30F /* fmodex.xcodeproj */,
+			);
+			name = FMOD;
+			sourceTree = "<group>";
+		};
+		AF3637E80DC5690000C7B30F /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				AF3637F90DC5690000C7B30F /* libfmodex.dylib */,
+				AF3637FD0DC5690000C7B30F /* libfmodex.a */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		AF3638020DC5692D00C7B30F /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				AF36380C0DC5692D00C7B30F /* libfmodevent.dylib */,
+				AF36380E0DC5692D00C7B30F /* libfmodevent.a */,
+				AF3638100DC5692D00C7B30F /* libfmodevent_tool.a */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		8D0C4E890486CD37000505A6 /* fmod_musicplayer */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = C0E91AC508A95435008D54AB /* Build configuration list for PBXNativeTarget "fmod_musicplayer" */;
+			buildPhases = (
+				8D0C4E8F0486CD37000505A6 /* Sources */,
+				8D0C4E910486CD37000505A6 /* Frameworks */,
+				AF3635990DC5630F00C7B30F /* Resources */,
+				AF3635980DC562F100C7B30F /* Postbuild Script */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				AF3635940DC5628F00C7B30F /* PBXTargetDependency */,
+				AF3637FF0DC5691400C7B30F /* PBXTargetDependency */,
+				AF3638120DC5693800C7B30F /* PBXTargetDependency */,
+			);
+			name = fmod_musicplayer;
+			productInstallPath = "$(HOME)/Applications";
+			productName = fmod_musicplayer;
+			productReference = 508344B209E5C41E0093A071 /* fmod_musicplayer.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		20286C28FDCF999611CA2CEA /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+			};
+			buildConfigurationList = C0E91AC908A95435008D54AB /* Build configuration list for PBXProject "fmod_musicplayer" */;
+			compatibilityVersion = "Xcode 3.1";
+			developmentRegion = English;
+			hasScannedForEncodings = 1;
+			knownRegions = (
+				English,
+				Japanese,
+				French,
+				German,
+			);
+			mainGroup = 20286C29FDCF999611CA2CEA /* fmod_musicplayer */;
+			projectDirPath = "";
+			projectReferences = (
+				{
+					ProductGroup = AF3638020DC5692D00C7B30F /* Products */;
+					ProjectRef = AF3638010DC5692D00C7B30F /* fmod_event.xcodeproj */;
+				},
+				{
+					ProductGroup = AF3637E80DC5690000C7B30F /* Products */;
+					ProjectRef = AF3637E70DC5690000C7B30F /* fmodex.xcodeproj */;
+				},
+			);
+			projectRoot = ../../..;
+			targets = (
+				8D0C4E890486CD37000505A6 /* fmod_musicplayer */,
+				AF36358F0DC5624100C7B30F /* Process Qt */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXReferenceProxy section */
+		AF3637F90DC5690000C7B30F /* libfmodex.dylib */ = {
+			isa = PBXReferenceProxy;
+			fileType = "compiled.mach-o.dylib";
+			path = libfmodex.dylib;
+			remoteRef = AF3637F80DC5690000C7B30F /* PBXContainerItemProxy */;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		AF3637FD0DC5690000C7B30F /* libfmodex.a */ = {
+			isa = PBXReferenceProxy;
+			fileType = archive.ar;
+			path = libfmodex.a;
+			remoteRef = AF3637FC0DC5690000C7B30F /* PBXContainerItemProxy */;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		AF36380C0DC5692D00C7B30F /* libfmodevent.dylib */ = {
+			isa = PBXReferenceProxy;
+			fileType = "compiled.mach-o.dylib";
+			path = libfmodevent.dylib;
+			remoteRef = AF36380B0DC5692D00C7B30F /* PBXContainerItemProxy */;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		AF36380E0DC5692D00C7B30F /* libfmodevent.a */ = {
+			isa = PBXReferenceProxy;
+			fileType = archive.ar;
+			path = libfmodevent.a;
+			remoteRef = AF36380D0DC5692D00C7B30F /* PBXContainerItemProxy */;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		AF3638100DC5692D00C7B30F /* libfmodevent_tool.a */ = {
+			isa = PBXReferenceProxy;
+			fileType = archive.ar;
+			path = libfmodevent_tool.a;
+			remoteRef = AF36380F0DC5692D00C7B30F /* PBXContainerItemProxy */;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+/* End PBXReferenceProxy section */
+
+/* Begin PBXResourcesBuildPhase section */
+		AF3635990DC5630F00C7B30F /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AF3635960DC562B600C7B30F /* FMOD_Icon.icns in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		AF36358E0DC5624100C7B30F /* ShellScript */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "../../fmod_designer/scripts/process_qt.pl ../../fmod_musicplayer/src ../../fmod_musicplayer/images ../../fmod_musicplayer/mac/GeneratedFiles\nif [ $? -ne 0 ]; then\n    exit 1\nfi";
+			showEnvVarsInLog = 0;
+		};
+		AF3635980DC562F100C7B30F /* Postbuild Script */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+			);
+			name = "Postbuild Script";
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "# Must not use xcode strip, it happens after this script\nif [ \"${DEPLOYMENT_POSTPROCESSING}\" = \"YES\" ]\nthen\n\tstrip \"${BUILT_PRODUCTS_DIR}/${EXECUTABLE_NAME}.app/Contents/MacOS/${EXECUTABLE_NAME}\"\nfi\n\nrm -Rf version/${EXECUTABLE_NAME}.app\ncp -R ${BUILT_PRODUCTS_DIR}/${EXECUTABLE_NAME}.app version/\n\nrm -Rf ../../fmod_designer/mac/version/${EXECUTABLE_NAME}.app\ncp -R ${BUILT_PRODUCTS_DIR}/${EXECUTABLE_NAME}.app ../../fmod_designer/mac/version/";
+			showEnvVarsInLog = 0;
+		};
+/* End PBXShellScriptBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		8D0C4E8F0486CD37000505A6 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AF3635840DC55E6900C7B30F /* fmod_musicplayer.cpp in Sources */,
+				AF3635850DC55E6900C7B30F /* main.cpp in Sources */,
+				AF3635A00DC5637300C7B30F /* moc_fmod_musicplayer.cpp in Sources */,
+				AF3635A10DC5637300C7B30F /* qrc_resources.cpp in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		AF3635940DC5628F00C7B30F /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = AF36358F0DC5624100C7B30F /* Process Qt */;
+			targetProxy = AF3635930DC5628F00C7B30F /* PBXContainerItemProxy */;
+		};
+		AF3637FF0DC5691400C7B30F /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = fmodex_static;
+			targetProxy = AF3637FE0DC5691400C7B30F /* PBXContainerItemProxy */;
+		};
+		AF3638120DC5693800C7B30F /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = fmod_event_static;
+			targetProxy = AF3638110DC5693800C7B30F /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		AF3635900DC5624100C7B30F /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				PRODUCT_NAME = "Process Qt";
+			};
+			name = Debug;
+		};
+		AF3635910DC5624100C7B30F /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				PRODUCT_NAME = "Process Qt";
+			};
+			name = Release;
+		};
+		C0E91AC608A95435008D54AB /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				PRODUCT_NAME = fmod_musicplayer;
+			};
+			name = Debug;
+		};
+		C0E91AC708A95435008D54AB /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				PRODUCT_NAME = fmod_musicplayer;
+			};
+			name = Release;
+		};
+		C0E91ACA08A95435008D54AB /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ARCHS = i386;
+				DEAD_CODE_STRIPPING = NO;
+				DEPLOYMENT_POSTPROCESSING = NO;
+				FRAMEWORK_SEARCH_PATHS = "\"$(SDKROOT)/System/Library/Frameworks\"";
+				GCC_ENABLE_CPP_EXCEPTIONS = YES;
+				GCC_ENABLE_CPP_RTTI = NO;
+				GCC_GENERATE_DEBUGGING_SYMBOLS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = FMOD_DEBUG;
+				GCC_WARN_ABOUT_DEPRECATED_FUNCTIONS = NO;
+				HEADER_SEARCH_PATHS = (
+					./GeneratedFiles,
+					../src,
+					../../../src,
+					../../fmod_event/src,
+					"$(QTDIR)/include/**",
+				);
+				INFOPLIST_FILE = Resources/Info.plist;
+				INSTALL_PATH = $TARGET_BUILD_DIR;
+				LIBRARY_SEARCH_PATHS = "$(QTDIR)/lib";
+				MACOSX_DEPLOYMENT_TARGET = 10.4;
+				OTHER_CPLUSPLUSFLAGS = (
+					"-Wno-deprecated",
+					"-Wno-non-virtual-dtor",
+					"-Wno-uninitialized",
+				);
+				OTHER_LDFLAGS = (
+					"-lQtCore",
+					"-lQtGui",
+				);
+				PREBINDING = NO;
+				QTDIR = "/usr/local/Trolltech/Qt-4.5.2";
+				SDKROOT = macosx10.5;
+				STRIP_INSTALLED_PRODUCT = NO;
+			};
+			name = Debug;
+		};
+		C0E91ACB08A95435008D54AB /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ARCHS = i386;
+				DEAD_CODE_STRIPPING = YES;
+				DEPLOYMENT_POSTPROCESSING = YES;
+				FRAMEWORK_SEARCH_PATHS = "\"$(SDKROOT)/System/Library/Frameworks\"";
+				GCC_ENABLE_CPP_EXCEPTIONS = YES;
+				GCC_ENABLE_CPP_RTTI = NO;
+				GCC_GENERATE_DEBUGGING_SYMBOLS = NO;
+				GCC_OPTIMIZATION_LEVEL = s;
+				GCC_PREPROCESSOR_DEFINITIONS = QT_NO_DEBUG;
+				GCC_WARN_ABOUT_DEPRECATED_FUNCTIONS = NO;
+				HEADER_SEARCH_PATHS = (
+					./GeneratedFiles,
+					../src,
+					../../../src,
+					../../fmod_event/src,
+					"$(QTDIR)/include/**",
+				);
+				INFOPLIST_FILE = Resources/Info.plist;
+				INSTALL_PATH = $TARGET_BUILD_DIR;
+				LIBRARY_SEARCH_PATHS = "$(QTDIR)/lib";
+				MACOSX_DEPLOYMENT_TARGET = 10.4;
+				OTHER_CPLUSPLUSFLAGS = (
+					"-Wno-deprecated",
+					"-Wno-non-virtual-dtor",
+					"-Wno-uninitialized",
+				);
+				OTHER_LDFLAGS = (
+					"-lQtCore",
+					"-lQtGui",
+				);
+				PREBINDING = NO;
+				QTDIR = "/usr/local/Trolltech/Qt-4.5.2";
+				SDKROOT = macosx10.5;
+				STRIP_INSTALLED_PRODUCT = NO;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		AF3635920DC5627000C7B30F /* Build configuration list for PBXAggregateTarget "Process Qt" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				AF3635900DC5624100C7B30F /* Debug */,
+				AF3635910DC5624100C7B30F /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		C0E91AC508A95435008D54AB /* Build configuration list for PBXNativeTarget "fmod_musicplayer" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C0E91AC608A95435008D54AB /* Debug */,
+				C0E91AC708A95435008D54AB /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		C0E91AC908A95435008D54AB /* Build configuration list for PBXProject "fmod_musicplayer" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C0E91ACA08A95435008D54AB /* Debug */,
+				C0E91ACB08A95435008D54AB /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 20286C28FDCF999611CA2CEA /* Project object */;
+}

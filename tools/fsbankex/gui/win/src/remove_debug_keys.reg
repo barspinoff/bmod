@@ -1,0 +1,13 @@
+Windows Registry Editor Version 5.00
+
+; AlwaysUnloadDLL - Makes Explorer unload extensions more often so we can rebuild our dll
+[-HKEY_LOCAL_MACHINE\Software\Microsoft\Windows\CurrentVersion\Explorer\AlwaysUnloadDLL]
+
+; DesktopProcess - makes the desktop and Taskbar run in one process, and subsequent 
+;   Explorer windows each run in its own process
+[HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Explorer]
+"DesktopProcess"=-
+
+; Tell windows it can trust our shell extension
+[HKEY_LOCAL_MACHINE\Software\Microsoft\Windows\CurrentVersion\Shell Extensions\Approved]
+"{E094CB20-69B3-47ED-B588-CC44A83853F9}"=-

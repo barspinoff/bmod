@@ -1,0 +1,63 @@
+<html>
+<body>
+<pre>
+<h1>Build Log</h1>
+<h3>
+--------------------Configuration: libFLAC_static - Win32 Release--------------------
+</h3>
+<h3>Command Lines</h3>
+Creating temporary file "C:\Users\User\AppData\Local\Temp\RSP29A4.bat" with contents
+[
+@echo off
+..\..\..\..\win32\bin\nasmw.exe -f win32 -d OBJ_FORMAT_win32 -i ia32/ ia32/lpc_asm.nasm -o ia32/lpc_asm.obj
+]
+Creating command line "C:\Users\User\AppData\Local\Temp\RSP29A4.bat"
+Creating temporary file "C:\Users\User\AppData\Local\Temp\RSP29A5.bat" with contents
+[
+@echo off
+..\..\..\..\win32\bin\nasmw.exe -f win32 -d OBJ_FORMAT_win32 -i ia32/ ia32/fixed_asm.nasm -o ia32/fixed_asm.obj
+]
+Creating command line "C:\Users\User\AppData\Local\Temp\RSP29A5.bat"
+Creating temporary file "C:\Users\User\AppData\Local\Temp\RSP29A6.bat" with contents
+[
+@echo off
+..\..\..\..\win32\bin\nasmw.exe -f win32 -d OBJ_FORMAT_win32 -i ia32/ ia32/cpu_asm.nasm -o ia32/cpu_asm.obj
+]
+Creating command line "C:\Users\User\AppData\Local\Temp\RSP29A6.bat"
+Creating temporary file "C:\Users\User\AppData\Local\Temp\RSP29A7.bat" with contents
+[
+@echo off
+..\..\..\..\win32\bin\nasmw.exe -f win32 -d OBJ_FORMAT_win32 -i ia32/ ia32/bitreader_asm.nasm -o ia32/bitreader_asm.obj
+]
+Creating command line "C:\Users\User\AppData\Local\Temp\RSP29A7.bat"
+Creating temporary file "C:\Users\User\AppData\Local\Temp\RSP29A8.tmp" with contents
+[
+/nologo /MD /W3 /GX /O2 /Op /I ".\include" /I "..\..\include" /D "NDEBUG" /D VERSION=\"1.2.1\" /D "FLAC__NO_DLL" /D "FLAC__NO_ASM" /D "WIN32" /D "_MBCS" /D "_LIB" /Fo"Release_static/" /Fd"Release_static/" /FD /c 
+"D:\FMOD Src\lib\flac-1.2.1\src\libFLAC\bitmath.c"
+"D:\FMOD Src\lib\flac-1.2.1\src\libFLAC\bitreader.c"
+"D:\FMOD Src\lib\flac-1.2.1\src\libFLAC\cpu.c"
+"D:\FMOD Src\lib\flac-1.2.1\src\libFLAC\crc.c"
+"D:\FMOD Src\lib\flac-1.2.1\src\libFLAC\fixed.c"
+"D:\FMOD Src\lib\flac-1.2.1\src\libFLAC\float.c"
+"D:\FMOD Src\lib\flac-1.2.1\src\libFLAC\format.c"
+"D:\FMOD Src\lib\flac-1.2.1\src\libFLAC\lpc.c"
+"D:\FMOD Src\lib\flac-1.2.1\src\libFLAC\md5.c"
+"D:\FMOD Src\lib\flac-1.2.1\src\libFLAC\memory.c"
+"D:\FMOD Src\lib\flac-1.2.1\src\libFLAC\metadata_iterators.c"
+"D:\FMOD Src\lib\flac-1.2.1\src\libFLAC\metadata_object.c"
+"D:\FMOD Src\lib\flac-1.2.1\src\libFLAC\stream_decoder.c"
+"D:\FMOD Src\lib\flac-1.2.1\src\libFLAC\window.c"
+]
+Creating command line "cl.exe @C:\Users\User\AppData\Local\Temp\RSP29A8.tmp" 
+Performing Custom Build Step on .\ia32\lpc_asm.nasm
+Системе не удается найти указанный путь.
+Error executing c:\windows\system32\cmd.exe.
+<h3>Output Window</h3>
+
+
+
+<h3>Results</h3>
+libFLAC_static.lib - 1 error(s), 0 warning(s)
+</pre>
+</body>
+</html>

@@ -1,0 +1,36 @@
+#include <Winver.h>
+
+#ifdef _WIN64
+    #define ORIGINAL_FILE_NAME "fmodex64.dll\0"
+#else
+    #define ORIGINAL_FILE_NAME "fmodex.dll\0"
+#endif
+
+VS_VERSION_INFO VERSIONINFO
+ FILEVERSION 0,4,44,25
+ PRODUCTVERSION 0,4,44,25
+ FILEFLAGSMASK VS_FFI_FILEFLAGSMASK
+ FILEFLAGS 0
+ FILEOS VOS_NT_WINDOWS32
+ FILETYPE VFT_DLL
+ FILESUBTYPE 0
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904B0"
+        BEGIN
+            VALUE "CompanyName", "Firelight Technologies\0"
+            VALUE "FileDescription", "FMOD Ex Sound System\0"
+            VALUE "FileVersion", "4.44.25\0"
+            VALUE "InternalName", "FMOD Ex\0"
+            VALUE "LegalCopyright", "Copyright © Firelight Technologies 2004-2011\0"
+            VALUE "OriginalFilename", ORIGINAL_FILE_NAME
+            VALUE "ProductName", "FMOD\0"
+            VALUE "ProductVersion", "4.44.25\0"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x0409, 0x04B0
+    END
+END

@@ -1,0 +1,28 @@
+HKCR
+{
+	NoRemove CLSID
+	{
+		ForceRemove {E094CB20-69B3-47ED-B588-CC44A83853F9} = s 'FSBankShellExtension Class'
+		{
+			InprocServer32 = s '%MODULE%'
+			{
+				val ThreadingModel = s 'Apartment'
+			}
+			val AppID = s '%APPID%'
+		}
+	}
+}
+
+HKCR
+{
+    NoRemove .flac
+    {
+        NoRemove ShellEx
+        {
+            NoRemove ContextMenuHandlers
+            {
+                ForceRemove FSBankShellExtension = s '{E094CB20-69B3-47ED-B588-CC44A83853F9}'
+            }
+        }
+    }
+}

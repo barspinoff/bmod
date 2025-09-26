@@ -1,0 +1,1 @@
+this folder contains ready-to-link object files for win32-msvc. it's incompatible with other platforms (even win64) so no sense in rewriting this files to .asm

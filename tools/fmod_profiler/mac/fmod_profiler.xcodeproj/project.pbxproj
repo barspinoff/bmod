@@ -1,0 +1,565 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 45;
+	objects = {
+
+/* Begin PBXAggregateTarget section */
+		AFD107510D569A0600240202 /* Process Qt */ = {
+			isa = PBXAggregateTarget;
+			buildConfigurationList = AFD107540D569A3000240202 /* Build configuration list for PBXAggregateTarget "Process Qt" */;
+			buildPhases = (
+				AFD107500D569A0600240202 /* ShellScript */,
+			);
+			dependencies = (
+			);
+			name = "Process Qt";
+			productName = "Process Qt";
+		};
+/* End PBXAggregateTarget section */
+
+/* Begin PBXBuildFile section */
+		AF1D5D710E023F4A00887192 /* FMOD_Icon.icns in Resources */ = {isa = PBXBuildFile; fileRef = AF1D5AD90E021C9100887192 /* FMOD_Icon.icns */; };
+		AF797F200E9448E4005A8450 /* channelhistory.cpp in Sources */ = {isa = PBXBuildFile; fileRef = AF797F1C0E9448E4005A8450 /* channelhistory.cpp */; };
+		AF797F210E9448E4005A8450 /* codechistory.cpp in Sources */ = {isa = PBXBuildFile; fileRef = AF797F1E0E9448E4005A8450 /* codechistory.cpp */; };
+		AF797F280E9448FC005A8450 /* linegraph.cpp in Sources */ = {isa = PBXBuildFile; fileRef = AF797F220E9448FC005A8450 /* linegraph.cpp */; };
+		AF797F290E9448FC005A8450 /* linegraphcontrol.cpp in Sources */ = {isa = PBXBuildFile; fileRef = AF797F240E9448FC005A8450 /* linegraphcontrol.cpp */; };
+		AF797F2A0E9448FC005A8450 /* profilerlinegraph.cpp in Sources */ = {isa = PBXBuildFile; fileRef = AF797F260E9448FC005A8450 /* profilerlinegraph.cpp */; };
+		AF797F2F0E944924005A8450 /* helpers.cpp in Sources */ = {isa = PBXBuildFile; fileRef = AF797F2D0E944924005A8450 /* helpers.cpp */; };
+		AF797F3F0E94494D005A8450 /* moc_channelhistory.cpp in Sources */ = {isa = PBXBuildFile; fileRef = AF797F310E94494D005A8450 /* moc_channelhistory.cpp */; };
+		AF797F400E94494D005A8450 /* moc_codechistory.cpp in Sources */ = {isa = PBXBuildFile; fileRef = AF797F320E94494D005A8450 /* moc_codechistory.cpp */; };
+		AF797F420E94494D005A8450 /* moc_cpuhistory.cpp in Sources */ = {isa = PBXBuildFile; fileRef = AF797F340E94494D005A8450 /* moc_cpuhistory.cpp */; };
+		AF797F430E94494D005A8450 /* moc_dspnetgraph.cpp in Sources */ = {isa = PBXBuildFile; fileRef = AF797F350E94494D005A8450 /* moc_dspnetgraph.cpp */; };
+		AF797F440E94494D005A8450 /* moc_dspnettree.cpp in Sources */ = {isa = PBXBuildFile; fileRef = AF797F360E94494D005A8450 /* moc_dspnettree.cpp */; };
+		AF797F450E94494D005A8450 /* moc_linegraph.cpp in Sources */ = {isa = PBXBuildFile; fileRef = AF797F370E94494D005A8450 /* moc_linegraph.cpp */; };
+		AF797F460E94494D005A8450 /* moc_linegraphcontrol.cpp in Sources */ = {isa = PBXBuildFile; fileRef = AF797F380E94494D005A8450 /* moc_linegraphcontrol.cpp */; };
+		AF797F470E94494D005A8450 /* moc_mainform.cpp in Sources */ = {isa = PBXBuildFile; fileRef = AF797F390E94494D005A8450 /* moc_mainform.cpp */; };
+		AF797F490E94494D005A8450 /* moc_profilerdspnetgraph.cpp in Sources */ = {isa = PBXBuildFile; fileRef = AF797F3B0E94494D005A8450 /* moc_profilerdspnetgraph.cpp */; };
+		AF797F4A0E94494D005A8450 /* moc_profilerform.cpp in Sources */ = {isa = PBXBuildFile; fileRef = AF797F3C0E94494D005A8450 /* moc_profilerform.cpp */; };
+		AF797F4B0E94494D005A8450 /* moc_profilerlinegraph.cpp in Sources */ = {isa = PBXBuildFile; fileRef = AF797F3D0E94494D005A8450 /* moc_profilerlinegraph.cpp */; };
+		AF797F4C0E94494D005A8450 /* moc_profilernetwork.cpp in Sources */ = {isa = PBXBuildFile; fileRef = AF797F3E0E94494D005A8450 /* moc_profilernetwork.cpp */; };
+		AFD107450D56999C00240202 /* main.cpp in Sources */ = {isa = PBXBuildFile; fileRef = AFD106E60D568DB100240202 /* main.cpp */; };
+		AFD107460D56999C00240202 /* mainform.cpp in Sources */ = {isa = PBXBuildFile; fileRef = AFD106E70D568DB100240202 /* mainform.cpp */; };
+		AFD107470D56999C00240202 /* profilerform.cpp in Sources */ = {isa = PBXBuildFile; fileRef = AFD106E90D568DB100240202 /* profilerform.cpp */; };
+		AFD107480D56999C00240202 /* profilernetwork.cpp in Sources */ = {isa = PBXBuildFile; fileRef = AFD106EB0D568DB100240202 /* profilernetwork.cpp */; };
+		AFD1074A0D5699A900240202 /* cpuhistory.cpp in Sources */ = {isa = PBXBuildFile; fileRef = AFD106DA0D568D8800240202 /* cpuhistory.cpp */; };
+		AFD1074C0D5699B300240202 /* dspnetgraph.cpp in Sources */ = {isa = PBXBuildFile; fileRef = AFD106DE0D568D9F00240202 /* dspnetgraph.cpp */; };
+		AFD1074D0D5699B300240202 /* dspnetnode.cpp in Sources */ = {isa = PBXBuildFile; fileRef = AFD106E00D568D9F00240202 /* dspnetnode.cpp */; };
+		AFD1074E0D5699B300240202 /* dspnettree.cpp in Sources */ = {isa = PBXBuildFile; fileRef = AFD106E20D568D9F00240202 /* dspnettree.cpp */; };
+		AFD1074F0D5699B300240202 /* profilerdspnetgraph.cpp in Sources */ = {isa = PBXBuildFile; fileRef = AFD106E40D568D9F00240202 /* profilerdspnetgraph.cpp */; };
+		AFDB80590D56A9D1006F543B /* Carbon.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = AFDB80580D56A9D1006F543B /* Carbon.framework */; };
+		AFDB805E0D56AA3C006F543B /* libz.1.dylib in Frameworks */ = {isa = PBXBuildFile; fileRef = AFDB805D0D56AA3C006F543B /* libz.1.dylib */; };
+		AFDB80610D56AA59006F543B /* AppKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = AFDB80600D56AA59006F543B /* AppKit.framework */; };
+		AFDB81E80D56AAB1006F543B /* qrc_resources.cpp in Sources */ = {isa = PBXBuildFile; fileRef = AFDB81DE0D56AAB1006F543B /* qrc_resources.cpp */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		AFD107550D569A5800240202 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = AFD106C90D568CFB00240202 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = AFD107510D569A0600240202;
+			remoteInfo = "Process Qt";
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		AF1D5AD90E021C9100887192 /* FMOD_Icon.icns */ = {isa = PBXFileReference; lastKnownFileType = image.icns; name = FMOD_Icon.icns; path = Resources/FMOD_Icon.icns; sourceTree = "<group>"; };
+		AF1D5ADA0E021C9100887192 /* Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = Info.plist; path = Resources/Info.plist; sourceTree = "<group>"; };
+		AF797F1C0E9448E4005A8450 /* channelhistory.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = channelhistory.cpp; path = ../src/channelhistory.cpp; sourceTree = SOURCE_ROOT; };
+		AF797F1D0E9448E4005A8450 /* channelhistory.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = channelhistory.h; path = ../src/channelhistory.h; sourceTree = SOURCE_ROOT; };
+		AF797F1E0E9448E4005A8450 /* codechistory.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = codechistory.cpp; path = ../src/codechistory.cpp; sourceTree = SOURCE_ROOT; };
+		AF797F1F0E9448E4005A8450 /* codechistory.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = codechistory.h; path = ../src/codechistory.h; sourceTree = SOURCE_ROOT; };
+		AF797F220E9448FC005A8450 /* linegraph.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = linegraph.cpp; path = ../src/linegraph.cpp; sourceTree = SOURCE_ROOT; };
+		AF797F230E9448FC005A8450 /* linegraph.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = linegraph.h; path = ../src/linegraph.h; sourceTree = SOURCE_ROOT; };
+		AF797F240E9448FC005A8450 /* linegraphcontrol.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = linegraphcontrol.cpp; path = ../src/linegraphcontrol.cpp; sourceTree = SOURCE_ROOT; };
+		AF797F250E9448FC005A8450 /* linegraphcontrol.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = linegraphcontrol.h; path = ../src/linegraphcontrol.h; sourceTree = SOURCE_ROOT; };
+		AF797F260E9448FC005A8450 /* profilerlinegraph.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = profilerlinegraph.cpp; path = ../src/profilerlinegraph.cpp; sourceTree = SOURCE_ROOT; };
+		AF797F270E9448FC005A8450 /* profilerlinegraph.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = profilerlinegraph.h; path = ../src/profilerlinegraph.h; sourceTree = SOURCE_ROOT; };
+		AF797F2D0E944924005A8450 /* helpers.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = helpers.cpp; path = ../src/helpers.cpp; sourceTree = SOURCE_ROOT; };
+		AF797F2E0E944924005A8450 /* helpers.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = helpers.h; path = ../src/helpers.h; sourceTree = SOURCE_ROOT; };
+		AF797F310E94494D005A8450 /* moc_channelhistory.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = moc_channelhistory.cpp; path = GeneratedFiles/moc_channelhistory.cpp; sourceTree = "<group>"; };
+		AF797F320E94494D005A8450 /* moc_codechistory.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = moc_codechistory.cpp; path = GeneratedFiles/moc_codechistory.cpp; sourceTree = "<group>"; };
+		AF797F340E94494D005A8450 /* moc_cpuhistory.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = moc_cpuhistory.cpp; path = GeneratedFiles/moc_cpuhistory.cpp; sourceTree = "<group>"; };
+		AF797F350E94494D005A8450 /* moc_dspnetgraph.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = moc_dspnetgraph.cpp; path = GeneratedFiles/moc_dspnetgraph.cpp; sourceTree = "<group>"; };
+		AF797F360E94494D005A8450 /* moc_dspnettree.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = moc_dspnettree.cpp; path = GeneratedFiles/moc_dspnettree.cpp; sourceTree = "<group>"; };
+		AF797F370E94494D005A8450 /* moc_linegraph.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = moc_linegraph.cpp; path = GeneratedFiles/moc_linegraph.cpp; sourceTree = "<group>"; };
+		AF797F380E94494D005A8450 /* moc_linegraphcontrol.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = moc_linegraphcontrol.cpp; path = GeneratedFiles/moc_linegraphcontrol.cpp; sourceTree = "<group>"; };
+		AF797F390E94494D005A8450 /* moc_mainform.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = moc_mainform.cpp; path = GeneratedFiles/moc_mainform.cpp; sourceTree = "<group>"; };
+		AF797F3B0E94494D005A8450 /* moc_profilerdspnetgraph.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = moc_profilerdspnetgraph.cpp; path = GeneratedFiles/moc_profilerdspnetgraph.cpp; sourceTree = "<group>"; };
+		AF797F3C0E94494D005A8450 /* moc_profilerform.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = moc_profilerform.cpp; path = GeneratedFiles/moc_profilerform.cpp; sourceTree = "<group>"; };
+		AF797F3D0E94494D005A8450 /* moc_profilerlinegraph.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = moc_profilerlinegraph.cpp; path = GeneratedFiles/moc_profilerlinegraph.cpp; sourceTree = "<group>"; };
+		AF797F3E0E94494D005A8450 /* moc_profilernetwork.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = moc_profilernetwork.cpp; path = GeneratedFiles/moc_profilernetwork.cpp; sourceTree = "<group>"; };
+		AFD106DA0D568D8800240202 /* cpuhistory.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = cpuhistory.cpp; path = ../src/cpuhistory.cpp; sourceTree = SOURCE_ROOT; };
+		AFD106DB0D568D8800240202 /* cpuhistory.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = cpuhistory.h; path = ../src/cpuhistory.h; sourceTree = SOURCE_ROOT; };
+		AFD106DE0D568D9F00240202 /* dspnetgraph.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = dspnetgraph.cpp; path = ../src/dspnetgraph.cpp; sourceTree = SOURCE_ROOT; };
+		AFD106DF0D568D9F00240202 /* dspnetgraph.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = dspnetgraph.h; path = ../src/dspnetgraph.h; sourceTree = SOURCE_ROOT; };
+		AFD106E00D568D9F00240202 /* dspnetnode.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = dspnetnode.cpp; path = ../src/dspnetnode.cpp; sourceTree = SOURCE_ROOT; };
+		AFD106E10D568D9F00240202 /* dspnetnode.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = dspnetnode.h; path = ../src/dspnetnode.h; sourceTree = SOURCE_ROOT; };
+		AFD106E20D568D9F00240202 /* dspnettree.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = dspnettree.cpp; path = ../src/dspnettree.cpp; sourceTree = SOURCE_ROOT; };
+		AFD106E30D568D9F00240202 /* dspnettree.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = dspnettree.h; path = ../src/dspnettree.h; sourceTree = SOURCE_ROOT; };
+		AFD106E40D568D9F00240202 /* profilerdspnetgraph.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = profilerdspnetgraph.cpp; path = ../src/profilerdspnetgraph.cpp; sourceTree = SOURCE_ROOT; };
+		AFD106E50D568D9F00240202 /* profilerdspnetgraph.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = profilerdspnetgraph.h; path = ../src/profilerdspnetgraph.h; sourceTree = SOURCE_ROOT; };
+		AFD106E60D568DB100240202 /* main.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = main.cpp; path = ../src/main.cpp; sourceTree = SOURCE_ROOT; };
+		AFD106E70D568DB100240202 /* mainform.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = mainform.cpp; path = ../src/mainform.cpp; sourceTree = SOURCE_ROOT; };
+		AFD106E80D568DB100240202 /* mainform.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = mainform.h; path = ../src/mainform.h; sourceTree = SOURCE_ROOT; };
+		AFD106E90D568DB100240202 /* profilerform.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = profilerform.cpp; path = ../src/profilerform.cpp; sourceTree = SOURCE_ROOT; };
+		AFD106EA0D568DB100240202 /* profilerform.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = profilerform.h; path = ../src/profilerform.h; sourceTree = SOURCE_ROOT; };
+		AFD106EB0D568DB100240202 /* profilernetwork.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = profilernetwork.cpp; path = ../src/profilernetwork.cpp; sourceTree = SOURCE_ROOT; };
+		AFD106EC0D568DB100240202 /* profilernetwork.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = profilernetwork.h; path = ../src/profilernetwork.h; sourceTree = SOURCE_ROOT; };
+		AFD106F10D568DDD00240202 /* fmod_profiler.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = fmod_profiler.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		AFD107580D569AF700240202 /* resources.qrc */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; name = resources.qrc; path = ../images/resources.qrc; sourceTree = SOURCE_ROOT; };
+		AFDB80580D56A9D1006F543B /* Carbon.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Carbon.framework; path = /System/Library/Frameworks/Carbon.framework; sourceTree = "<absolute>"; };
+		AFDB805D0D56AA3C006F543B /* libz.1.dylib */ = {isa = PBXFileReference; lastKnownFileType = "compiled.mach-o.dylib"; name = libz.1.dylib; path = /usr/lib/libz.1.dylib; sourceTree = "<absolute>"; };
+		AFDB80600D56AA59006F543B /* AppKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AppKit.framework; path = /System/Library/Frameworks/AppKit.framework; sourceTree = "<absolute>"; };
+		AFDB81DE0D56AAB1006F543B /* qrc_resources.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = qrc_resources.cpp; path = GeneratedFiles/qrc_resources.cpp; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		AFD106EF0D568DDD00240202 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AFDB80590D56A9D1006F543B /* Carbon.framework in Frameworks */,
+				AFDB805E0D56AA3C006F543B /* libz.1.dylib in Frameworks */,
+				AFDB80610D56AA59006F543B /* AppKit.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		AF797F1A0E9448CA005A8450 /* Model */ = {
+			isa = PBXGroup;
+			children = (
+				AF797F1C0E9448E4005A8450 /* channelhistory.cpp */,
+				AF797F1D0E9448E4005A8450 /* channelhistory.h */,
+				AF797F1E0E9448E4005A8450 /* codechistory.cpp */,
+				AF797F1F0E9448E4005A8450 /* codechistory.h */,
+				AFD106DA0D568D8800240202 /* cpuhistory.cpp */,
+				AFD106DB0D568D8800240202 /* cpuhistory.h */,
+			);
+			name = Model;
+			sourceTree = "<group>";
+		};
+		AF797F1B0E9448D0005A8450 /* View */ = {
+			isa = PBXGroup;
+			children = (
+				AF797F220E9448FC005A8450 /* linegraph.cpp */,
+				AF797F230E9448FC005A8450 /* linegraph.h */,
+				AF797F240E9448FC005A8450 /* linegraphcontrol.cpp */,
+				AF797F250E9448FC005A8450 /* linegraphcontrol.h */,
+				AF797F260E9448FC005A8450 /* profilerlinegraph.cpp */,
+				AF797F270E9448FC005A8450 /* profilerlinegraph.h */,
+			);
+			name = View;
+			sourceTree = "<group>";
+		};
+		AF797F2B0E944902005A8450 /* Model */ = {
+			isa = PBXGroup;
+			children = (
+				AFD106E00D568D9F00240202 /* dspnetnode.cpp */,
+				AFD106E10D568D9F00240202 /* dspnetnode.h */,
+				AFD106E20D568D9F00240202 /* dspnettree.cpp */,
+				AFD106E30D568D9F00240202 /* dspnettree.h */,
+			);
+			name = Model;
+			sourceTree = "<group>";
+		};
+		AF797F2C0E944907005A8450 /* View */ = {
+			isa = PBXGroup;
+			children = (
+				AFD106DE0D568D9F00240202 /* dspnetgraph.cpp */,
+				AFD106DF0D568D9F00240202 /* dspnetgraph.h */,
+				AFD106E40D568D9F00240202 /* profilerdspnetgraph.cpp */,
+				AFD106E50D568D9F00240202 /* profilerdspnetgraph.h */,
+			);
+			name = View;
+			sourceTree = "<group>";
+		};
+		AFD106C70D568CFB00240202 = {
+			isa = PBXGroup;
+			children = (
+				AFD1075A0D569B0800240202 /* Libraries */,
+				AFD107350D5697E500240202 /* Generated */,
+				AFD106D20D568D2F00240202 /* Source */,
+				AFD106F20D568DDD00240202 /* Products */,
+				AFD107360D5697F100240202 /* Resources */,
+			);
+			sourceTree = "<group>";
+		};
+		AFD106D20D568D2F00240202 /* Source */ = {
+			isa = PBXGroup;
+			children = (
+				AFD106D70D568D5D00240202 /* DSPNet */,
+				AFD106D60D568D5800240202 /* Graph */,
+				AF797F2D0E944924005A8450 /* helpers.cpp */,
+				AF797F2E0E944924005A8450 /* helpers.h */,
+				AFD106E60D568DB100240202 /* main.cpp */,
+				AFD106E70D568DB100240202 /* mainform.cpp */,
+				AFD106E80D568DB100240202 /* mainform.h */,
+				AFD106E90D568DB100240202 /* profilerform.cpp */,
+				AFD106EA0D568DB100240202 /* profilerform.h */,
+				AFD106EB0D568DB100240202 /* profilernetwork.cpp */,
+				AFD106EC0D568DB100240202 /* profilernetwork.h */,
+			);
+			name = Source;
+			sourceTree = "<group>";
+		};
+		AFD106D60D568D5800240202 /* Graph */ = {
+			isa = PBXGroup;
+			children = (
+				AF797F1A0E9448CA005A8450 /* Model */,
+				AF797F1B0E9448D0005A8450 /* View */,
+			);
+			name = Graph;
+			sourceTree = "<group>";
+		};
+		AFD106D70D568D5D00240202 /* DSPNet */ = {
+			isa = PBXGroup;
+			children = (
+				AF797F2B0E944902005A8450 /* Model */,
+				AF797F2C0E944907005A8450 /* View */,
+			);
+			name = DSPNet;
+			sourceTree = "<group>";
+		};
+		AFD106F20D568DDD00240202 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				AFD106F10D568DDD00240202 /* fmod_profiler.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		AFD107350D5697E500240202 /* Generated */ = {
+			isa = PBXGroup;
+			children = (
+				AF797F310E94494D005A8450 /* moc_channelhistory.cpp */,
+				AF797F320E94494D005A8450 /* moc_codechistory.cpp */,
+				AF797F340E94494D005A8450 /* moc_cpuhistory.cpp */,
+				AF797F350E94494D005A8450 /* moc_dspnetgraph.cpp */,
+				AF797F360E94494D005A8450 /* moc_dspnettree.cpp */,
+				AF797F370E94494D005A8450 /* moc_linegraph.cpp */,
+				AF797F380E94494D005A8450 /* moc_linegraphcontrol.cpp */,
+				AF797F390E94494D005A8450 /* moc_mainform.cpp */,
+				AF797F3B0E94494D005A8450 /* moc_profilerdspnetgraph.cpp */,
+				AF797F3C0E94494D005A8450 /* moc_profilerform.cpp */,
+				AF797F3D0E94494D005A8450 /* moc_profilerlinegraph.cpp */,
+				AF797F3E0E94494D005A8450 /* moc_profilernetwork.cpp */,
+				AFDB81DE0D56AAB1006F543B /* qrc_resources.cpp */,
+			);
+			name = Generated;
+			sourceTree = "<group>";
+		};
+		AFD107360D5697F100240202 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				AF1D5AD90E021C9100887192 /* FMOD_Icon.icns */,
+				AF1D5ADA0E021C9100887192 /* Info.plist */,
+				AFD107580D569AF700240202 /* resources.qrc */,
+			);
+			name = Resources;
+			sourceTree = "<group>";
+		};
+		AFD1075A0D569B0800240202 /* Libraries */ = {
+			isa = PBXGroup;
+			children = (
+				AFDB81160D56AA7F006F543B /* System */,
+			);
+			name = Libraries;
+			sourceTree = "<group>";
+		};
+		AFDB81160D56AA7F006F543B /* System */ = {
+			isa = PBXGroup;
+			children = (
+				AFDB80600D56AA59006F543B /* AppKit.framework */,
+				AFDB80580D56A9D1006F543B /* Carbon.framework */,
+				AFDB805D0D56AA3C006F543B /* libz.1.dylib */,
+			);
+			name = System;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		AFD106F00D568DDD00240202 /* fmod_profiler */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = AFD106F70D568DDE00240202 /* Build configuration list for PBXNativeTarget "fmod_profiler" */;
+			buildPhases = (
+				AFD106EE0D568DDD00240202 /* Sources */,
+				AFD106EF0D568DDD00240202 /* Frameworks */,
+				AFD106ED0D568DDD00240202 /* Resources */,
+				AF5C0B300D59380400204656 /* Postbuild Script */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				AFD107560D569A5800240202 /* PBXTargetDependency */,
+			);
+			name = fmod_profiler;
+			productName = fmod_profiler;
+			productReference = AFD106F10D568DDD00240202 /* fmod_profiler.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		AFD106C90D568CFB00240202 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+			};
+			buildConfigurationList = AFD106CC0D568CFB00240202 /* Build configuration list for PBXProject "fmod_profiler" */;
+			compatibilityVersion = "Xcode 3.1";
+			developmentRegion = English;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				English,
+				Japanese,
+				French,
+				German,
+			);
+			mainGroup = AFD106C70D568CFB00240202;
+			productRefGroup = AFD106F20D568DDD00240202 /* Products */;
+			projectDirPath = "";
+			projectRoot = ../../..;
+			targets = (
+				AFD106F00D568DDD00240202 /* fmod_profiler */,
+				AFD107510D569A0600240202 /* Process Qt */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		AFD106ED0D568DDD00240202 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AF1D5D710E023F4A00887192 /* FMOD_Icon.icns in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		AF5C0B300D59380400204656 /* Postbuild Script */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+			);
+			name = "Postbuild Script";
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "# Must not use xcode strip, it happens after this script\nif [ \"${DEPLOYMENT_POSTPROCESSING}\" = \"YES\" ]\nthen\n\tstrip \"${BUILT_PRODUCTS_DIR}/${EXECUTABLE_NAME}.app/Contents/MacOS/${EXECUTABLE_NAME}\"\nfi\n\nrm -Rf version/${EXECUTABLE_NAME}.app\ncp -R ${BUILT_PRODUCTS_DIR}/${EXECUTABLE_NAME}.app version/\n\nrm -Rf ../../../mac/version/tools/${EXECUTABLE_NAME}.app\ncp -R ${BUILT_PRODUCTS_DIR}/${EXECUTABLE_NAME}.app ../../../mac/version/tools/";
+			showEnvVarsInLog = 0;
+		};
+		AFD107500D569A0600240202 /* ShellScript */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "perl ../../fmod_designer/scripts/process_qt.pl ../../fmod_profiler/src ../../fmod_profiler/images ../../fmod_profiler/mac/GeneratedFiles\nif [ $? -ne 0 ]; then\n    exit 1\nfi";
+			showEnvVarsInLog = 0;
+		};
+/* End PBXShellScriptBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		AFD106EE0D568DDD00240202 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AFD1074A0D5699A900240202 /* cpuhistory.cpp in Sources */,
+				AFD1074C0D5699B300240202 /* dspnetgraph.cpp in Sources */,
+				AFD1074D0D5699B300240202 /* dspnetnode.cpp in Sources */,
+				AFD1074E0D5699B300240202 /* dspnettree.cpp in Sources */,
+				AFD107450D56999C00240202 /* main.cpp in Sources */,
+				AFD107460D56999C00240202 /* mainform.cpp in Sources */,
+				AFD1074F0D5699B300240202 /* profilerdspnetgraph.cpp in Sources */,
+				AFD107470D56999C00240202 /* profilerform.cpp in Sources */,
+				AFD107480D56999C00240202 /* profilernetwork.cpp in Sources */,
+				AFDB81E80D56AAB1006F543B /* qrc_resources.cpp in Sources */,
+				AF797F200E9448E4005A8450 /* channelhistory.cpp in Sources */,
+				AF797F210E9448E4005A8450 /* codechistory.cpp in Sources */,
+				AF797F280E9448FC005A8450 /* linegraph.cpp in Sources */,
+				AF797F290E9448FC005A8450 /* linegraphcontrol.cpp in Sources */,
+				AF797F2A0E9448FC005A8450 /* profilerlinegraph.cpp in Sources */,
+				AF797F2F0E944924005A8450 /* helpers.cpp in Sources */,
+				AF797F3F0E94494D005A8450 /* moc_channelhistory.cpp in Sources */,
+				AF797F400E94494D005A8450 /* moc_codechistory.cpp in Sources */,
+				AF797F420E94494D005A8450 /* moc_cpuhistory.cpp in Sources */,
+				AF797F430E94494D005A8450 /* moc_dspnetgraph.cpp in Sources */,
+				AF797F440E94494D005A8450 /* moc_dspnettree.cpp in Sources */,
+				AF797F450E94494D005A8450 /* moc_linegraph.cpp in Sources */,
+				AF797F460E94494D005A8450 /* moc_linegraphcontrol.cpp in Sources */,
+				AF797F470E94494D005A8450 /* moc_mainform.cpp in Sources */,
+				AF797F490E94494D005A8450 /* moc_profilerdspnetgraph.cpp in Sources */,
+				AF797F4A0E94494D005A8450 /* moc_profilerform.cpp in Sources */,
+				AF797F4B0E94494D005A8450 /* moc_profilerlinegraph.cpp in Sources */,
+				AF797F4C0E94494D005A8450 /* moc_profilernetwork.cpp in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		AFD107560D569A5800240202 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = AFD107510D569A0600240202 /* Process Qt */;
+			targetProxy = AFD107550D569A5800240202 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		AFD106CA0D568CFB00240202 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ARCHS = i386;
+				DEAD_CODE_STRIPPING = NO;
+				DEPLOYMENT_POSTPROCESSING = NO;
+				FRAMEWORK_SEARCH_PATHS = "\"$(SDKROOT)/System/Library/Frameworks\"";
+				GCC_ENABLE_CPP_EXCEPTIONS = YES;
+				GCC_ENABLE_CPP_RTTI = NO;
+				GCC_GENERATE_DEBUGGING_SYMBOLS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = FMOD_DEBUG;
+				GCC_WARN_ABOUT_DEPRECATED_FUNCTIONS = NO;
+				HEADER_SEARCH_PATHS = (
+					../src,
+					../../../src,
+					"$(QTDIR)/include/**",
+				);
+				INFOPLIST_FILE = Resources/Info.plist;
+				INSTALL_PATH = $TARGET_BUILD_DIR;
+				LIBRARY_SEARCH_PATHS = "$(QTDIR)/lib";
+				MACOSX_DEPLOYMENT_TARGET = 10.4;
+				OTHER_CPLUSPLUSFLAGS = (
+					"-Wno-deprecated",
+					"-Wno-non-virtual-dtor",
+					"-Wno-uninitialized",
+				);
+				OTHER_LDFLAGS = (
+					"-lQtCore",
+					"-lQtGui",
+					"-lQtNetwork",
+				);
+				PREBINDING = NO;
+				QTDIR = "/usr/local/Trolltech/Qt-4.5.2";
+				SDKROOT = macosx10.5;
+				STRIP_INSTALLED_PRODUCT = NO;
+			};
+			name = Debug;
+		};
+		AFD106CB0D568CFB00240202 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ARCHS = i386;
+				DEAD_CODE_STRIPPING = YES;
+				DEPLOYMENT_POSTPROCESSING = YES;
+				FRAMEWORK_SEARCH_PATHS = "\"$(SDKROOT)/System/Library/Frameworks\"";
+				GCC_ENABLE_CPP_EXCEPTIONS = YES;
+				GCC_ENABLE_CPP_RTTI = NO;
+				GCC_GENERATE_DEBUGGING_SYMBOLS = NO;
+				GCC_OPTIMIZATION_LEVEL = s;
+				GCC_PREPROCESSOR_DEFINITIONS = QT_NO_DEBUG;
+				GCC_WARN_ABOUT_DEPRECATED_FUNCTIONS = NO;
+				HEADER_SEARCH_PATHS = (
+					../src,
+					../../../src,
+					"$(QTDIR)/include/**",
+				);
+				INFOPLIST_FILE = Resources/Info.plist;
+				INSTALL_PATH = $TARGET_BUILD_DIR;
+				LIBRARY_SEARCH_PATHS = "$(QTDIR)/lib";
+				MACOSX_DEPLOYMENT_TARGET = 10.4;
+				OTHER_CPLUSPLUSFLAGS = (
+					"-Wno-deprecated",
+					"-Wno-non-virtual-dtor",
+					"-Wno-uninitialized",
+				);
+				OTHER_LDFLAGS = (
+					"-lQtCore",
+					"-lQtGui",
+					"-lQtNetwork",
+				);
+				PREBINDING = NO;
+				QTDIR = "/usr/local/Trolltech/Qt-4.5.2";
+				SDKROOT = macosx10.5;
+				STRIP_INSTALLED_PRODUCT = NO;
+			};
+			name = Release;
+		};
+		AFD106F50D568DDE00240202 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				PRODUCT_NAME = fmod_profiler;
+			};
+			name = Debug;
+		};
+		AFD106F60D568DDE00240202 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				PRODUCT_NAME = fmod_profiler;
+			};
+			name = Release;
+		};
+		AFD107520D569A0600240202 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				PRODUCT_NAME = "Process Qt";
+			};
+			name = Debug;
+		};
+		AFD107530D569A0600240202 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				PRODUCT_NAME = "Process Qt";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		AFD106CC0D568CFB00240202 /* Build configuration list for PBXProject "fmod_profiler" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				AFD106CA0D568CFB00240202 /* Debug */,
+				AFD106CB0D568CFB00240202 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		AFD106F70D568DDE00240202 /* Build configuration list for PBXNativeTarget "fmod_profiler" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				AFD106F50D568DDE00240202 /* Debug */,
+				AFD106F60D568DDE00240202 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		AFD107540D569A3000240202 /* Build configuration list for PBXAggregateTarget "Process Qt" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				AFD107520D569A0600240202 /* Debug */,
+				AFD107530D569A0600240202 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = AFD106C90D568CFB00240202 /* Project object */;
+}

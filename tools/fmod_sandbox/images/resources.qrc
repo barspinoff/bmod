@@ -1,0 +1,14 @@
+<RCC>
+    <qresource prefix="/" >
+        <file>icon-add-down.png</file>
+        <file>icon-add-up.png</file>
+        <file>icon-flat-close.png</file>
+        <file>icon-flat-search.png</file>
+        <file>icon-item-collapsed.png</file>
+        <file>icon-item-extended.png</file>
+        <file>icon-play-down.png</file>
+        <file>icon-play-up.png</file>
+        <file>icon-stop-down.png</file>
+        <file>icon-stop-up.png</file>
+    </qresource>
+</RCC>

@@ -1,0 +1,534 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="12.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|Win32">
+      <Configuration>Debug</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release Logging|Win32">
+      <Configuration>Release Logging</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release Logging|x64">
+      <Configuration>Release Logging</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|Win32">
+      <Configuration>Release</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{24D2405E-D803-4CB2-8D63-EF7740D373FA}</ProjectGuid>
+    <Keyword>Win32Proj</Keyword>
+    <RootNamespace>fmodex</RootNamespace>
+    <ProjectName>fmodex</ProjectName>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <CharacterSet>MultiByte</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <CharacterSet>MultiByte</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>MultiByte</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release Logging|Win32'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>MultiByte</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>MultiByte</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release Logging|x64'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>MultiByte</CharacterSet>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings">
+    <Import Project="$(VCTargetsPath)\BuildCustomizations\masm.props" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Condition="'$(Configuration)|$(Platform)'=='Release Logging|Win32'" Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Condition="'$(Configuration)|$(Platform)'=='Release Logging|x64'" Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <LinkIncremental>true</LinkIncremental>
+    <OutDir>$(SolutionDir)..\..\bin\</OutDir>
+    <TargetName>$(ProjectName)D</TargetName>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <LinkIncremental>true</LinkIncremental>
+    <OutDir>$(SolutionDir)..\..\bin\</OutDir>
+    <TargetName>$(ProjectName)D64</TargetName>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <LinkIncremental>false</LinkIncremental>
+    <OutDir>$(SolutionDir)..\..\bin\</OutDir>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release Logging|Win32'">
+    <LinkIncremental>false</LinkIncremental>
+    <OutDir>$(SolutionDir)..\..\bin\</OutDir>
+    <TargetName>$(ProjectName)L</TargetName>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <LinkIncremental>false</LinkIncremental>
+    <TargetName>$(ProjectName)64</TargetName>
+    <OutDir>$(SolutionDir)..\..\bin\</OutDir>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release Logging|x64'">
+    <LinkIncremental>false</LinkIncremental>
+    <TargetName>$(ProjectName)L64</TargetName>
+    <OutDir>$(SolutionDir)..\..\bin\</OutDir>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <ClCompile>
+      <PrecompiledHeader>
+      </PrecompiledHeader>
+      <WarningLevel>Level3</WarningLevel>
+      <Optimization>Disabled</Optimization>
+      <PreprocessorDefinitions>WIN32;_DEBUG;_WINDOWS;_USRDLL;FMODEX_EXPORTS;FLAC__NO_DLL;FMOD_DEBUG;_CRT_SECURE_NO_WARNINGS;_WINSOCK_DEPRECATED_NO_WARNINGS;DLL_EXPORTS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <SDLCheck>true</SDLCheck>
+      <AdditionalIncludeDirectories>..\..\lib\sfx\foreverb\;..\..\lib\rsa\;..\..\src\;..\..\lib\ogg_vorbis\ogg\include\;..\..\lib\ogg_vorbis\vorbis\include\;..\..\lib\flac-1.2.1\include\;..\..\lib\flac-1.2.1\src\libFLAC\include\;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <RuntimeLibrary>MultiThreadedDebug</RuntimeLibrary>
+      <EnableEnhancedInstructionSet>NoExtensions</EnableEnhancedInstructionSet>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <ModuleDefinitionFile>fmodex.def</ModuleDefinitionFile>
+      <AdditionalDependencies>winmm.lib;msacm32.lib;ws2_32.lib;pl2_encoder_win32.lib;csencoder_win32.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalLibraryDirectories>..\..\lib\Dolby\pl2_encoder\;..\..\lib\SRS_CSEncoder\;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <ClCompile>
+      <PrecompiledHeader>
+      </PrecompiledHeader>
+      <WarningLevel>Level3</WarningLevel>
+      <Optimization>Disabled</Optimization>
+      <PreprocessorDefinitions>WIN32;_DEBUG;_WINDOWS;_USRDLL;FMODEX_EXPORTS;FLAC__NO_DLL;FMOD_DEBUG;_CRT_SECURE_NO_WARNINGS;_WINSOCK_DEPRECATED_NO_WARNINGS;DLL_EXPORTS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <SDLCheck>true</SDLCheck>
+      <AdditionalIncludeDirectories>..\..\lib\sfx\foreverb\;..\..\lib\rsa\;..\..\src\;..\..\lib\ogg_vorbis\ogg\include\;..\..\lib\ogg_vorbis\vorbis\include\;..\..\lib\flac-1.2.1\include\;..\..\lib\flac-1.2.1\src\libFLAC\include\;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <RuntimeLibrary>MultiThreadedDebug</RuntimeLibrary>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <ModuleDefinitionFile>fmodex64.def</ModuleDefinitionFile>
+      <AdditionalDependencies>winmm.lib;msacm32.lib;ws2_32.lib;pl2_encoder_win64.lib;csencoder_win64.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalLibraryDirectories>..\..\lib\Dolby\pl2_encoder\;..\..\lib\SRS_CSEncoder\;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <PrecompiledHeader>
+      </PrecompiledHeader>
+      <Optimization>MaxSpeed</Optimization>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <PreprocessorDefinitions>WIN32;NDEBUG;_WINDOWS;_USRDLL;DLL_EXPORTS;_CRT_SECURE_NO_WARNINGS;FLAC__NO_DLL;_WINSOCK_DEPRECATED_NO_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <SDLCheck>true</SDLCheck>
+      <AdditionalIncludeDirectories>..\..\lib\sfx\foreverb\;..\..\lib\rsa\;..\..\src\;..\..\lib\ogg_vorbis\ogg\include\;..\..\lib\ogg_vorbis\vorbis\include\;..\..\lib\flac-1.2.1\include\;..\..\lib\flac-1.2.1\src\libFLAC\include\;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+      <UseFullPaths>false</UseFullPaths>
+      <EnableEnhancedInstructionSet>NoExtensions</EnableEnhancedInstructionSet>
+      <ExceptionHandling>false</ExceptionHandling>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+      <AdditionalLibraryDirectories>..\..\lib\;..\..\lib\Dolby\pl2_encoder\;..\..\lib\SRS_CSEncoder\;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalDependencies>winmm.lib;msacm32.lib;wsock32.lib;pl2_encoder_win32.lib;csencoder_win32.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <ModuleDefinitionFile>fmodex.def</ModuleDefinitionFile>
+      <ImageHasSafeExceptionHandlers>false</ImageHasSafeExceptionHandlers>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release Logging|Win32'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <PrecompiledHeader>
+      </PrecompiledHeader>
+      <Optimization>MaxSpeed</Optimization>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <PreprocessorDefinitions>WIN32;NDEBUG;_WINDOWS;_USRDLL;DLL_EXPORTS;_CRT_SECURE_NO_WARNINGS;FLAC__NO_DLL;FMOD_DEBUG;_WINSOCK_DEPRECATED_NO_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <SDLCheck>true</SDLCheck>
+      <AdditionalIncludeDirectories>..\..\lib\sfx\foreverb\;..\..\lib\rsa\;..\..\src\;..\..\lib\ogg_vorbis\ogg\include\;..\..\lib\ogg_vorbis\vorbis\include\;..\..\lib\flac-1.2.1\include\;..\..\lib\flac-1.2.1\src\libFLAC\include\;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+      <UseFullPaths>false</UseFullPaths>
+      <EnableEnhancedInstructionSet>NoExtensions</EnableEnhancedInstructionSet>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+      <AdditionalLibraryDirectories>..\..\lib\;..\..\lib\Dolby\pl2_encoder\;..\..\lib\SRS_CSEncoder\;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalDependencies>winmm.lib;msacm32.lib;wsock32.lib;pl2_encoder_win32.lib;csencoder_win32.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <ModuleDefinitionFile>fmodex.def</ModuleDefinitionFile>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <PrecompiledHeader>
+      </PrecompiledHeader>
+      <Optimization>MaxSpeed</Optimization>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <PreprocessorDefinitions>WIN32;NDEBUG;_WINDOWS;_USRDLL;DLL_EXPORTS;_CRT_SECURE_NO_WARNINGS;FLAC__NO_DLL;_WINSOCK_DEPRECATED_NO_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <SDLCheck>true</SDLCheck>
+      <AdditionalIncludeDirectories>..\..\lib\sfx\foreverb\;..\..\lib\rsa\;..\..\src\;..\..\lib\ogg_vorbis\ogg\include\;..\..\lib\ogg_vorbis\vorbis\include\;..\..\lib\flac-1.2.1\include\;..\..\lib\flac-1.2.1\src\libFLAC\include\;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+      <UseFullPaths>false</UseFullPaths>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+      <AdditionalLibraryDirectories>..\..\lib\;..\..\lib\Dolby\pl2_encoder\;..\..\lib\SRS_CSEncoder\;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalDependencies>winmm.lib;msacm32.lib;ws2_32.lib;pl2_encoder_win64.lib;csencoder_win64.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <ModuleDefinitionFile>fmodex64.def</ModuleDefinitionFile>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release Logging|x64'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <PrecompiledHeader>
+      </PrecompiledHeader>
+      <Optimization>MaxSpeed</Optimization>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <PreprocessorDefinitions>WIN32;NDEBUG;_WINDOWS;_USRDLL;DLL_EXPORTS;_CRT_SECURE_NO_WARNINGS;FLAC__NO_DLL;FMOD_DEBUG;_WINSOCK_DEPRECATED_NO_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <SDLCheck>true</SDLCheck>
+      <AdditionalIncludeDirectories>..\..\lib\sfx\foreverb\;..\..\lib\rsa\;..\..\src\;..\..\lib\ogg_vorbis\ogg\include\;..\..\lib\ogg_vorbis\vorbis\include\;..\..\lib\flac-1.2.1\include\;..\..\lib\flac-1.2.1\src\libFLAC\include\;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+      <UseFullPaths>false</UseFullPaths>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+      <AdditionalLibraryDirectories>..\..\lib\;..\..\lib\Dolby\pl2_encoder\;..\..\lib\SRS_CSEncoder\;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalDependencies>winmm.lib;msacm32.lib;ws2_32.lib;pl2_encoder_win64.lib;csencoder_win64.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <ModuleDefinitionFile>fmodex64.def</ModuleDefinitionFile>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="..\..\lib\dlmalloc\dlmalloc.cpp" />
+    <ClCompile Include="..\..\lib\flac-1.2.1\src\libFLAC\bitmath.c" />
+    <ClCompile Include="..\..\lib\flac-1.2.1\src\libFLAC\bitreader.c" />
+    <ClCompile Include="..\..\lib\flac-1.2.1\src\libFLAC\bitwriter.c" />
+    <ClCompile Include="..\..\lib\flac-1.2.1\src\libFLAC\cpu.c" />
+    <ClCompile Include="..\..\lib\flac-1.2.1\src\libFLAC\crc.c" />
+    <ClCompile Include="..\..\lib\flac-1.2.1\src\libFLAC\fixed.c" />
+    <ClCompile Include="..\..\lib\flac-1.2.1\src\libFLAC\float.c" />
+    <ClCompile Include="..\..\lib\flac-1.2.1\src\libFLAC\format.c" />
+    <ClCompile Include="..\..\lib\flac-1.2.1\src\libFLAC\lpc2.c" />
+    <ClCompile Include="..\..\lib\flac-1.2.1\src\libFLAC\md5.c" />
+    <ClCompile Include="..\..\lib\flac-1.2.1\src\libFLAC\memory.c" />
+    <ClCompile Include="..\..\lib\flac-1.2.1\src\libFLAC\metadata_iterators.c" />
+    <ClCompile Include="..\..\lib\flac-1.2.1\src\libFLAC\metadata_object.c" />
+    <ClCompile Include="..\..\lib\flac-1.2.1\src\libFLAC\stream_decoder.c" />
+    <ClCompile Include="..\..\lib\flac-1.2.1\src\libFLAC\window2.c" />
+    <ClCompile Include="..\..\lib\libcelt\bands.c" />
+    <ClCompile Include="..\..\lib\libcelt\bands_spu.c" />
+    <ClCompile Include="..\..\lib\libcelt\celt.c" />
+    <ClCompile Include="..\..\lib\libcelt\celt_spu.c" />
+    <ClCompile Include="..\..\lib\libcelt\cwrs.c" />
+    <ClCompile Include="..\..\lib\libcelt\dump_modes.c" />
+    <ClCompile Include="..\..\lib\libcelt\entcode.c" />
+    <ClCompile Include="..\..\lib\libcelt\entdec.c" />
+    <ClCompile Include="..\..\lib\libcelt\entenc.c" />
+    <ClCompile Include="..\..\lib\libcelt\header.c" />
+    <ClCompile Include="..\..\lib\libcelt\kfft_single.c" />
+    <ClCompile Include="..\..\lib\libcelt\kiss_fft.c" />
+    <ClCompile Include="..\..\lib\libcelt\laplace.c" />
+    <ClCompile Include="..\..\lib\libcelt\mathops.c" />
+    <ClCompile Include="..\..\lib\libcelt\mdct2.c" />
+    <ClCompile Include="..\..\lib\libcelt\mdct_spu.c" />
+    <ClCompile Include="..\..\lib\libcelt\modes.c" />
+    <ClCompile Include="..\..\lib\libcelt\pitch.c" />
+    <ClCompile Include="..\..\lib\libcelt\plc.c" />
+    <ClCompile Include="..\..\lib\libcelt\quant_bands.c" />
+    <ClCompile Include="..\..\lib\libcelt\rate.c" />
+    <ClCompile Include="..\..\lib\libcelt\static_modes_float.c" />
+    <ClCompile Include="..\..\lib\libcelt\vq.c" />
+    <ClCompile Include="..\..\lib\libcelt\vq_spu.c" />
+    <ClCompile Include="..\..\lib\ogg_vorbis\ogg\src\bitwise.c" />
+    <ClCompile Include="..\..\lib\ogg_vorbis\ogg\src\framing.c" />
+    <ClCompile Include="..\..\lib\ogg_vorbis\vorbis\lib\block.c" />
+    <ClCompile Include="..\..\lib\ogg_vorbis\vorbis\lib\codebook.c" />
+    <ClCompile Include="..\..\lib\ogg_vorbis\vorbis\lib\floor1.c" />
+    <ClCompile Include="..\..\lib\ogg_vorbis\vorbis\lib\info.c" />
+    <ClCompile Include="..\..\lib\ogg_vorbis\vorbis\lib\lookup.c" />
+    <ClCompile Include="..\..\lib\ogg_vorbis\vorbis\lib\lpc.c" />
+    <ClCompile Include="..\..\lib\ogg_vorbis\vorbis\lib\lsp.c" />
+    <ClCompile Include="..\..\lib\ogg_vorbis\vorbis\lib\mapping0.c" />
+    <ClCompile Include="..\..\lib\ogg_vorbis\vorbis\lib\mdct.c" />
+    <ClCompile Include="..\..\lib\ogg_vorbis\vorbis\lib\registry.c" />
+    <ClCompile Include="..\..\lib\ogg_vorbis\vorbis\lib\res0.c" />
+    <ClCompile Include="..\..\lib\ogg_vorbis\vorbis\lib\sharedbook.c" />
+    <ClCompile Include="..\..\lib\ogg_vorbis\vorbis\lib\smallft.c" />
+    <ClCompile Include="..\..\lib\ogg_vorbis\vorbis\lib\synthesis.c" />
+    <ClCompile Include="..\..\lib\ogg_vorbis\vorbis\lib\vorbisfile.c" />
+    <ClCompile Include="..\..\lib\ogg_vorbis\vorbis\lib\window.c" />
+    <ClCompile Include="..\..\lib\rsa\fmod_rsafile.cpp" />
+    <ClCompile Include="..\..\lib\rsa\mpuint.cpp" />
+    <ClCompile Include="..\..\lib\sfx\foreverb\aSfxDsp.cpp" />
+    <ClCompile Include="..\..\lib\tremor_lowmem\tremor_bitwise.c" />
+    <ClCompile Include="..\..\lib\tremor_lowmem\tremor_bitwise_simd.c" />
+    <ClCompile Include="..\..\lib\tremor_lowmem\tremor_codebook.c" />
+    <ClCompile Include="..\..\lib\tremor_lowmem\tremor_codebook_simd.c" />
+    <ClCompile Include="..\..\lib\tremor_lowmem\tremor_dsp.c" />
+    <ClCompile Include="..\..\lib\tremor_lowmem\tremor_dsp_simd.c" />
+    <ClCompile Include="..\..\lib\tremor_lowmem\tremor_floor1.c" />
+    <ClCompile Include="..\..\lib\tremor_lowmem\tremor_floor_lookup.c" />
+    <ClCompile Include="..\..\lib\tremor_lowmem\tremor_info.c" />
+    <ClCompile Include="..\..\lib\tremor_lowmem\tremor_mapping0.c" />
+    <ClCompile Include="..\..\lib\tremor_lowmem\tremor_mdct_float.c" />
+    <ClCompile Include="..\..\lib\tremor_lowmem\tremor_mdct_float_lookup.c" />
+    <ClCompile Include="..\..\lib\tremor_lowmem\tremor_mdct_simd.c" />
+    <ClCompile Include="..\..\lib\tremor_lowmem\tremor_res012.c" />
+    <ClCompile Include="..\..\src\fmod.cpp" />
+    <ClCompile Include="..\..\src\fmod_async.cpp" />
+    <ClCompile Include="..\..\src\fmod_channel.cpp" />
+    <ClCompile Include="..\..\src\fmod_channelgroup.cpp" />
+    <ClCompile Include="..\..\src\fmod_channelgroupi.cpp" />
+    <ClCompile Include="..\..\src\fmod_channeli.cpp" />
+    <ClCompile Include="..\..\src\fmod_channelpool.cpp" />
+    <ClCompile Include="..\..\src\fmod_channel_emulated.cpp" />
+    <ClCompile Include="..\..\src\fmod_channel_real.cpp" />
+    <ClCompile Include="..\..\src\fmod_channel_realmanual3d.cpp" />
+    <ClCompile Include="..\..\src\fmod_channel_software.cpp" />
+    <ClCompile Include="..\..\src\fmod_channel_stream.cpp" />
+    <ClCompile Include="..\..\src\fmod_codec.cpp" />
+    <ClCompile Include="..\..\src\fmod_codec_aiff.cpp" />
+    <ClCompile Include="..\..\src\fmod_codec_asf.cpp" />
+    <ClCompile Include="..\..\src\fmod_codec_celt.cpp" />
+    <ClCompile Include="..\..\src\fmod_codec_dls.cpp" />
+    <ClCompile Include="..\..\src\fmod_codec_flac.cpp" />
+    <ClCompile Include="..\..\src\fmod_codec_fsb.cpp" />
+    <ClCompile Include="..\..\src\fmod_codec_fsb5.cpp" />
+    <ClCompile Include="..\..\src\fmod_codec_fsbvorbis.cpp" />
+    <ClCompile Include="..\..\src\fmod_codec_fsbvorbis_books.cpp" />
+    <ClCompile Include="..\..\src\fmod_codec_it.cpp" />
+    <ClCompile Include="..\..\src\fmod_codec_midi.cpp" />
+    <ClCompile Include="..\..\src\fmod_codec_mod.cpp" />
+    <ClCompile Include="..\..\src\fmod_codec_mpeg.cpp" />
+    <ClCompile Include="..\..\src\fmod_codec_mpeg_decode.cpp" />
+    <ClCompile Include="..\..\src\fmod_codec_mpeg_layer2.cpp" />
+    <ClCompile Include="..\..\src\fmod_codec_mpeg_layer3.cpp" />
+    <ClCompile Include="..\..\src\fmod_codec_oggvorbis.cpp" />
+    <ClCompile Include="..\..\src\fmod_codec_playlist.cpp" />
+    <ClCompile Include="..\..\src\fmod_codec_raw.cpp" />
+    <ClCompile Include="..\..\src\fmod_codec_s3m.cpp" />
+    <ClCompile Include="..\..\src\fmod_codec_swvag.cpp" />
+    <ClCompile Include="..\..\src\fmod_codec_tag.cpp" />
+    <ClCompile Include="..\..\src\fmod_codec_user.cpp" />
+    <ClCompile Include="..\..\src\fmod_codec_wav.cpp" />
+    <ClCompile Include="..\..\src\fmod_codec_wav_imaadpcm.cpp" />
+    <ClCompile Include="..\..\src\fmod_codec_wav_riff.cpp" />
+    <ClCompile Include="..\..\src\fmod_codec_xm.cpp" />
+    <ClCompile Include="..\..\src\fmod_debug.cpp" />
+    <ClCompile Include="..\..\src\fmod_downmix_dolby_pl2.cpp" />
+    <ClCompile Include="..\..\src\fmod_downmix_myears.cpp" />
+    <ClCompile Include="..\..\src\fmod_downmix_srs.cpp" />
+    <ClCompile Include="..\..\src\fmod_dsp.cpp" />
+    <ClCompile Include="..\..\src\fmod_dspi.cpp" />
+    <ClCompile Include="..\..\src\fmod_dsp_chorus.cpp" />
+    <ClCompile Include="..\..\src\fmod_dsp_codec.cpp" />
+    <ClCompile Include="..\..\src\fmod_dsp_codecpool.cpp" />
+    <ClCompile Include="..\..\src\fmod_dsp_compressor.cpp" />
+    <ClCompile Include="..\..\src\fmod_dsp_connection.cpp" />
+    <ClCompile Include="..\..\src\fmod_dsp_connectioni.cpp" />
+    <ClCompile Include="..\..\src\fmod_dsp_connectionpool.cpp" />
+    <ClCompile Include="..\..\src\fmod_dsp_convert.cpp" />
+    <ClCompile Include="..\..\src\fmod_dsp_delay.cpp" />
+    <ClCompile Include="..\..\src\fmod_dsp_distortion.cpp" />
+    <ClCompile Include="..\..\src\fmod_dsp_echo.cpp" />
+    <ClCompile Include="..\..\src\fmod_dsp_fft.cpp" />
+    <ClCompile Include="..\..\src\fmod_dsp_filter.cpp" />
+    <ClCompile Include="..\..\src\fmod_dsp_flange.cpp" />
+    <ClCompile Include="..\..\src\fmod_dsp_hardware.cpp" />
+    <ClCompile Include="..\..\src\fmod_dsp_highpass.cpp" />
+    <ClCompile Include="..\..\src\fmod_dsp_highpass_simple.cpp" />
+    <ClCompile Include="..\..\src\fmod_dsp_itecho.cpp" />
+    <ClCompile Include="..\..\src\fmod_dsp_ladspaplugin.cpp" />
+    <ClCompile Include="..\..\src\fmod_dsp_lowpass.cpp" />
+    <ClCompile Include="..\..\src\fmod_dsp_lowpass2.cpp" />
+    <ClCompile Include="..\..\src\fmod_dsp_lowpass_simple.cpp" />
+    <ClCompile Include="..\..\src\fmod_dsp_normalize.cpp" />
+    <ClCompile Include="..\..\src\fmod_dsp_oscillator.cpp" />
+    <ClCompile Include="..\..\src\fmod_dsp_parameq.cpp" />
+    <ClCompile Include="..\..\src\fmod_dsp_pitchshift.cpp" />
+    <ClCompile Include="..\..\src\fmod_dsp_resampler.cpp" />
+    <ClCompile Include="..\..\src\fmod_dsp_resampler_cubic.cpp" />
+    <ClCompile Include="..\..\src\fmod_dsp_resampler_linear.cpp" />
+    <ClCompile Include="..\..\src\fmod_dsp_resampler_multiinput.cpp" />
+    <ClCompile Include="..\..\src\fmod_dsp_resampler_nointerp.cpp" />
+    <ClCompile Include="..\..\src\fmod_dsp_resampler_spline.cpp" />
+    <ClCompile Include="..\..\src\fmod_dsp_sfxreverb.cpp" />
+    <ClCompile Include="..\..\src\fmod_dsp_soundcard.cpp" />
+    <ClCompile Include="..\..\src\fmod_dsp_tremolo.cpp" />
+    <ClCompile Include="..\..\src\fmod_dsp_vstplugin.cpp" />
+    <ClCompile Include="..\..\src\fmod_dsp_wavetable.cpp" />
+    <ClCompile Include="..\..\src\fmod_dsp_winampplugin.cpp" />
+    <ClCompile Include="..\..\src\fmod_file.cpp" />
+    <ClCompile Include="..\..\src\fmod_file_disk.cpp" />
+    <ClCompile Include="..\..\src\fmod_file_memory.cpp" />
+    <ClCompile Include="..\..\src\fmod_file_net.cpp" />
+    <ClCompile Include="..\..\src\fmod_file_null.cpp" />
+    <ClCompile Include="..\..\src\fmod_file_user.cpp" />
+    <ClCompile Include="..\..\src\fmod_geometry.cpp" />
+    <ClCompile Include="..\..\src\fmod_geometryi.cpp" />
+    <ClCompile Include="..\..\src\fmod_geometry_mgr.cpp" />
+    <ClCompile Include="..\..\src\fmod_globals.cpp" />
+    <ClCompile Include="..\..\src\fmod_historybuffer_pool.cpp" />
+    <ClCompile Include="..\..\src\fmod_listener.cpp" />
+    <ClCompile Include="..\..\src\fmod_memory.cpp" />
+    <ClCompile Include="..\..\src\fmod_memorytracker.cpp" />
+    <ClCompile Include="..\..\src\fmod_metadata.cpp" />
+    <ClCompile Include="..\..\src\fmod_music.cpp" />
+    <ClCompile Include="..\..\src\fmod_net.cpp" />
+    <ClCompile Include="..\..\src\fmod_octree.cpp" />
+    <ClCompile Include="..\..\src\fmod_output.cpp" />
+    <ClCompile Include="..\..\src\fmod_output_emulated.cpp" />
+    <ClCompile Include="..\..\src\fmod_output_nosound.cpp" />
+    <ClCompile Include="..\..\src\fmod_output_nosound_nrt.cpp" />
+    <ClCompile Include="..\..\src\fmod_output_polled.cpp" />
+    <ClCompile Include="..\..\src\fmod_output_software.cpp" />
+    <ClCompile Include="..\..\src\fmod_output_wavwriter.cpp" />
+    <ClCompile Include="..\..\src\fmod_output_wavwriter_nrt.cpp" />
+    <ClCompile Include="..\..\src\fmod_plugin.cpp" />
+    <ClCompile Include="..\..\src\fmod_pluginfactory.cpp" />
+    <ClCompile Include="..\..\src\fmod_profile.cpp" />
+    <ClCompile Include="..\..\src\fmod_profile_channel.cpp" />
+    <ClCompile Include="..\..\src\fmod_profile_codec.cpp" />
+    <ClCompile Include="..\..\src\fmod_profile_cpu.cpp" />
+    <ClCompile Include="..\..\src\fmod_profile_dsp.cpp" />
+    <ClCompile Include="..\..\src\fmod_reverb.cpp" />
+    <ClCompile Include="..\..\src\fmod_reverbi.cpp" />
+    <ClCompile Include="..\..\src\fmod_sample_software.cpp" />
+    <ClCompile Include="..\..\src\fmod_sound.cpp" />
+    <ClCompile Include="..\..\src\fmod_soundgroup.cpp" />
+    <ClCompile Include="..\..\src\fmod_soundgroupi.cpp" />
+    <ClCompile Include="..\..\src\fmod_soundi.cpp" />
+    <ClCompile Include="..\..\src\fmod_sound_sample.cpp" />
+    <ClCompile Include="..\..\src\fmod_sound_stream.cpp" />
+    <ClCompile Include="..\..\src\fmod_speakerlevels_pool.cpp" />
+    <ClCompile Include="..\..\src\fmod_string.cpp" />
+    <ClCompile Include="..\..\src\fmod_stringw.cpp" />
+    <ClCompile Include="..\..\src\fmod_system.cpp" />
+    <ClCompile Include="..\..\src\fmod_systemi.cpp" />
+    <ClCompile Include="..\..\src\fmod_thread.cpp" />
+    <ClCompile Include="..\..\src\fmod_time.cpp" />
+    <ClCompile Include="..\src\asio\asio.cpp" />
+    <ClCompile Include="..\src\asio\asiodrivers.cpp" />
+    <ClCompile Include="..\src\asio\asiolist.cpp" />
+    <ClCompile Include="..\src\fmod_os_misc.cpp" />
+    <ClCompile Include="..\src\fmod_os_net.cpp" />
+    <ClCompile Include="..\src\fmod_os_output.cpp" />
+    <ClCompile Include="..\src\fmod_output_asio.cpp" />
+    <ClCompile Include="..\src\fmod_output_dsound.cpp" />
+    <ClCompile Include="..\src\fmod_output_dsound_record.cpp" />
+    <ClCompile Include="..\src\fmod_output_wasapi.cpp" />
+    <ClCompile Include="..\src\fmod_output_winmm.cpp">
+      <Optimization Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">Disabled</Optimization>
+      <Optimization Condition="'$(Configuration)|$(Platform)'=='Release Logging|Win32'">Disabled</Optimization>
+      <Optimization Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Disabled</Optimization>
+      <Optimization Condition="'$(Configuration)|$(Platform)'=='Release Logging|x64'">Disabled</Optimization>
+    </ClCompile>
+    <ClCompile Include="..\src\MeteredSection.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="..\resources\fmodex.rc" />
+  </ItemGroup>
+  <ItemGroup>
+    <Object Include="..\src\asm\fmod_codec_mpeg_asm.obj">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release Logging|x64'">true</ExcludedFromBuild>
+    </Object>
+    <Object Include="..\src\asm\fmod_dsp_connection_asm.obj">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release Logging|x64'">true</ExcludedFromBuild>
+    </Object>
+    <Object Include="..\src\asm\fmod_dsp_convert_asm.obj">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release Logging|x64'">true</ExcludedFromBuild>
+    </Object>
+    <Object Include="..\src\asm\fmod_dsp_distortion_asm.obj">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release Logging|x64'">true</ExcludedFromBuild>
+    </Object>
+    <Object Include="..\src\asm\fmod_dsp_resampler_linear_asm.obj">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release Logging|x64'">true</ExcludedFromBuild>
+    </Object>
+    <Object Include="..\src\asm\fmod_os_misc_asm.obj">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release Logging|x64'">true</ExcludedFromBuild>
+    </Object>
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+    <Import Project="$(VCTargetsPath)\BuildCustomizations\masm.targets" />
+  </ImportGroup>
+</Project>

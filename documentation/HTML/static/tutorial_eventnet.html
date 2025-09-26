@@ -1,0 +1,45 @@
+<LINK REL="stylesheet" HREF="styles.css">
+<HTML>
+<HEAD>
+<TITLE>FMOD Designer Network API programmer's tutorial</TITLE>
+</HEAD>
+<BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Firelight Technologies FMOD Ex</TD></TR>
+</TABLE>
+
+<H1>FMOD DESIGNER NETWORK API PROGRAMMER'S TUTORIAL</H1>
+
+<H2>Introduction.</H2>
+This section provides instructions on how to use the FMOD Designer Network API. By using the FMOD Designer Network API, it is possible to use the FMOD Designer tool to connect to your game as it is running and tweak the properties of events as they're playing. This is useful for sound designers as they can, for example, play the game and adjust volume levels of events in realtime as they hear them.<br>
+<br>
+<br>
+<H2>Using the NetEventSystem functions.</H2>
+<br>
+To use the FMOD Designer Network API all you need to do is :<br>
+<br>
+<li>Call <a href = "..\generated\FMOD_NetEventSystem_Init.html">NetEventSystem_Init</a> and pass it a pointer to your EventSystem object.<P>
+<li>Call <a href = "..\generated\FMOD_NetEventSystem_Update.html">NetEventSystem_Update</a> just after each call you make to <a href = "..\generated\FMOD_EventSystem_Update.html">EventSystem::update</a>.<P>
+<li>Call <a href = "..\generated\FMOD_NetEventSystem_Shutdown.html">NetEventSystem_Shutdown</a> after you call <a href = "..\generated\FMOD_EventSystem_Release.html">EventSystem::release</a>.<P>
+<li>Link with fmod_event_net.lib as well as fmod_event.lib.<P>
+<br>
+<br>
+<H2>Connecting to your game using FMOD Designer.</H2>
+<br>
+When your game is up and running using the FMOD Designer Network API, you can use the FMOD Designer tool to connect to it at any time.<br>
+To connect to your game :<br>
+<br>
+<li>Select "Audition -> Manage Connections..." from the menu.<P>
+<li>Add a new connection and fill in the relevant details. You can use the loopback address 127.0.0.1 if you want to run your game and FMOD Designer on the same machine.<P>
+<li>Click "Connect".<P>
+<li>Load a project containing some or all of the events that will play in the game. Note: FMOD Designer can't trigger new events within your game. If you want to hear the results of your tweaking, you must to trigger the relevant events from the game side.<P>
+<li>Now you can adjust the properties of event using the event property sheet in the event view, and envelopes / settings in event editor view.<P>
+<li>Save your changes in FMOD Designer using "File -> Save" at any time. Note: You must build the project again before these changes are made permanent in the .FEV file.<P>
+<br>
+<br>
+<br>
+<br>
+<br>
+</BODY>
+</HTML>

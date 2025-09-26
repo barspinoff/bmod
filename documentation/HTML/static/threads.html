@@ -1,0 +1,135 @@
+<LINK REL="stylesheet" href="styles.css">
+<HTML>
+<HEAD>
+<TITLE>Threads and thread safety</TITLE>
+</HEAD>
+<BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Firelight Technologies FMOD Ex</TD></TR>
+</TABLE>
+
+<H1>THREADS AND THREAD SAFETY</H1>
+
+<H2>Introduction</H2>
+This section will talk about the threads FMOD creates, and thread safety.
+
+<H2>FMOD threads types.</H2>
+FMOD has 4 main threads, and 2 of which are created at the time of <a href="..\generated\FMOD_System_Init.html">System::init</a>, and 2 of which are created only when you use certain flags.<br>
+They are<br>
+<br>
+<li> <b>Mixer thread</b>.  Software mixing thread, created at <a href="..\generated\FMOD_System_Init.html">System::init</a>.
+<li> <b>Stream thread</b>.  Thread used for decoding streams.  Created the first time a sound is loaded as a stream in <a href="..\generated\FMOD_System_CreateSound.html">System::createSound</a> with <a href="..\generated\FMOD_MODE.html">FMOD_CREATESTREAM</a>. or <a href="..\generated\FMOD_System_CreateStream.html">System::createStream</a>.
+<li> <b>Async loading thread</b>.  Created the first time a sound is loaded with the <a href="..\generated\FMOD_MODE.html">FMOD_NONBLOCKING</a> flag in <a href="..\generated\FMOD_System_CreateSound.html">System::createSound</a>.
+<li> <b>File reading thread</b>.  Thread used for reading from disk for streams, to then be decoded (decompressed) by the Stream thread.  Created the first time a sound is loaded as a stream in <a href="..\generated\FMOD_System_CreateSound.html">System::createSound</a> with <a href="..\generated\FMOD_MODE.html">FMOD_CREATESTREAM</a>. or <a href="..\generated\FMOD_System_CreateStream.html">System::createStream</a>.
+<br>
+<br>
+<br>
+<u>Exceptions.</u><br>
+<br>
+If <a href="..\generated\FMOD_INITFLAGS.html">FMOD_INIT_STREAM_FROM_UPDATE</a> is used, then the stream thread will not be created.<br>
+If <a href="..\generated\FMOD_OUTPUTTYPE.html">FMOD_OUTPUTTYPE_WAVWRITER_NRT</a> or <a href="..\generated\FMOD_OUTPUTTYPE.html">FMOD_OUTPUTTYPE_NOSOUND_NRT</a> are used, then the mixer thread will not be created.<br>
+<br>
+Everything else is run from the <b>main / game</b> thread, including <a href="..\generated\FMOD_System_Update.html">System::update</a> calculations.<br>
+
+<H2>FMOD threads priorities per platform.</H2>
+
+For reference, for your own thread code, here are the thread priorities used in FMOD per platform.<br>
+<br>
+<center>
+<b>Thread priority table.</b>
+<table border="2" cellpadding="0" cellspacing="0" style="width: 60%">
+  <tr>
+	<td width="12%" height="15"><b>Platform</b></td>
+    <td width="22%" height="15"><b><center>Mixer thread</center></b></td>
+    <td width="22%" height="15"><b><center>Stream thread</center></b></td>
+    <td width="22%" height="15"><b><center>Async loading thread</center></b></td>
+    <td width="22%" height="15"><b><center>File reading thread</center></b></td>
+  </tr>
+  <tr>
+    <td width="12%" height="15">Win32/Win64 (SetThreadPriority)</td>
+    <td width="22%" height="15"><center>THREAD_PRIORITY_TIME_CRITICAL</center></td>
+    <td width="22%" height="15"><center>THREAD_PRIORITY_HIGHEST</center></td>
+    <td width="22%" height="15"><center>THREAD_PRIORITY_ABOVE_NORMAL</center></td>
+    <td width="22%" height="15"><center>THREAD_PRIORITY_ABOVE_NORMAL</center></td>
+  </tr>
+  <tr>
+    <td width="12%" height="15">Linux/Linux64 (pthread_setschedparam)</td>
+    <td width="22%" height="15"><center>99</center></td>
+    <td width="22%" height="15"><center>94</center></td>
+    <td width="22%" height="15"><center>90</center></td>
+    <td width="22%" height="15"><center>90</center></td>
+  </tr>
+  <tr>
+    <td width="12%" height="15">Mac/Mac86 (MPSetTaskWeight)</td>
+    <td width="22%" height="15"><center>10000</center></td>
+    <td width="22%" height="15"><center>9000</center></td>
+    <td width="22%" height="15"><center>8000</center></td>
+    <td width="22%" height="15"><center>8000</center></td>
+  </tr>
+  <tr>
+    <td width="12%" height="15">PS2 (EE, CreateThread)</td>
+    <td width="22%" height="15"><center>1</center></td>
+    <td width="22%" height="15"><center>10</center></td>
+    <td width="22%" height="15"><center>17</center></td>
+    <td width="22%" height="15"><center>17</center></td>
+  </tr>
+  <tr>
+    <td width="12%" height="15">PSP (sceKernelCreateThread)</td>
+    <td width="22%" height="15"><center>8</center></td>
+    <td width="22%" height="15"><center>12</center></td>
+    <td width="22%" height="15"><center>16</center></td>
+    <td width="22%" height="15"><center>16</center></td>
+  </tr>
+  <tr>
+    <td width="12%" height="15">PS3 (sys_ppu_thread_create)</td>
+    <td width="22%" height="15"><center>0</center></td>
+    <td width="22%" height="15"><center>300</center></td>
+    <td width="22%" height="15"><center>600</center></td>
+    <td width="22%" height="15"><center>600</center></td>
+  </tr>
+  <tr>
+    <td width="12%" height="15">Xbox (SetThreadPriority)</td>
+    <td width="22%" height="15"><center>THREAD_PRIORITY_TIME_CRITICAL</center></td>
+    <td width="22%" height="15"><center>THREAD_PRIORITY_HIGHEST</center></td>
+    <td width="22%" height="15"><center>THREAD_PRIORITY_ABOVE_NORMAL</center></td>
+    <td width="22%" height="15"><center>THREAD_PRIORITY_ABOVE_NORMAL</center></td>
+  </tr>
+  <tr>
+    <td width="12%" height="15">Xbox 360 (HW Thread 4, SetThreadPriority)</td>
+    <td width="22%" height="15"><center>THREAD_PRIORITY_TIME_CRITICAL</center></td>
+    <td width="22%" height="15"><center>THREAD_PRIORITY_HIGHEST</center></td>
+    <td width="22%" height="15"><center>THREAD_PRIORITY_ABOVE_NORMAL</center></td>
+    <td width="22%" height="15"><center>THREAD_PRIORITY_ABOVE_NORMAL</center></td>
+  </tr>
+  <tr>
+    <td width="12%" height="15">Gamecube (OSCreateThread)</td>
+    <td width="22%" height="15"><center>0</center></td>
+    <td width="22%" height="15"><center>8</center></td>
+    <td width="22%" height="15"><center>12</center></td>
+    <td width="22%" height="15"><center>12</center></td>
+  </tr>
+  <tr>
+    <td width="12%" height="15">Wii (OSCreateThread)</td>
+    <td width="22%" height="15"><center>0</center></td>
+    <td width="22%" height="15"><center>8</center></td>
+    <td width="22%" height="15"><center>12</center></td>
+    <td width="22%" height="15"><center>12</center></td>
+  </tr>
+</table>
+</center>
+
+<H2>FMOD callbacks</H2>
+FMOD File and memory callbacks can possibly be called from an FMOD thread.  Remember that if you specify file or memory callbacks with fmod, to make sure that they are thread safe.  FMOD may call these callbacks from the stream thread, or <a href="..\generated\FMOD_MODE.html">FMOD_NONBLOCKING</a> thread at any time.
+
+<H2>Calling FMOD commands from different threads.</H2>
+Do not call FMOD commands from different threads!  This will lead to instability, corruption and possible crashes.<br>
+<br>
+Some people are tempted to put <a href="..\generated\FMOD_System_Update.html">System::update</a> into a separate thread, <b>Only do this if you criticalsection this and all other calls to fmod.</b>.<br>
+To make FMOD thread safe would involve wrapping every FMOD function in a critical section, which adds unnecessary overhead, so at this time FMOD Ex is remaining 'not thread safe' for the time being.
+
+
+<P>
+&nbsp;<P>
+</BODY>
+</HTML>

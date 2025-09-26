@@ -1,0 +1,49 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 11.00
+# Visual Studio 2010
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "fsbankex", "fsbankex.vcxproj", "{3808F935-5BB8-4DC5-996A-DB109D414467}"
+	ProjectSection(ProjectDependencies) = postProject
+		{B23A0483-266F-48ED-B897-D380FD56E256} = {B23A0483-266F-48ED-B897-D380FD56E256}
+	EndProjectSection
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "fsbanklibex", "..\..\..\lib\win\vs2010\fsbanklibex.vcxproj", "{C78A75FF-9738-4D3D-82AE-8BD397F95062}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "fmodex", "..\..\..\..\..\win\vs2010\fmodex.vcxproj", "{B23A0483-266F-48ED-B897-D380FD56E256}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug CL|Win32 = Debug CL|Win32
+		Debug|Win32 = Debug|Win32
+		Release CL|Win32 = Release CL|Win32
+		Release|Win32 = Release|Win32
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{3808F935-5BB8-4DC5-996A-DB109D414467}.Debug CL|Win32.ActiveCfg = Debug CL|Win32
+		{3808F935-5BB8-4DC5-996A-DB109D414467}.Debug CL|Win32.Build.0 = Debug CL|Win32
+		{3808F935-5BB8-4DC5-996A-DB109D414467}.Debug|Win32.ActiveCfg = Debug|Win32
+		{3808F935-5BB8-4DC5-996A-DB109D414467}.Debug|Win32.Build.0 = Debug|Win32
+		{3808F935-5BB8-4DC5-996A-DB109D414467}.Release CL|Win32.ActiveCfg = Release CL|Win32
+		{3808F935-5BB8-4DC5-996A-DB109D414467}.Release CL|Win32.Build.0 = Release CL|Win32
+		{3808F935-5BB8-4DC5-996A-DB109D414467}.Release|Win32.ActiveCfg = Release|Win32
+		{3808F935-5BB8-4DC5-996A-DB109D414467}.Release|Win32.Build.0 = Release|Win32
+		{C78A75FF-9738-4D3D-82AE-8BD397F95062}.Debug CL|Win32.ActiveCfg = Debug Static|Win32
+		{C78A75FF-9738-4D3D-82AE-8BD397F95062}.Debug CL|Win32.Build.0 = Debug Static|Win32
+		{C78A75FF-9738-4D3D-82AE-8BD397F95062}.Debug|Win32.ActiveCfg = Debug Static|Win32
+		{C78A75FF-9738-4D3D-82AE-8BD397F95062}.Debug|Win32.Build.0 = Debug Static|Win32
+		{C78A75FF-9738-4D3D-82AE-8BD397F95062}.Release CL|Win32.ActiveCfg = Release Static|Win32
+		{C78A75FF-9738-4D3D-82AE-8BD397F95062}.Release CL|Win32.Build.0 = Release Static|Win32
+		{C78A75FF-9738-4D3D-82AE-8BD397F95062}.Release|Win32.ActiveCfg = Release Static|Win32
+		{C78A75FF-9738-4D3D-82AE-8BD397F95062}.Release|Win32.Build.0 = Release Static|Win32
+		{B23A0483-266F-48ED-B897-D380FD56E256}.Debug CL|Win32.ActiveCfg = Debug Static|Win32
+		{B23A0483-266F-48ED-B897-D380FD56E256}.Debug CL|Win32.Build.0 = Debug Static|Win32
+		{B23A0483-266F-48ED-B897-D380FD56E256}.Debug|Win32.ActiveCfg = Debug Static|Win32
+		{B23A0483-266F-48ED-B897-D380FD56E256}.Debug|Win32.Build.0 = Debug Static|Win32
+		{B23A0483-266F-48ED-B897-D380FD56E256}.Release CL|Win32.ActiveCfg = Release Static|Win32
+		{B23A0483-266F-48ED-B897-D380FD56E256}.Release CL|Win32.Build.0 = Release Static|Win32
+		{B23A0483-266F-48ED-B897-D380FD56E256}.Release|Win32.ActiveCfg = Release Static|Win32
+		{B23A0483-266F-48ED-B897-D380FD56E256}.Release|Win32.Build.0 = Release Static|Win32
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal

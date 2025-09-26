@@ -1,0 +1,2 @@
+We cannot distribute the AT9 encoder lib, copy it from:
+"C:\Program Files (x86)\SCE\PSP2\External Tools\libatrac9-win\at9\libatrac9.dll"

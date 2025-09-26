@@ -1,0 +1,14 @@
+[OPTIONS]
+Compatibility=1.1 or later
+Compiled file=fmodex.chm
+Contents file=fmod4.hhc
+Default topic=HTML\static\introduction.html
+Display compile progress=No
+Full-text search=Yes
+Index file=fmod4.hhk
+Language=0xc09 English (Australia)
+Title=FMOD Ex
+
+
+[INFOTYPES]
+

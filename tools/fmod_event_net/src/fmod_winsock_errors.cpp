@@ -1,0 +1,119 @@
+/*
+    fmod_winsock_errors.cpp - Winsock error code strings
+    Copyright (c), Firelight Technologies Pty, Ltd. 2005.
+*/
+
+#include "fmod_settings.h"
+
+#ifdef PLATFORM_WINDOWS
+
+#ifdef DEBUG
+
+#include <winsock2.h>
+#include <windows.h>
+
+typedef struct
+{
+    int   error_code;
+    char *error_string;
+} FMOD_Winsock_Error_Type;
+
+#define WSERR(x) { x, "##x" }
+
+static FMOD_Winsock_Error_Type winsock_errors[] = 
+{
+    WSERR(WSAEINTR),
+    WSERR(WSAEINTR),
+    WSERR(WSAEBADF),
+    WSERR(WSAEACCES),
+    WSERR(WSAEFAULT),
+    WSERR(WSAEINVAL),
+    WSERR(WSAEMFILE),
+    WSERR(WSAEWOULDBLOCK),
+    WSERR(WSAEINPROGRESS),
+    WSERR(WSAEALREADY),
+    WSERR(WSAENOTSOCK),
+    WSERR(WSAEDESTADDRREQ),
+    WSERR(WSAEMSGSIZE),
+    WSERR(WSAEPROTOTYPE),
+    WSERR(WSAENOPROTOOPT),
+    WSERR(WSAEPROTONOSUPPORT),
+    WSERR(WSAESOCKTNOSUPPORT),
+    WSERR(WSAEOPNOTSUPP),
+    WSERR(WSAEPFNOSUPPORT),
+    WSERR(WSAEAFNOSUPPORT),
+    WSERR(WSAEADDRINUSE),
+    WSERR(WSAEADDRNOTAVAIL),
+    WSERR(WSAENETDOWN),
+    WSERR(WSAENETUNREACH),
+    WSERR(WSAENETRESET),
+    WSERR(WSAECONNABORTED),
+    WSERR(WSAECONNRESET),
+    WSERR(WSAENOBUFS),
+    WSERR(WSAEISCONN),
+    WSERR(WSAENOTCONN),
+    WSERR(WSAESHUTDOWN),
+    WSERR(WSAETOOMANYREFS),
+    WSERR(WSAETIMEDOUT),
+    WSERR(WSAECONNREFUSED),
+    WSERR(WSAELOOP),
+    WSERR(WSAENAMETOOLONG),
+    WSERR(WSAEHOSTDOWN),
+    WSERR(WSAEHOSTUNREACH),
+    WSERR(WSAENOTEMPTY),
+    WSERR(WSAEPROCLIM),
+    WSERR(WSAEUSERS),
+    WSERR(WSAEDQUOT),
+    WSERR(WSAESTALE),
+    WSERR(WSAEREMOTE),
+    WSERR(WSASYSNOTREADY),
+    WSERR(WSAVERNOTSUPPORTED),
+    WSERR(WSANOTINITIALISED),
+    WSERR(WSAEDISCON),
+    WSERR(WSAENOMORE),
+    WSERR(WSAECANCELLED),
+    WSERR(WSAEINVALIDPROCTABLE),
+    WSERR(WSAEINVALIDPROVIDER),
+    WSERR(WSAEPROVIDERFAILEDINIT),
+    WSERR(WSASYSCALLFAILURE),
+    WSERR(WSASERVICE_NOT_FOUND),
+    WSERR(WSATYPE_NOT_FOUND),
+    WSERR(WSA_E_NO_MORE),
+    WSERR(WSA_E_CANCELLED),
+    WSERR(WSAEREFUSED),
+    WSERR(WSAHOST_NOT_FOUND),
+    WSERR(WSATRY_AGAIN),
+    WSERR(WSANO_RECOVERY),
+    WSERR(WSANO_DATA),
+    WSERR(WSA_QOS_RECEIVERS),
+    WSERR(WSA_QOS_SENDERS),
+    WSERR(WSA_QOS_NO_SENDERS),
+    WSERR(WSA_QOS_NO_RECEIVERS),
+    WSERR(WSA_QOS_REQUEST_CONFIRMED),
+    WSERR(WSA_QOS_ADMISSION_FAILURE),
+    WSERR(WSA_QOS_POLICY_FAILURE),
+    WSERR(WSA_QOS_BAD_STYLE),
+    WSERR(WSA_QOS_BAD_OBJECT),
+    WSERR(WSA_QOS_TRAFFIC_CTRL_ERROR),
+    WSERR(WSA_QOS_GENERIC_ERROR),
+
+    { -1, (char *)-1 },
+};
+
+char *FMOD_Winsock_Error(int error_code)
+{
+    for (int i=0; winsock_errors[i].error_string != (char *)-1; i++)
+    {
+        if (winsock_errors[i].error_code == error_code)
+        {
+            return winsock_errors[i].error_string;
+        }
+    }
+
+    return "unknown error";
+}
+
+
+#endif
+
+#endif

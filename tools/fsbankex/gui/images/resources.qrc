@@ -1,0 +1,14 @@
+<RCC>
+    <qresource prefix="/" >
+        <file>icon_addfiles.png</file>
+        <file>icon_build.png</file>
+        <file>icon_cancel.png</file>
+        <file>icon_new.png</file>
+        <file>icon_open.png</file>
+        <file>icon_rebuild.png</file>
+        <file>icon_save.png</file>
+        <file>treeicon_bank.png</file>
+        <file>treeicon_sourcefile.png</file>
+        <file>treeicon_subsound.png</file>
+    </qresource>
+</RCC>

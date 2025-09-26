@@ -1,0 +1,172 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="Generated">
+      <UniqueIdentifier>{f2fc5164-0e45-45db-aa38-d39798847f30}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Resources">
+      <UniqueIdentifier>{2b8cdb7f-b0f9-4fb8-9117-389eed2fa7b2}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source">
+      <UniqueIdentifier>{cdc194dd-ae8b-4714-afa4-5208ed393f54}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\DSPNet">
+      <UniqueIdentifier>{98000b57-4486-4542-91d5-7276ee689ebb}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\DSPNet\Model">
+      <UniqueIdentifier>{feb4a9d3-e389-4494-95f0-70ae40b97c09}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\DSPNet\View">
+      <UniqueIdentifier>{20dea776-7af7-4a0a-89d2-21a4e9cbf040}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\Graph">
+      <UniqueIdentifier>{3eea8b8e-5a47-4693-8664-2e63dd44ae88}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\Graph\Model">
+      <UniqueIdentifier>{6782d5f1-b6e6-431a-a60a-06355526d36f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\Graph\View">
+      <UniqueIdentifier>{d7d873a0-c6d4-4d17-8a7b-4744b151f40b}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="..\GeneratedFiles\moc_channelhistory.cpp">
+      <Filter>Generated</Filter>
+    </ClCompile>
+    <ClCompile Include="..\GeneratedFiles\moc_codechistory.cpp">
+      <Filter>Generated</Filter>
+    </ClCompile>
+    <ClCompile Include="..\GeneratedFiles\moc_cpuhistory.cpp">
+      <Filter>Generated</Filter>
+    </ClCompile>
+    <ClCompile Include="..\GeneratedFiles\moc_dspnetgraph.cpp">
+      <Filter>Generated</Filter>
+    </ClCompile>
+    <ClCompile Include="..\GeneratedFiles\moc_dspnettree.cpp">
+      <Filter>Generated</Filter>
+    </ClCompile>
+    <ClCompile Include="..\GeneratedFiles\moc_linegraph.cpp">
+      <Filter>Generated</Filter>
+    </ClCompile>
+    <ClCompile Include="..\GeneratedFiles\moc_linegraphcontrol.cpp">
+      <Filter>Generated</Filter>
+    </ClCompile>
+    <ClCompile Include="..\GeneratedFiles\moc_mainform.cpp">
+      <Filter>Generated</Filter>
+    </ClCompile>
+    <ClCompile Include="..\GeneratedFiles\moc_profilerdspnetgraph.cpp">
+      <Filter>Generated</Filter>
+    </ClCompile>
+    <ClCompile Include="..\GeneratedFiles\moc_profilerform.cpp">
+      <Filter>Generated</Filter>
+    </ClCompile>
+    <ClCompile Include="..\GeneratedFiles\moc_profilerlinegraph.cpp">
+      <Filter>Generated</Filter>
+    </ClCompile>
+    <ClCompile Include="..\GeneratedFiles\moc_profilernetwork.cpp">
+      <Filter>Generated</Filter>
+    </ClCompile>
+    <ClCompile Include="..\GeneratedFiles\qrc_resources.cpp">
+      <Filter>Generated</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\helpers.cpp">
+      <Filter>Source</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\main.cpp">
+      <Filter>Source</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\mainform.cpp">
+      <Filter>Source</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\profilerform.cpp">
+      <Filter>Source</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\profilernetwork.cpp">
+      <Filter>Source</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\dspnetnode.cpp">
+      <Filter>Source\DSPNet\Model</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\dspnettree.cpp">
+      <Filter>Source\DSPNet\Model</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\dspnetgraph.cpp">
+      <Filter>Source\DSPNet\View</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\profilerdspnetgraph.cpp">
+      <Filter>Source\DSPNet\View</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\channelhistory.cpp">
+      <Filter>Source\Graph\Model</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\codechistory.cpp">
+      <Filter>Source\Graph\Model</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\cpuhistory.cpp">
+      <Filter>Source\Graph\Model</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\linegraph.cpp">
+      <Filter>Source\Graph\View</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\linegraphcontrol.cpp">
+      <Filter>Source\Graph\View</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\profilerlinegraph.cpp">
+      <Filter>Source\Graph\View</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="..\Resources\fmod_profiler.rc">
+      <Filter>Resources</Filter>
+    </ResourceCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="..\..\images\resources.qrc">
+      <Filter>Resources</Filter>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="..\..\src\helpers.h">
+      <Filter>Source</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\src\mainform.h">
+      <Filter>Source</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\src\profilerform.h">
+      <Filter>Source</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\src\profilernetwork.h">
+      <Filter>Source</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\src\dspnetnode.h">
+      <Filter>Source\DSPNet\Model</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\src\dspnettree.h">
+      <Filter>Source\DSPNet\Model</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\src\dspnetgraph.h">
+      <Filter>Source\DSPNet\View</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\src\profilerdspnetgraph.h">
+      <Filter>Source\DSPNet\View</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\src\channelhistory.h">
+      <Filter>Source\Graph\Model</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\src\codechistory.h">
+      <Filter>Source\Graph\Model</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\src\cpuhistory.h">
+      <Filter>Source\Graph\Model</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\src\linegraph.h">
+      <Filter>Source\Graph\View</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\src\linegraphcontrol.h">
+      <Filter>Source\Graph\View</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\src\profilerlinegraph.h">
+      <Filter>Source\Graph\View</Filter>
+    </ClInclude>
+  </ItemGroup>
+</Project>

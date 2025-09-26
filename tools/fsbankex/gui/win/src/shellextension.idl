@@ -1,0 +1,34 @@
+// shellextension.idl : IDL source for shellextension
+//
+
+// This file will be processed by the MIDL tool to
+// produce the type library (shellextension.tlb) and marshalling code.
+
+import "oaidl.idl";
+import "ocidl.idl";
+
+[
+	object,
+	uuid(CB8E2FC6-1D13-49D9-BCC6-BA73220D33CE),
+	helpstring("IFSBankShellExtension Interface"),
+	pointer_default(unique)
+]
+interface IFSBankShellExtension : IUnknown{
+};
+[
+	uuid(6711C893-AE1F-4300-B870-EB647314790E),
+	version(1.0),
+	helpstring("shellextension 1.0 Type Library")
+]
+library shellextensionLib
+{
+	importlib("stdole2.tlb");
+	[
+		uuid(E094CB20-69B3-47ED-B588-CC44A83853F9),
+		helpstring("FSBankShellExtension Class")
+	]
+	coclass FSBankShellExtension
+	{
+		[default] interface IFSBankShellExtension;
+	};
+};

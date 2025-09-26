@@ -1,0 +1,70 @@
+<LINK REL="stylesheet" href="styles.css">
+<HTML>
+<HEAD>
+<TITLE>3D Sound</TITLE>
+</HEAD>
+<BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Firelight Technologies FMOD Ex</TD></TR>
+</TABLE>
+<h1>3D Reverb Tutorial</h1>
+
+<h2>Introduction</h2>
+It is common for environments to exhibit different reverberation characteristics in different locations.  Ideally as the listener moves throughout the virtual environment, the sound of the reverberation should change accordingly. This change in reverberation properties can be modeled in FMOD Ex by using the built in 3D <a href="reverb.html">Reverb API</a>. <b>Note:</b> This technique applies to <a href="../generated/FMOD_MODE.html">software channels</a>.
+
+<h2>3D Reverbs</h2>
+The 3D reverb system works by allowing you to place multiple virtual reverbs within the 3D world. Each reverb defines:
+<br/><ul>
+<li>Its position within the 3D world</li>
+<li>The area, or sphere of influence affected by the reverb (with minimum and maximum distances)</li>
+<li>The reverberation properties of the area</li>
+</ul>
+At runtime, FMOD Ex interpolates (or morphs) between the characteristics of 3D reverbs according to the listener's proximity and the position and overlap of the reverbs. This method allows FMOD Ex to use a single reverb DSP unit to provide a dynamic reverberation within the 3D world. This process is illustrated in the image below. 
+<br>
+<img src="./3dreverb.png"/>
+<br>
+When the listener is within the sphere of effect of one or more 3D reverbs, the listener hears a weighted combination of the affecting reverbs. When the listener is outside the coverage of all 3D reverbs, the reverb reverts to the default ambient reverb setting. It is important to note that this technique will only place add reverb to 3D sounds. To place reverb effects on 2D sounds, you will need to make an additional to call <a href="../generated/FMOD_System_SetReverbProperties.html">System::setReverbProperties</a> (which will incur a small CPU and memory hit).
+<br><br>
+The interpolation of 3D reverbs is only an estimation of how the multiple reverberations within the environment may sound. In some cases, greater realism is required. In these situations we suggest using multiple physical reverbs as described in the tutorial '<a href="./usingmultiplereverbs.htm">'Using multiple reverbs</a>'.
+<br>
+<h2>Set the default ambient reverb</h2>
+In this section will we look at setting the default <a href="../generated/FMOD_System_SetReverbAmbientProperties.html">ambient reverb settings</a>. This is important, as FMOD Ex will use these settings when the listener is not standing within an area affected by any of the 3D reverbs. In this example, we will use the reverb present <a href="../generated/FMOD_REVERB_PRESETS.html">FMOD_PRESET_OFF</a>.
+<br/>
+<pre>
+FMOD_REVERB_PROPERTIES prop1 = FMOD_PRESET_OFF;
+system->setReverbAmbientProperties(&prop1);
+</pre>
+<h2>Create a 3D Reverb</h2>
+We will now create a virtual reverb, using the call <a href="../generated/FMOD_System_CreateReverb.html">System::createReverb</a>, then set the characteristics of the reverb using <a href="../generated/FMOD_Reverb_SetProperties.html">Reverb::setProperties</a>.
+<br>
+<pre>
+FMOD::Reverb	 *reverb;
+result = system->createReverb(&#38reverb);
+FMOD_REVERB_PROPERTIES prop2 = FMOD_PRESET_CONCERTHALL;
+reverb->setProperties(&#38prop2);
+</pre>
+<h2>Set 3D Attributes</h2>
+The 3D attributes of the reverb must now be set. The method <a href="../generated/FMOD_Reverb_Set3DAttributes.html">Reverb::set3DAttributes</a> allows us to set the origin position, as well as the area of coverage using the minimum distance and maximum distance.
+<br>
+<pre>
+FMOD_VECTOR pos = { -10.0f, 0.0f, 0.0f };
+float mindist = 10.0f; 
+float maxdist = 20.0f;
+reverb->set3DAttributes(&#38pos, mindist, maxdist);
+</pre>
+<br>
+As the 3D reverb uses the position of the listener in its weighting calculation, we also need to ensure that the location of the listener is set using <a href="../generated/FMOD_System_Set3DListenerAttributes.html">System::set3dListenerAtrributes</a>.
+<br>
+<pre>
+FMOD_VECTOR  listenerpos  = { 0.0f, 0.0f, -1.0f };
+system->set3DListenerAttributes(0, &#38listenerpos, 0, 0, 0);
+</pre>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+</BODY>
+</HTML>

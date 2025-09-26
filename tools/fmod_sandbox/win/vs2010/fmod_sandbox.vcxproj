@@ -1,0 +1,205 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|Win32">
+      <Configuration>Debug</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|Win32">
+      <Configuration>Release</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{7F7B21D8-5230-42C0-98E4-9BB27B9659B9}</ProjectGuid>
+    <RootNamespace>fmod_sandbox</RootNamespace>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <CharacterSet>NotSet</CharacterSet>
+    <WholeProgramOptimization>false</WholeProgramOptimization>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <CharacterSet>NotSet</CharacterSet>
+    <WholeProgramOptimization>false</WholeProgramOptimization>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings">
+  </ImportGroup>
+  <ImportGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'" Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup>
+    <_ProjectFileVersion>10.0.40219.1</_ProjectFileVersion>
+    <OutDir Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">..\version\</OutDir>
+    <IntDir Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">$(SolutionDir)_builds\$(ProjectName)\$(Configuration)\$(Platform)\</IntDir>
+    <OutDir Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">..\version\</OutDir>
+    <IntDir Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">$(SolutionDir)_builds\$(ProjectName)\$(Configuration)\$(Platform)\</IntDir>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <PreBuildEvent>
+      <Command>echo Process Qt for Sandbox sources...
+..\..\..\..\win\bin\perl.exe -I..\..\..\..\scripts ..\..\..\fmod_designer\scripts\process_qt.pl ..\..\src ..\..\images ..\GeneratedFiles
+</Command>
+    </PreBuildEvent>
+    <ClCompile>
+      <Optimization>Disabled</Optimization>
+      <AdditionalIncludeDirectories>..\..\..\..\src;..\..\..\fmod_event\src;..\..\..\fmod_event_net\src;..\GeneratedFiles;..\inc\Ogre;$(QTDIR)\include;$(QTDIR)\include\QtCore;$(QTDIR)\include\QtGui;$(QTDIR)\include\QtXml;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>WIN32;UNICODE;DEBUG;_DEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <StringPooling>false</StringPooling>
+      <BasicRuntimeChecks>EnableFastChecks</BasicRuntimeChecks>
+      <RuntimeLibrary>MultiThreadedDebugDLL</RuntimeLibrary>
+      <WarningLevel>Level3</WarningLevel>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+    </ClCompile>
+    <Link>
+      <AdditionalDependencies>qtmaind.lib;QtCored4.lib;QtGuid4.lib;QtXmld4.lib;OgreMain_d.lib;winmm.lib;wsock32.lib;msacm32.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalLibraryDirectories>..\lib;$(QTDIR)\lib\crt10;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <SubSystem>Windows</SubSystem>
+      <OptimizeReferences>
+      </OptimizeReferences>
+      <EnableCOMDATFolding>
+      </EnableCOMDATFolding>
+      <TargetMachine>MachineX86</TargetMachine>
+    </Link>
+    <PostBuildEvent>
+      <Command>echo Copying Qt libs...
+copy $(QTDIR)\lib\crt10\QtCored4.dll $(OutDir)
+copy $(QTDIR)\lib\crt10\QtGuid4.dll $(OutDir)
+copy $(QTDIR)\lib\crt10\QtXmld4.dll $(OutDir)
+copy ..\bin\* $(OutDir)
+echo Copying media...
+xcopy /Y ..\..\media $(OutDir)media\
+echo Copying CRT libs...
+copy "$(VCInstallDir)\redist\Debug_NonRedist\x86\Microsoft.VC100.DebugCRT\msvcp100d.dll" $(OutDir)
+copy "$(VCInstallDir)\redist\Debug_NonRedist\x86\Microsoft.VC100.DebugCRT\msvcr100d.dll" $(OutDir)</Command>
+    </PostBuildEvent>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <PreBuildEvent>
+      <Command>echo Process Qt for Sandbox sources...
+..\..\..\..\win\bin\perl.exe -I..\..\..\..\scripts ..\..\..\fmod_designer\scripts\process_qt.pl ..\..\src ..\..\images ..\GeneratedFiles
+</Command>
+    </PreBuildEvent>
+    <ClCompile>
+      <Optimization>MaxSpeed</Optimization>
+      <AdditionalIncludeDirectories>..\..\..\..\src;..\..\..\fmod_event\src;..\..\..\fmod_event_net\src;..\GeneratedFiles;..\inc\Ogre;$(QTDIR)\include;$(QTDIR)\include\QtCore;$(QTDIR)\include\QtGui;$(QTDIR)\include\QtXml;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>WIN32;UNICODE;NDEBUG;QT_NO_DEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <StringPooling>true</StringPooling>
+      <BasicRuntimeChecks>Default</BasicRuntimeChecks>
+      <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
+      <WarningLevel>Level3</WarningLevel>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+    </ClCompile>
+    <Link>
+      <AdditionalDependencies>qtmain.lib;QtCore4.lib;QtGui4.lib;QtXml4.lib;OgreMain.lib;winmm.lib;wsock32.lib;msacm32.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalLibraryDirectories>..\lib;$(QTDIR)\lib\crt10;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <SubSystem>Windows</SubSystem>
+      <OptimizeReferences>true</OptimizeReferences>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <TargetMachine>MachineX86</TargetMachine>
+    </Link>
+    <PostBuildEvent>
+      <Command>echo Copying Qt libs...
+copy $(QTDIR)\lib\crt10\QtCore4.dll $(OutDir)
+copy $(QTDIR)\lib\crt10\QtGui4.dll $(OutDir)
+copy $(QTDIR)\lib\crt10\QtXml4.dll $(OutDir)
+copy ..\bin\* $(OutDir)
+echo Copying media... 
+xcopy /Y ..\..\media $(OutDir)media\
+echo Copying CRT libs...
+copy "$(VCInstallDir)\redist\x86\Microsoft.VC100.CRT\msvcp100.dll" $(OutDir)
+copy "$(VCInstallDir)\redist\x86\Microsoft.VC100.CRT\msvcr100.dll" $(OutDir)</Command>
+    </PostBuildEvent>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="..\GeneratedFiles\moc_collapsible_subsection.cpp" />
+    <ClCompile Include="..\GeneratedFiles\moc_file_io.cpp" />
+    <ClCompile Include="..\GeneratedFiles\moc_game_engine.cpp" />
+    <ClCompile Include="..\GeneratedFiles\moc_loaded_project_tree_widget.cpp" />
+    <ClCompile Include="..\GeneratedFiles\moc_log_manager.cpp" />
+    <ClCompile Include="..\GeneratedFiles\moc_main_form.cpp" />
+    <ClCompile Include="..\GeneratedFiles\moc_notification_area_widget.cpp" />
+    <ClCompile Include="..\GeneratedFiles\moc_preferences_dialog.cpp" />
+    <ClCompile Include="..\GeneratedFiles\moc_project_properties_dialog.cpp" />
+    <ClCompile Include="..\GeneratedFiles\moc_property_sheet_widget.cpp" />
+    <ClCompile Include="..\GeneratedFiles\moc_reverb_control.cpp" />
+    <ClCompile Include="..\GeneratedFiles\moc_sound_emitter.cpp" />
+    <ClCompile Include="..\GeneratedFiles\moc_sound_emitter_list_widget.cpp" />
+    <ClCompile Include="..\GeneratedFiles\moc_sound_manager.cpp" />
+    <ClCompile Include="..\GeneratedFiles\moc_tree_filter.cpp" />
+    <ClCompile Include="..\GeneratedFiles\qrc_resources.cpp" />
+    <ClCompile Include="..\..\src\main.cpp" />
+    <ClCompile Include="..\..\src\file_io.cpp" />
+    <ClCompile Include="..\..\src\game_engine.cpp" />
+    <ClCompile Include="..\..\src\helper_functions.cpp" />
+    <ClCompile Include="..\..\src\log_manager.cpp" />
+    <ClCompile Include="..\..\src\manipulator.cpp" />
+    <ClCompile Include="..\..\src\sound_emitter.cpp" />
+    <ClCompile Include="..\..\src\sound_manager.cpp" />
+    <ClCompile Include="..\..\src\sound_mesh.cpp" />
+    <ClCompile Include="..\..\src\collapsible_subsection.cpp" />
+    <ClCompile Include="..\..\src\loaded_project_tree_widget.cpp" />
+    <ClCompile Include="..\..\src\main_form.cpp" />
+    <ClCompile Include="..\..\src\notification_area_widget.cpp" />
+    <ClCompile Include="..\..\src\preferences_dialog.cpp" />
+    <ClCompile Include="..\..\src\project_properties_dialog.cpp" />
+    <ClCompile Include="..\..\src\property_sheet_widget.cpp" />
+    <ClCompile Include="..\..\src\reverb_control.cpp" />
+    <ClCompile Include="..\..\src\sound_emitter_list_widget.cpp" />
+    <ClCompile Include="..\..\src\tree_filter.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="..\resources\fmod_sandbox.rc" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="..\..\images\resources.qrc" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="..\..\src\file_io.h" />
+    <ClInclude Include="..\..\src\game_engine.h" />
+    <ClInclude Include="..\..\src\helper_functions.h" />
+    <ClInclude Include="..\..\src\log_manager.h" />
+    <ClInclude Include="..\..\src\manipulator.h" />
+    <ClInclude Include="..\..\src\sound_emitter.h" />
+    <ClInclude Include="..\..\src\sound_manager.h" />
+    <ClInclude Include="..\..\src\sound_mesh.h" />
+    <ClInclude Include="..\..\src\collapsible_subsection.h" />
+    <ClInclude Include="..\..\src\loaded_project_tree_widget.h" />
+    <ClInclude Include="..\..\src\main_form.h" />
+    <ClInclude Include="..\..\src\notification_area_widget.h" />
+    <ClInclude Include="..\..\src\preferences_dialog.h" />
+    <ClInclude Include="..\..\src\project_properties_dialog.h" />
+    <ClInclude Include="..\..\src\property_sheet_widget.h" />
+    <ClInclude Include="..\..\src\reverb_control.h" />
+    <ClInclude Include="..\..\src\sound_emitter_list_widget.h" />
+    <ClInclude Include="..\..\src\tree_filter.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\..\win\vs2010\fmodex.vcxproj">
+      <Project>{b23a0483-266f-48ed-b897-d380fd56e256}</Project>
+      <ReferenceOutputAssembly>false</ReferenceOutputAssembly>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\fmod_event\win\vs2010\fmod_event.vcxproj">
+      <Project>{b4efe61e-3196-41cd-b05b-09f29fd6ccbb}</Project>
+      <ReferenceOutputAssembly>false</ReferenceOutputAssembly>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\fmod_event_net\win\vs2010\fmod_event_net.vcxproj">
+      <Project>{a71a8859-4f17-4137-9f67-8530fdd7cd71}</Project>
+      <ReferenceOutputAssembly>false</ReferenceOutputAssembly>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+  </ImportGroup>
+</Project>

@@ -1,0 +1,192 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="Исходные файлы">
+      <UniqueIdentifier>{4FC737F1-C7A5-4376-A066-2A32D752A2FE}</UniqueIdentifier>
+      <Extensions>cpp;c;cc;cxx;c++;cppm;ixx;def;odl;idl;hpj;bat;asm;asmx</Extensions>
+    </Filter>
+    <Filter Include="Файлы заголовков">
+      <UniqueIdentifier>{93995380-89BD-4b04-88EB-625FBE52EBFC}</UniqueIdentifier>
+      <Extensions>h;hh;hpp;hxx;h++;hm;inl;inc;ipp;xsd</Extensions>
+    </Filter>
+    <Filter Include="Файлы ресурсов">
+      <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD02}</UniqueIdentifier>
+      <Extensions>rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav;mfcribbon-ms</Extensions>
+    </Filter>
+    <Filter Include="Исходные файлы\event">
+      <UniqueIdentifier>{b8578f74-8430-49d2-94af-59ed92cb7d83}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Исходные файлы\fmod">
+      <UniqueIdentifier>{7e63d64a-378c-49db-9e5e-d741c7448cd2}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Исходные файлы\fmod\kernel">
+      <UniqueIdentifier>{a144284b-3940-4294-9b63-91fd0e1ccacd}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Исходные файлы\fmod\platform">
+      <UniqueIdentifier>{060ff153-05af-4a2a-82f7-3b4601399fc8}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Исходные файлы\lib">
+      <UniqueIdentifier>{f848eadf-418b-4e47-bba1-05494f15f56d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Исходные файлы\lib\dlmalloc">
+      <UniqueIdentifier>{a8f5ec94-427d-4e17-b189-0a5587a4883e}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="..\..\..\fmod_event\src\fmod_buckethash.cpp">
+      <Filter>Исходные файлы\event</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\fmod_event\src\fmod_compositionconditions.cpp">
+      <Filter>Исходные файлы\event</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\fmod_event\src\fmod_compositioncore.cpp">
+      <Filter>Исходные файлы\event</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\fmod_event\src\fmod_compositionentities.cpp">
+      <Filter>Исходные файлы\event</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\fmod_event\src\fmod_event.cpp">
+      <Filter>Исходные файлы\event</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\fmod_event\src\fmod_eventcategoryi.cpp">
+      <Filter>Исходные файлы\event</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\fmod_event\src\fmod_eventdatavisitor.cpp">
+      <Filter>Исходные файлы\event</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\fmod_event\src\fmod_eventenvelope.cpp">
+      <Filter>Исходные файлы\event</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\fmod_event\src\fmod_eventgroupi.cpp">
+      <Filter>Исходные файлы\event</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\fmod_event\src\fmod_eventi.cpp">
+      <Filter>Исходные файлы\event</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\fmod_event\src\fmod_eventimpl_complex.cpp">
+      <Filter>Исходные файлы\event</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\fmod_event\src\fmod_eventimpl_simple.cpp">
+      <Filter>Исходные файлы\event</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\fmod_event\src\fmod_eventinstancepool.cpp">
+      <Filter>Исходные файлы\event</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\fmod_event\src\fmod_eventlayer.cpp">
+      <Filter>Исходные файлы\event</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\fmod_event\src\fmod_eventparameteri.cpp">
+      <Filter>Исходные файлы\event</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\fmod_event\src\fmod_eventprojecti.cpp">
+      <Filter>Исходные файлы\event</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\fmod_event\src\fmod_eventqueue.cpp">
+      <Filter>Исходные файлы\event</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\fmod_event\src\fmod_eventreverb.cpp">
+      <Filter>Исходные файлы\event</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\fmod_event\src\fmod_eventsound.cpp">
+      <Filter>Исходные файлы\event</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\fmod_event\src\fmod_eventsystem.cpp">
+      <Filter>Исходные файлы\event</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\fmod_event\src\fmod_eventsystemi.cpp">
+      <Filter>Исходные файлы\event</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\fmod_event\src\fmod_eventuserproperty.cpp">
+      <Filter>Исходные файлы\event</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\fmod_event\src\fmod_musicengine.cpp">
+      <Filter>Исходные файлы\event</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\fmod_event\src\fmod_musicsystemi.cpp">
+      <Filter>Исходные файлы\event</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\fmod_event\src\fmod_riffreader.cpp">
+      <Filter>Исходные файлы\event</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\fmod_event\src\fmod_segmentplayer.cpp">
+      <Filter>Исходные файлы\event</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\fmod_event\src\fmod_simplemempool.cpp">
+      <Filter>Исходные файлы\event</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\fmod_event\src\fmod_soundbank.cpp">
+      <Filter>Исходные файлы\event</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\fmod_event\src\fmod_sounddef.cpp">
+      <Filter>Исходные файлы\event</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\src\fmod_soundi.cpp">
+      <Filter>Исходные файлы\fmod</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\src\fmod_globals.cpp">
+      <Filter>Исходные файлы\fmod</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\src\fmod_metadata.cpp">
+      <Filter>Исходные файлы\fmod</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\src\fmod_string.cpp">
+      <Filter>Исходные файлы\fmod\kernel</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\src\fmod_stringw.cpp">
+      <Filter>Исходные файлы\fmod\kernel</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\src\fmod_thread.cpp">
+      <Filter>Исходные файлы\fmod\kernel</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\src\fmod_time.cpp">
+      <Filter>Исходные файлы\fmod\kernel</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\src\fmod_debug.cpp">
+      <Filter>Исходные файлы\fmod\kernel</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\src\fmod_file.cpp">
+      <Filter>Исходные файлы\fmod\kernel</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\src\fmod_file_disk.cpp">
+      <Filter>Исходные файлы\fmod\kernel</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\src\fmod_file_memory.cpp">
+      <Filter>Исходные файлы\fmod\kernel</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\src\fmod_file_null.cpp">
+      <Filter>Исходные файлы\fmod\kernel</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\src\fmod_file_user.cpp">
+      <Filter>Исходные файлы\fmod\kernel</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\src\fmod_memory.cpp">
+      <Filter>Исходные файлы\fmod\kernel</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\src\fmod_memorytracker.cpp">
+      <Filter>Исходные файлы\fmod\kernel</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\src\fmod_net.cpp">
+      <Filter>Исходные файлы\fmod\kernel</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\win\src\fmod_os_misc.cpp">
+      <Filter>Исходные файлы\fmod\platform</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\lib\dlmalloc\dlmalloc.cpp">
+      <Filter>Исходные файлы\lib\dlmalloc</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\src\fmod_file_net.cpp">
+      <Filter>Исходные файлы\fmod\kernel</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\win\src\fmod_os_net.cpp">
+      <Filter>Исходные файлы\fmod\platform</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\..\win\src\MeteredSection.cpp">
+      <Filter>Исходные файлы\fmod\platform</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="..\resources\fmod_event.rc">
+      <Filter>Файлы ресурсов</Filter>
+    </ResourceCompile>
+  </ItemGroup>
+</Project>

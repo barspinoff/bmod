@@ -1,0 +1,261 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 45;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		AF1DAB5413E2368A001B4B76 /* mathops.c in Sources */ = {isa = PBXBuildFile; fileRef = AF1DAB5213E2368A001B4B76 /* mathops.c */; };
+		AF1DAB5513E2368A001B4B76 /* plc.c in Sources */ = {isa = PBXBuildFile; fileRef = AF1DAB5313E2368A001B4B76 /* plc.c */; };
+		AFC645EA10BCE4BC005E5E8E /* bands.c in Sources */ = {isa = PBXBuildFile; fileRef = AFC645B710BCE4BC005E5E8E /* bands.c */; };
+		AFC645EE10BCE4BC005E5E8E /* celt.c in Sources */ = {isa = PBXBuildFile; fileRef = AFC645BB10BCE4BC005E5E8E /* celt.c */; };
+		AFC645F010BCE4BC005E5E8E /* cwrs.c in Sources */ = {isa = PBXBuildFile; fileRef = AFC645BD10BCE4BC005E5E8E /* cwrs.c */; };
+		AFC645F310BCE4BC005E5E8E /* entcode.c in Sources */ = {isa = PBXBuildFile; fileRef = AFC645C010BCE4BC005E5E8E /* entcode.c */; };
+		AFC645F510BCE4BC005E5E8E /* entdec.c in Sources */ = {isa = PBXBuildFile; fileRef = AFC645C210BCE4BC005E5E8E /* entdec.c */; };
+		AFC645F710BCE4BC005E5E8E /* entenc.c in Sources */ = {isa = PBXBuildFile; fileRef = AFC645C410BCE4BC005E5E8E /* entenc.c */; };
+		AFC645FD10BCE4BC005E5E8E /* header.c in Sources */ = {isa = PBXBuildFile; fileRef = AFC645CA10BCE4BC005E5E8E /* header.c */; };
+		AFC645FF10BCE4BC005E5E8E /* kfft_single.c in Sources */ = {isa = PBXBuildFile; fileRef = AFC645CC10BCE4BC005E5E8E /* kfft_single.c */; };
+		AFC6460110BCE4BC005E5E8E /* kiss_fft.c in Sources */ = {isa = PBXBuildFile; fileRef = AFC645CE10BCE4BC005E5E8E /* kiss_fft.c */; };
+		AFC6460510BCE4BC005E5E8E /* laplace.c in Sources */ = {isa = PBXBuildFile; fileRef = AFC645D210BCE4BC005E5E8E /* laplace.c */; };
+		AFC6460810BCE4BC005E5E8E /* mdct.c in Sources */ = {isa = PBXBuildFile; fileRef = AFC645D510BCE4BC005E5E8E /* mdct.c */; };
+		AFC6460B10BCE4BC005E5E8E /* modes.c in Sources */ = {isa = PBXBuildFile; fileRef = AFC645D810BCE4BC005E5E8E /* modes.c */; };
+		AFC6460E10BCE4BC005E5E8E /* pitch.c in Sources */ = {isa = PBXBuildFile; fileRef = AFC645DB10BCE4BC005E5E8E /* pitch.c */; };
+		AFC6461210BCE4BC005E5E8E /* quant_bands.c in Sources */ = {isa = PBXBuildFile; fileRef = AFC645DF10BCE4BC005E5E8E /* quant_bands.c */; };
+		AFC6461610BCE4BC005E5E8E /* rate.c in Sources */ = {isa = PBXBuildFile; fileRef = AFC645E310BCE4BC005E5E8E /* rate.c */; };
+		AFC6461910BCE4BC005E5E8E /* vq.c in Sources */ = {isa = PBXBuildFile; fileRef = AFC645E610BCE4BC005E5E8E /* vq.c */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		AF1DAB5213E2368A001B4B76 /* mathops.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = mathops.c; sourceTree = "<group>"; };
+		AF1DAB5313E2368A001B4B76 /* plc.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = plc.c; sourceTree = "<group>"; };
+		AFC645B710BCE4BC005E5E8E /* bands.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = bands.c; sourceTree = "<group>"; };
+		AFC645BB10BCE4BC005E5E8E /* celt.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = celt.c; sourceTree = "<group>"; };
+		AFC645BD10BCE4BC005E5E8E /* cwrs.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = cwrs.c; sourceTree = "<group>"; };
+		AFC645C010BCE4BC005E5E8E /* entcode.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = entcode.c; sourceTree = "<group>"; };
+		AFC645C210BCE4BC005E5E8E /* entdec.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = entdec.c; sourceTree = "<group>"; };
+		AFC645C410BCE4BC005E5E8E /* entenc.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = entenc.c; sourceTree = "<group>"; };
+		AFC645CA10BCE4BC005E5E8E /* header.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = header.c; sourceTree = "<group>"; };
+		AFC645CC10BCE4BC005E5E8E /* kfft_single.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = kfft_single.c; sourceTree = "<group>"; };
+		AFC645CE10BCE4BC005E5E8E /* kiss_fft.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = kiss_fft.c; sourceTree = "<group>"; };
+		AFC645D210BCE4BC005E5E8E /* laplace.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = laplace.c; sourceTree = "<group>"; };
+		AFC645D510BCE4BC005E5E8E /* mdct.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = mdct.c; sourceTree = "<group>"; };
+		AFC645D810BCE4BC005E5E8E /* modes.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = modes.c; sourceTree = "<group>"; };
+		AFC645DB10BCE4BC005E5E8E /* pitch.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = pitch.c; sourceTree = "<group>"; };
+		AFC645DF10BCE4BC005E5E8E /* quant_bands.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = quant_bands.c; sourceTree = "<group>"; };
+		AFC645E310BCE4BC005E5E8E /* rate.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = rate.c; sourceTree = "<group>"; };
+		AFC645E610BCE4BC005E5E8E /* vq.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = vq.c; sourceTree = "<group>"; };
+		D2AAC0630554660B00DB518D /* celt_encoder.dylib */ = {isa = PBXFileReference; explicitFileType = "compiled.mach-o.dylib"; includeInIndex = 0; path = celt_encoder.dylib; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		08FB7794FE84155DC02AAC07 /* celt_encoder_dylib */ = {
+			isa = PBXGroup;
+			children = (
+				08FB7795FE84155DC02AAC07 /* Source */,
+				1AB674ADFE9D54B511CA2CBB /* Products */,
+			);
+			name = celt_encoder_dylib;
+			sourceTree = "<group>";
+		};
+		08FB7795FE84155DC02AAC07 /* Source */ = {
+			isa = PBXGroup;
+			children = (
+				AFC645B710BCE4BC005E5E8E /* bands.c */,
+				AFC645BB10BCE4BC005E5E8E /* celt.c */,
+				AFC645BD10BCE4BC005E5E8E /* cwrs.c */,
+				AFC645C010BCE4BC005E5E8E /* entcode.c */,
+				AFC645C210BCE4BC005E5E8E /* entdec.c */,
+				AFC645C410BCE4BC005E5E8E /* entenc.c */,
+				AFC645CA10BCE4BC005E5E8E /* header.c */,
+				AFC645CC10BCE4BC005E5E8E /* kfft_single.c */,
+				AFC645CE10BCE4BC005E5E8E /* kiss_fft.c */,
+				AFC645D210BCE4BC005E5E8E /* laplace.c */,
+				AF1DAB5213E2368A001B4B76 /* mathops.c */,
+				AFC645D510BCE4BC005E5E8E /* mdct.c */,
+				AFC645D810BCE4BC005E5E8E /* modes.c */,
+				AFC645DB10BCE4BC005E5E8E /* pitch.c */,
+				AF1DAB5313E2368A001B4B76 /* plc.c */,
+				AFC645DF10BCE4BC005E5E8E /* quant_bands.c */,
+				AFC645E310BCE4BC005E5E8E /* rate.c */,
+				AFC645E610BCE4BC005E5E8E /* vq.c */,
+			);
+			name = Source;
+			sourceTree = "<group>";
+		};
+		1AB674ADFE9D54B511CA2CBB /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				D2AAC0630554660B00DB518D /* celt_encoder.dylib */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXHeadersBuildPhase section */
+		D2AAC0600554660B00DB518D /* Headers */ = {
+			isa = PBXHeadersBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXHeadersBuildPhase section */
+
+/* Begin PBXNativeTarget section */
+		D2AAC0620554660B00DB518D /* celt_encoder_dylib */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 1DEB914A08733D8E0010E9CD /* Build configuration list for PBXNativeTarget "celt_encoder_dylib" */;
+			buildPhases = (
+				D2AAC0600554660B00DB518D /* Headers */,
+				D2AAC0610554660B00DB518D /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = celt_encoder_dylib;
+			productName = celt_encoder_dylib;
+			productReference = D2AAC0630554660B00DB518D /* celt_encoder.dylib */;
+			productType = "com.apple.product-type.library.dynamic";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		08FB7793FE84155DC02AAC07 /* Project object */ = {
+			isa = PBXProject;
+			buildConfigurationList = 1DEB914E08733D8E0010E9CD /* Build configuration list for PBXProject "celt_encoder_dylib" */;
+			compatibilityVersion = "Xcode 3.1";
+			developmentRegion = English;
+			hasScannedForEncodings = 1;
+			knownRegions = (
+				English,
+				Japanese,
+				French,
+				German,
+			);
+			mainGroup = 08FB7794FE84155DC02AAC07 /* celt_encoder_dylib */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				D2AAC0620554660B00DB518D /* celt_encoder_dylib */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXSourcesBuildPhase section */
+		D2AAC0610554660B00DB518D /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AFC645EA10BCE4BC005E5E8E /* bands.c in Sources */,
+				AFC645EE10BCE4BC005E5E8E /* celt.c in Sources */,
+				AFC645F010BCE4BC005E5E8E /* cwrs.c in Sources */,
+				AFC645F310BCE4BC005E5E8E /* entcode.c in Sources */,
+				AFC645F510BCE4BC005E5E8E /* entdec.c in Sources */,
+				AFC645F710BCE4BC005E5E8E /* entenc.c in Sources */,
+				AFC645FD10BCE4BC005E5E8E /* header.c in Sources */,
+				AFC645FF10BCE4BC005E5E8E /* kfft_single.c in Sources */,
+				AFC6460110BCE4BC005E5E8E /* kiss_fft.c in Sources */,
+				AFC6460510BCE4BC005E5E8E /* laplace.c in Sources */,
+				AFC6460810BCE4BC005E5E8E /* mdct.c in Sources */,
+				AFC6460B10BCE4BC005E5E8E /* modes.c in Sources */,
+				AFC6460E10BCE4BC005E5E8E /* pitch.c in Sources */,
+				AFC6461210BCE4BC005E5E8E /* quant_bands.c in Sources */,
+				AFC6461610BCE4BC005E5E8E /* rate.c in Sources */,
+				AFC6461910BCE4BC005E5E8E /* vq.c in Sources */,
+				AF1DAB5413E2368A001B4B76 /* mathops.c in Sources */,
+				AF1DAB5513E2368A001B4B76 /* plc.c in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		1DEB914B08733D8E0010E9CD /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				PRODUCT_NAME = celt_encoder;
+			};
+			name = Debug;
+		};
+		1DEB914C08733D8E0010E9CD /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				PRODUCT_NAME = celt_encoder;
+			};
+			name = Release;
+		};
+		1DEB914F08733D8E0010E9CD /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ARCHS = (
+					x86_64,
+					i386,
+				);
+				DEAD_CODE_STRIPPING = NO;
+				DEPLOYMENT_POSTPROCESSING = NO;
+				GCC_DEBUGGING_SYMBOLS = full;
+				GCC_ENABLE_CPP_EXCEPTIONS = NO;
+				GCC_ENABLE_CPP_RTTI = NO;
+				GCC_GENERATE_DEBUGGING_SYMBOLS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = FMOD_CELT_ENCODER;
+				MACOSX_DEPLOYMENT_TARGET = 10.4;
+				ONLY_ACTIVE_ARCH = YES;
+				PREBINDING = NO;
+				SDKROOT = macosx10.5;
+				STRIP_INSTALLED_PRODUCT = NO;
+			};
+			name = Debug;
+		};
+		1DEB915008733D8E0010E9CD /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ARCHS = (
+					x86_64,
+					i386,
+				);
+				DEAD_CODE_STRIPPING = YES;
+				DEPLOYMENT_POSTPROCESSING = YES;
+				GCC_DEBUGGING_SYMBOLS = full;
+				GCC_ENABLE_CPP_EXCEPTIONS = NO;
+				GCC_ENABLE_CPP_RTTI = NO;
+				GCC_GENERATE_DEBUGGING_SYMBOLS = NO;
+				GCC_OPTIMIZATION_LEVEL = 2;
+				GCC_PREPROCESSOR_DEFINITIONS = FMOD_CELT_ENCODER;
+				MACOSX_DEPLOYMENT_TARGET = 10.4;
+				ONLY_ACTIVE_ARCH = NO;
+				PREBINDING = NO;
+				SDKROOT = macosx10.5;
+				STRIP_INSTALLED_PRODUCT = NO;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		1DEB914A08733D8E0010E9CD /* Build configuration list for PBXNativeTarget "celt_encoder_dylib" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				1DEB914B08733D8E0010E9CD /* Debug */,
+				1DEB914C08733D8E0010E9CD /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		1DEB914E08733D8E0010E9CD /* Build configuration list for PBXProject "celt_encoder_dylib" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				1DEB914F08733D8E0010E9CD /* Debug */,
+				1DEB915008733D8E0010E9CD /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 08FB7793FE84155DC02AAC07 /* Project object */;
+}

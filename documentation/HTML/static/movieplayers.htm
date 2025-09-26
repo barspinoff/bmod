@@ -1,0 +1,123 @@
+<LINK REL="stylesheet" href="styles.css">
+<HTML>
+<HEAD>
+<TITLE>FMOD Ex and movie players</TITLE>
+</HEAD>
+<BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Firelight Technologies FMOD Ex</TD></TR>
+</TABLE>
+
+<H1>FMOD Ex and movie players</H1>
+
+<H2>Introduction</H2>
+This section describes how to have FMOD happily coexist with various movie playback systems available. <br>
+
+<h2>Windows</h2>
+If you need to get a handle to FMOD's internal DirectSound pointer, you can share it by calling <a href="..\generated\FMOD_System_GetOutputHandle.html">System::getOutputHandle</a> and casting it to the appropriate pointer type.<br>
+Windows allows multiple directsound interfaces to be created, so this may not be necessary.<br />
+
+<h2>XBox 360</h2>
+If you need to get a handle to FMOD's internal XAudio2 pointer to pass to a movie player, you can share it by calling <a href="..\generated\FMOD_System_GetOutputHandle.html">System::getOutputHandle</a> and casting it to the appropriate pointer type.<br>
+If the movie player has already initialized XAudio2, you can stop FMOD from initializing XAudio2 by using FMOD_360_EXTRADRIVERDATA in fmodxbox360.h, and pass the existing XAudio2 handle to 'xaudio2instance'.<br />
+
+<h2>Playstation 3</h2>
+A movie player can generally create its own libaudio output port and it will run along side FMOD.<br />
+If it does not work when sharing a SPURS instance, it may be because of the SPURS mode FMOD is running in.<br />
+By default, FMOD uses only one SPURS task for both the mixer and stream decoding. This SPURS task is created with <i>no context</i>, so cannot swap out.
+<br />
+If you look in fmodps3.h, you will see the FMOD_PS3_SPURSMODE enumerations. You can use these to set the SPURS behaviour in FMOD_PS3_EXTRADRIVERDATA. <br />
+<br />
+There are three modes,<br />
+<br />
+<li>FMOD_PS3_SPURSMODE_NOCONTEXT        - described above, which is the default.
+<li>FMOD_PS3_SPURSMODE_CREATECONTEXT    - same as above, but created with a context, so hence can be swapped out.
+<li>FMOD_PS3_SPURSMODE_TWOTASKS         - Mode that used to be used in 4.26 and below by default.   This uses 2 SPURS tasks, one for mpeg stream decoding and one for mixing.
+<br />
+<br />
+If the movie player has initialized libAudio, go to fmodps3.h again and set cell_audio_initialized from the FMOD_PS3_EXTRADRIVERDATA structure to TRUE.  This will stop FMOD from trying to reinitialize it.<br />
+You then define the audio port number used with the cell_audio_port member of the FMOD_PS3_EXTRADRIVERDATA structure.<br />
+
+<h2>Wii</h2>
+If the movie player has initialized AX, go to fmodwii.h and set audiolibsinitialized from the FMOD_PS3_EXTRADRIVERDATA structure to TRUE.  This will stop FMOD from trying to reinitialize it.<br />
+Otherwise the movie player must not initialize AI/AX/MIX if FMOD has already done so first.<br />
+
+<h2>PlayStation 2.</h2>
+
+This section describes how to have FMOD happily coexist with various movie playback systems available.
+
+The main causes on conflicts between other middleware that uses audio or the IOP, and FMOD are:<br>
+<br>
+<b><u>Conflict between the SPU2 DMA channels.</u></b>  There are 2 of these.  <u>DMA channel 0</u> and <u>DMA channel 1</u>.  By default FMOD uses SPU2 DMA channel 0 for software mixing, and DMA core 1 for uploading sample data and for streaming to.  This means DMA core 1 is used when <a href="..\generated\FMOD_System_CreateSound.html">System::createSound</a> is being executed to load a PS2 FSB file, or streaming using <a href="..\generated\FMOD_System_CreateStream.html">System::createStream</a>.  To work around this issue see the following tips.
+	<li><b>Turn off the FMOD software mixer.</b>  This is already done if you are using the _reduced version of the library.  This will free up <u>DMA Channel 0</u>.  Most of the time you are not going to need the FMOD software mixer.  You can do this by using <a href="..\generated\FMOD_System_Init.html">System::init</a> with the <a href="..\generated\FMOD_INITFLAGS.html">FMOD_INIT_DISABLESOFTWARE</a> flag.
+	<li><b>Swap FMOD's mixer/upload channel usage around.</b>  If the 3rd party software still uses <u>DMA Channel 1</u> (the channel FMOD uses for bank uploads and streaming), you can either change your 3rd party software to use <u>DMA Channel 0</u> instead of <u>DMA Channel 1</u>, or tell FMOD to swap its usage around by specifying <a href="..\generated\FMOD_INITFLAGS.html">FMOD_INIT_PS2_SWAPDMACHANNELS</a>.  If you didn't turn the software mixer off, this would make FMOD use <u>DMA Channel 0</u> for streams and sample bank uploads, and <u>DMA Channel 1</u> for the software mixer.
+<br>
+<br>
+<br>
+<b><u>Conflict on the SIFCMD ports.</u></b>  If your middleware or your own code is using the SIFCMD sony library to communicate with the IOP, then if you dont take care to share the SIFCMD buffers and ports with FMOD, messages will get lost and unexpected behaviour will occur in FMOD and your 3rd party software.
+	<li><b>If you want to initialize your 3rd party software <u>after</u> FMOD.</b>  Use this information if the code has a way to set up its SIFCMD usage.  Note that FMOD uses SIFCMD port <b>0, 1 and 2</b>, and has a <b>buffer size of 16</b>.
+	<li><b>If you want to initialize your 3rd party software <u>before</u> FMOD.</b>  If FMOD is initialized first, call <a href="..\generated\FMOD_System_Init.html">System::init</a> and use FMOD_PS2_EXTRADRIVERDATA structure from <b>fmodps2.h</b>.  Also load your FMODEX.IRX or FMODEXD.IRX with command line parameters to allow the IOP side to get the same information.  For more detailed information on this see the comment above the FMOD_PS2_EXTRADRIVERDATA declaration in <b>fmodps2.h</b>.
+<br>
+<br>
+<br>
+<b><u>SPU2 ram usage and SPU2 hardware voice usage.</u></b>  Because FMOD and the middleware might not know about each other, they might allocate memory or use SPU2 voices without any regard for the other.
+	<li><b>Use FMOD_SPU2_Alloc / FMOD_SPU2_GetRawAddress / FMOD_SPU2_Free.</b>  Use these functions to set aside SPU2 ram for other middleware usage.
+	<li><b>Use FMOD_SPU2_ReserveVoice.</b>  Use this function to set aside an SPU2 voice for other middleware usage.
+<br>
+<br>
+<br>
+<ul><h3>Bink on PS2</h3></ul>
+Here is a quick way to get FMOD PS2 and Bink to co-exist.<br>
+<br>	
+Initialize FMOD first.<br>
+<PRE>
+FMOD_System_Init(system, numchannels, FMOD_INIT_PS2_SWAPDMACHANNELS, NULL);
+</PRE>
+<br>
+Initialize Bink<br>
+<br>
+<PRE>
+MovieBuffer = sceSifAllocIopHeap( RAD_IOPMemoryAmount( RAD_IOP_NEED_CORE1 ) );
+RAD_IOPMemoryAmount(RAD_IOP_NEED_CORE1) ));
+if ( !RAD_IOPStartUp( 1, 3, MovieBuffer, RAD_IOP_NEED_CORE1|RAD_IOP_NO_INIT_LIBSD ) )
+{
+	sceSifFreeIopHeap(MovieBuffer);
+	// error
+}
+RAD_IOPHardwareVolumes(1, 0x3fff, 0x3fff, 0x3fff, 0x3fff);
+BinkSoundUseRAD_IOP(1);
+</PRE>
+
+<h2>Playstation Portable</h2>
+In order to co-exist with movie players, libWave needs to be used for audio output. This output mode is not as efficient as
+the Simple Audio output mode (default in FMOD).
+<br><br>
+What you can do is switch FMOD to use libWave on the fly when a movie needs to be played, and after the move is finished,
+switch FMOD back to Simple Audio. This can be done using the <a href="..\generated\FMOD_PSP_ChangeOutputMode.html">FMOD_PSP_ChangeOutputMode</a> function declared in
+<b>fmodpsp.h</b>.
+
+<h2>Xbox 1 (Obsolete)</h2>
+The main causes on conflicts between other middleware that uses audio on the XBox, and FMOD are:<br>
+<br>
+<b><u>"DSOUND: CMcpxAPU::AllocateVoices: Error: Not enough free hardware voices".</u></b>  By default FMOD assumes it is in total control of the audio, so it allocates every XBox audio voice.  If another 3rd party software application tries to allocate a hardware voice it will fail.  
+	<li>Use <a href="..\generated\FMOD_System_SetHardwareChannels.html">System::setHardwareChannels</a>.</b>  To get around this issue just call <a href="..\generated\FMOD_System_SetHardwareChannels.html">System::setHardwareChannels</a> to reduce the count.  XBox has around 192 HW2D voices so you could reduce this and still have plenty of voices free.
+<br>
+<li><b><u>DSP Image incorrect.</u></b>  FMOD has an internal MCP DSP image that it loads.  It is stripped down to save memory, (hundreds of kilobytes) by removing unnescessary features.  This may conflict with other 3rd party software that relies on a standard DSP image such as Microsoft's dsstdfx.bin.
+	<li><b>Use FMOD_SpecifyEffectsImage.</b>  This functionality is not available at this time.  Contact support.
+	<li><b>Make the other software use FMOD's image.</b>  This functionality is not available at this time.  Contact support.
+<br>
+<li><b><u>Needs access to the XBox LPDIRECTSOUND handle.</u></b>  If the 3rd party software is initialized second, it may want to use the XBox LPDIRECTSOUND handle.
+	<li><b>Use <a href="..\generated\FMOD_System_GetOutputHandle.html">System::getOutputHandle</a>.</b> If you need to get a handle to FMOD's internal DirectSound pointer, you can share it by calling <a href="..\generated\FMOD_System_GetOutputHandle.html">System::getOutputHandle</a> and casting it to the appropriate pointer type.
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+
+<P>
+&nbsp;<P>
+</BODY>
+</HTML>

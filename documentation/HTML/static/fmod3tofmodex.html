@@ -1,0 +1,51 @@
+<LINK REL="stylesheet" HREF="styles.css">
+<HTML>
+<HEAD>
+<TITLE>Transitioning between FMOD 3 and FMOD Ex.  API differences</TITLE>
+</HEAD>
+<BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Firelight Technologies FMOD Ex</TD></TR>
+</TABLE>
+
+<H1>TRANSITIONING BETWEEN FMOD 3 AND FMOD EX.  API DIFFERENCES</H1>
+
+<H2>Introduction</H2>
+This section will describe some of the differences between FMOD 3 and FMOD Ex, if you are used to the old API and have difficulty understanding the difference between the 2 APIs.<br>
+It will answer some of the more common questions usually beginning with "What happened to.."<br>
+
+<H2>FMOD 3 had streams, sample and music APIs, now what?</H2>
+All combined into the one class <b>Sound</b>.  This leads to a much leaner and streamlined API.  To create a stream just use <a href="..\generated\FMOD_System_CreateStream.html">System::createStream</a> or FMOD_CREATESTREAM flag with <a href="..\generated\FMOD_System_CreateSound.html">System::createSound</a>.<br>
+Music files loaded with the old music api would just be opened as a stream.  As you could now load these types of sounds as a static sample (yes you can decode a whole mod into memory as PCM) it would possibly take hundreds of megabytes of ram, so even if you specify <a href="..\generated\FMOD_System_CreateSound.html">System::createSound</a> to load a mod/s3m/xm/it file, it will still open it as a stream.  To force it to a sample (not used as often) simply use FMOD_CREATESAMPLE flag in <a href="..\generated\FMOD_System_CreateSound.html">System::createSound</a>.
+<br>
+The old 'music' formats (mod/s3m/xm/it/midi) now being streams means you can also do cool things like place effects on music formats (<a href="..\generated\FMOD_Channel_AddDSP.html">Channel::addDSP</a>), or treat them like a normal channel with <a href="..\generated\FMOD_Channel_SetVolume.html">Channel::setVolume</a> / <a href="..\generated\FMOD_Channel_SetFrequency.html">Channel::setFrequency</a> etc and therefore can even 3d position them!.
+<H2>Channels are now objects instead of just integer handles</H2>
+FMOD Ex now takes a more object oriented approach than FMOD 3.  Channel objects are still reference counted though!  So if the channel handle you have is stolen, FMOD Ex will still know not to update the newly playing channel with commands issued from the old channel handle.<br>
+Channel stealing should be less prevalent now thanks to virtual channels.  You can now allocate a pool of many hundreds or even thousands of channels which will never run out, and they all succeed when you try to play them all at once.  This is thanks to FMOD Ex's new <b>virtual voice system</b>.<br>
+<H2>Volume and pan</H2>
+FMOD 3 used volume 0-255 (silent to full volume) and pan 0-255 (left to right), but now FMOD Ex takes a floating point number for each.<br>
+FMOD Ex now uses <b>0.0 to 1.0</b> for volume (silent to full), and <b>-1.0 to +1.0</b> for pan (left to right, 0.0 = center).<br>
+<H2>Frequency</H2>
+FMOD 3 used integer frequencies.  FMOD Ex now uses floating point frequencies.  Now you can get far greater accuracy for sound playback (ie you can now set 44100.5 instead of having to choose between 44100 and 44101) which is important when trying to do exact playback synchronization between 2 streams of different bpm for example.
+<H2>FSOUND_GetError is gone</H2>
+FMOD 3 used a global error code for determining what an error was.  This was a pretty bad design choice, as internal and multithreaded FMOD calls could contaminate the global error code.<br>
+FMOD Ex now uses a much cleaner error return code for every single function.  This is not affected by the previously mentioned issues.<br>
+<H2>What happened to FSOUND_SetSFXMasterVolume? or How do I perform master volume?</H2>
+FMOD 3 used this function to scale all non music oriented channel volumes.<br>
+FMOD Ex now uses 'ChannelGroups' which are far more powerful, and to scale all channels by a master volume, just use <a href="..\generated\FMOD_System_GetMasterChannelGroup.html">System::getMasterChannelGroup</a> then <a href="..\generated\FMOD_ChannelGroup_SetVolume.html">ChannelGroup::setVolume</a>.<br>
+Using ChannelGroups you can now have multiple master volume groups, and other exciting features such as DSP submixing.<br>
+<H2>MOD/S3M/XM/IT channels used to take up channels in FMOD 3's main channel pool so I had to adjust FSOUND_Init, do I have to do this with <a href="..\generated\FMOD_System_Init.html">System::init</a>?</H2>
+No.  MOD/S3M/XM/IT (and now MIDI) have their own channel pools that do not affect the number in <a href="..\generated\FMOD_System_Init.html">System::init</a>.  Just select a number of channels that YOU are going to use, don't worry about what FMOD Ex is doing internally.   To you playing a MOD/S3M/XM/IT/MID uses <b>1</b> channel.
+<H2>Where is FSOUND_SetHWND?</H2>
+FMOD Ex is global focus, or windowless by default.  If you really need to focus the audio on a particular window in FMOD_OUTPUTTYPE_DSOUND mode on win32/win64, pass the hwnd as the extradriverdata parameter in <a href="..\generated\FMOD_System_Init.html">System::init</a>
+<H2>Where is FSOUND_GetCurrentLevels?</H2>
+Use <a href="..\generated\FMOD_System_GetWaveData.html">System::getWaveData</a> or <a href="..\generated\FMOD_Channel_GetWaveData.html">Channel::getWaveData</a>.  It is far more flexible.
+<H2>FSOUND_Update is now System::update.</H2>
+Call <a href="..\generated\FMOD_System_Update.html">System::update</a> once a frame in your game loop.  This is nescessary to update various aspects of FMOD Ex.<br>
+
+
+<P>
+&nbsp;<P>
+</BODY>
+</HTML>

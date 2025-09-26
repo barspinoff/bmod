@@ -1,0 +1,412 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug CL|Win32">
+      <Configuration>Debug CL</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Debug|Win32">
+      <Configuration>Debug</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release CL|Win32">
+      <Configuration>Release CL</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|Win32">
+      <Configuration>Release</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{3808F935-5BB8-4DC5-996A-DB109D414467}</ProjectGuid>
+    <RootNamespace>fsbankex</RootNamespace>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release CL|Win32'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <CharacterSet>NotSet</CharacterSet>
+    <WholeProgramOptimization>false</WholeProgramOptimization>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug CL|Win32'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <CharacterSet>NotSet</CharacterSet>
+    <WholeProgramOptimization>false</WholeProgramOptimization>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <CharacterSet>NotSet</CharacterSet>
+    <WholeProgramOptimization>false</WholeProgramOptimization>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <CharacterSet>NotSet</CharacterSet>
+    <WholeProgramOptimization>false</WholeProgramOptimization>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings">
+  </ImportGroup>
+  <ImportGroup Condition="'$(Configuration)|$(Platform)'=='Release CL|Win32'" Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Condition="'$(Configuration)|$(Platform)'=='Debug CL|Win32'" Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'" Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup>
+    <_ProjectFileVersion>10.0.40219.1</_ProjectFileVersion>
+    <OutDir Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">..\..\..\..\..\win\version\tools\</OutDir>
+    <IntDir Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">$(SolutionDir)_builds\$(ProjectName)\$(Configuration)\$(Platform)\</IntDir>
+    <OutDir Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">..\..\..\..\..\win\version\tools\</OutDir>
+    <IntDir Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">$(SolutionDir)_builds\$(ProjectName)\$(Configuration)\$(Platform)\</IntDir>
+    <OutDir Condition="'$(Configuration)|$(Platform)'=='Debug CL|Win32'">..\..\..\..\..\win\version\tools\</OutDir>
+    <IntDir Condition="'$(Configuration)|$(Platform)'=='Debug CL|Win32'">$(SolutionDir)_builds\$(ProjectName)\$(Configuration)\$(Platform)\</IntDir>
+    <OutDir Condition="'$(Configuration)|$(Platform)'=='Release CL|Win32'">..\..\..\..\..\win\version\tools\</OutDir>
+    <IntDir Condition="'$(Configuration)|$(Platform)'=='Release CL|Win32'">$(SolutionDir)_builds\$(ProjectName)\$(Configuration)\$(Platform)\</IntDir>
+    <TargetName Condition="'$(Configuration)|$(Platform)'=='Release CL|Win32'">$(ProjectName)cl</TargetName>
+    <TargetName Condition="'$(Configuration)|$(Platform)'=='Debug CL|Win32'">$(ProjectName)cl</TargetName>
+    <TargetName Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">$(ProjectName)</TargetName>
+    <TargetName Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">$(ProjectName)</TargetName>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <PreBuildEvent>
+      <Command>echo Process Qt for FSBankEx sources...
+..\..\..\..\..\win\bin\perl.exe -I..\..\..\..\..\scripts ..\..\..\..\fmod_designer\scripts\process_qt.pl ..\..\src ..\..\images ..\GeneratedFiles _GUI
+</Command>
+    </PreBuildEvent>
+    <ClCompile>
+      <Optimization>Disabled</Optimization>
+      <AdditionalIncludeDirectories>..\..\..\lib\src;..\..\..\..\..\src;$(QTDIR)\include;$(QTDIR)\include\QtCore;$(QTDIR)\include\QtGui;$(QTDIR)\include\QtXml;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>WIN32;UNICODE;DEBUG;_DEBUG;_GUI;_CRT_SECURE_NO_DEPRECATE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <StringPooling>false</StringPooling>
+      <BasicRuntimeChecks>EnableFastChecks</BasicRuntimeChecks>
+      <RuntimeLibrary>MultiThreadedDebugDLL</RuntimeLibrary>
+      <WarningLevel>Level3</WarningLevel>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+    </ClCompile>
+    <Link>
+      <AdditionalDependencies>qtmaind.lib;QtCored4.lib;QtGuid4.lib;QtXmld4.lib;winmm.lib;wsock32.lib;msacm32.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalLibraryDirectories>$(QTDIR)\lib\crt10;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <SubSystem>Windows</SubSystem>
+      <OptimizeReferences>
+      </OptimizeReferences>
+      <EnableCOMDATFolding>
+      </EnableCOMDATFolding>
+      <TargetMachine>MachineX86</TargetMachine>
+    </Link>
+    <PostBuildEvent>
+      <Command>set fsbank_libs_dir=..\..\..\lib\lib
+echo Copying Qt libs...
+copy $(QTDIR)\lib\crt10\QtCored4.dll $(OutDir)
+copy $(QTDIR)\lib\crt10\QtGuid4.dll $(OutDir)
+copy $(QTDIR)\lib\crt10\QtXmld4.dll $(OutDir)
+echo Copying encoder libs...
+copy %fsbank_libs_dir%\celt\win\celt_encoder.dll $(OutDir)
+copy %fsbank_libs_dir%\gcadpcm\win\dsptool.dll $(OutDir)
+copy %fsbank_libs_dir%\hevag\win\vagconv2.dll $(OutDir)
+copy %fsbank_libs_dir%\mp2\win\twolame.dll $(OutDir)
+copy %fsbank_libs_dir%\mp3\win\libmp3lame.dll $(OutDir)
+copy %fsbank_libs_dir%\vag\win\encvag.dll $(OutDir)
+copy %fsbank_libs_dir%\xma\win\xmaencoder.dll $(OutDir)
+copy %fsbank_libs_dir%\xwma\win\xwmaencoder.dll $(OutDir)
+copy %fsbank_libs_dir%\vorbis\win\libvorbis.dll $(OutDir)
+copy %fsbank_libs_dir%\vorbis\win\libogg.dll $(OutDir)
+copy %fsbank_libs_dir%\vorbis\win\libvorbisfile.dll $(OutDir)
+echo Copying CRT libs...
+copy "$(VCInstallDir)\redist\Debug_NonRedist\x86\Microsoft.VC100.DebugCRT\msvcp100d.dll" $(OutDir)
+copy "$(VCInstallDir)\redist\Debug_NonRedist\x86\Microsoft.VC100.DebugCRT\msvcr100d.dll" $(OutDir)</Command>
+    </PostBuildEvent>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <PreBuildEvent>
+      <Command>echo Process Qt for FSBankEx sources...
+..\..\..\..\..\win\bin\perl.exe -I..\..\..\..\..\scripts ..\..\..\..\fmod_designer\scripts\process_qt.pl ..\..\src ..\..\images ..\GeneratedFiles _GUI
+</Command>
+    </PreBuildEvent>
+    <ClCompile>
+      <Optimization>MaxSpeed</Optimization>
+      <AdditionalIncludeDirectories>..\..\..\lib\src;..\..\..\..\..\src;$(QTDIR)\include;$(QTDIR)\include\QtCore;$(QTDIR)\include\QtGui;$(QTDIR)\include\QtXml;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>WIN32;UNICODE;NDEBUG;_GUI;QT_NO_DEBUG;_CRT_SECURE_NO_DEPRECATE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <StringPooling>true</StringPooling>
+      <BasicRuntimeChecks>Default</BasicRuntimeChecks>
+      <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
+      <WarningLevel>Level3</WarningLevel>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+    </ClCompile>
+    <Link>
+      <AdditionalDependencies>qtmain.lib;QtCore4.lib;QtGui4.lib;QtXml4.lib;winmm.lib;wsock32.lib;msacm32.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalLibraryDirectories>$(QTDIR)\lib\crt10;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <SubSystem>Windows</SubSystem>
+      <OptimizeReferences>true</OptimizeReferences>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <TargetMachine>MachineX86</TargetMachine>
+    </Link>
+    <PostBuildEvent>
+      <Command>set fsbank_libs_dir=..\..\..\lib\lib
+echo Copying Qt libs...
+copy $(QTDIR)\lib\crt10\QtCore4.dll $(OutDir)
+copy $(QTDIR)\lib\crt10\QtGui4.dll $(OutDir)
+copy $(QTDIR)\lib\crt10\QtXml4.dll $(OutDir)
+echo Copying encoder libs...
+copy %fsbank_libs_dir%\celt\win\celt_encoder.dll $(OutDir)
+copy %fsbank_libs_dir%\gcadpcm\win\dsptool.dll $(OutDir)
+copy %fsbank_libs_dir%\hevag\win\vagconv2.dll $(OutDir)
+copy %fsbank_libs_dir%\mp2\win\twolame.dll $(OutDir)
+copy %fsbank_libs_dir%\mp3\win\libmp3lame.dll $(OutDir)
+copy %fsbank_libs_dir%\vag\win\encvag.dll $(OutDir)
+copy %fsbank_libs_dir%\xma\win\xmaencoder.dll $(OutDir)
+copy %fsbank_libs_dir%\xwma\win\xwmaencoder.dll $(OutDir)
+copy %fsbank_libs_dir%\vorbis\win\libvorbis.dll $(OutDir)
+copy %fsbank_libs_dir%\vorbis\win\libogg.dll $(OutDir)
+copy %fsbank_libs_dir%\vorbis\win\libvorbisfile.dll $(OutDir)
+echo Copying CRT libs...
+copy "$(VCInstallDir)\redist\x86\Microsoft.VC100.CRT\msvcp100.dll" $(OutDir)
+copy "$(VCInstallDir)\redist\x86\Microsoft.VC100.CRT\msvcr100.dll" $(OutDir)</Command>
+    </PostBuildEvent>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug CL|Win32'">
+    <PreBuildEvent>
+      <Command>echo Process Qt for FSBankEx sources...
+..\..\..\..\..\win\bin\perl.exe -I..\..\..\..\..\scripts ..\..\..\..\fmod_designer\scripts\process_qt.pl ..\..\src ..\..\images ..\GeneratedFiles _GUI
+</Command>
+    </PreBuildEvent>
+    <ClCompile>
+      <Optimization>Disabled</Optimization>
+      <AdditionalIncludeDirectories>..\..\..\lib\src;..\..\..\..\..\src;$(QTDIR)\include;$(QTDIR)\include\QtCore;$(QTDIR)\include\QtGui;$(QTDIR)\include\QtXml;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>WIN32;UNICODE;DEBUG;_DEBUG;_CONSOLE;_CRT_SECURE_NO_DEPRECATE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <StringPooling>false</StringPooling>
+      <BasicRuntimeChecks>EnableFastChecks</BasicRuntimeChecks>
+      <RuntimeLibrary>MultiThreadedDebugDLL</RuntimeLibrary>
+      <WarningLevel>Level3</WarningLevel>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+    </ClCompile>
+    <Link>
+      <AdditionalDependencies>qtmaind.lib;QtCored4.lib;QtGuid4.lib;QtXmld4.lib;winmm.lib;wsock32.lib;msacm32.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalLibraryDirectories>$(QTDIR)\lib\crt10;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <SubSystem>Console</SubSystem>
+      <OptimizeReferences>
+      </OptimizeReferences>
+      <EnableCOMDATFolding>
+      </EnableCOMDATFolding>
+      <TargetMachine>MachineX86</TargetMachine>
+    </Link>
+    <PostBuildEvent>
+      <Command>set fsbank_libs_dir=..\..\..\lib\lib
+echo Copying Qt libs...
+copy $(QTDIR)\lib\crt10\QtCored4.dll $(OutDir)
+copy $(QTDIR)\lib\crt10\QtGuid4.dll $(OutDir)
+copy $(QTDIR)\lib\crt10\QtXmld4.dll $(OutDir)
+echo Copying encoder libs...
+copy %fsbank_libs_dir%\celt\win\celt_encoder.dll $(OutDir)
+copy %fsbank_libs_dir%\gcadpcm\win\dsptool.dll $(OutDir)
+copy %fsbank_libs_dir%\hevag\win\vagconv2.dll $(OutDir)
+copy %fsbank_libs_dir%\mp2\win\twolame.dll $(OutDir)
+copy %fsbank_libs_dir%\mp3\win\libmp3lame.dll $(OutDir)
+copy %fsbank_libs_dir%\vag\win\encvag.dll $(OutDir)
+copy %fsbank_libs_dir%\xma\win\xmaencoder.dll $(OutDir)
+copy %fsbank_libs_dir%\xwma\win\xwmaencoder.dll $(OutDir)
+copy %fsbank_libs_dir%\vorbis\win\libvorbis.dll $(OutDir)
+copy %fsbank_libs_dir%\vorbis\win\libogg.dll $(OutDir)
+copy %fsbank_libs_dir%\vorbis\win\libvorbisfile.dll $(OutDir)
+echo Copying CRT libs...
+copy "$(VCInstallDir)\redist\Debug_NonRedist\x86\Microsoft.VC100.DebugCRT\msvcp100d.dll" $(OutDir)
+copy "$(VCInstallDir)\redist\Debug_NonRedist\x86\Microsoft.VC100.DebugCRT\msvcr100d.dll" $(OutDir)</Command>
+    </PostBuildEvent>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release CL|Win32'">
+    <PreBuildEvent>
+      <Command>echo Process Qt for FSBankEx sources...
+..\..\..\..\..\win\bin\perl.exe -I..\..\..\..\..\scripts ..\..\..\..\fmod_designer\scripts\process_qt.pl ..\..\src ..\..\images ..\GeneratedFiles _GUI
+</Command>
+    </PreBuildEvent>
+    <ClCompile>
+      <Optimization>MaxSpeed</Optimization>
+      <AdditionalIncludeDirectories>..\..\..\lib\src;..\..\..\..\..\src;$(QTDIR)\include;$(QTDIR)\include\QtCore;$(QTDIR)\include\QtGui;$(QTDIR)\include\QtXml;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>WIN32;UNICODE;NDEBUG;_CONSOLE;QT_NO_DEBUG;_CRT_SECURE_NO_DEPRECATE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <StringPooling>true</StringPooling>
+      <BasicRuntimeChecks>Default</BasicRuntimeChecks>
+      <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
+      <WarningLevel>Level3</WarningLevel>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+    </ClCompile>
+    <Link>
+      <AdditionalDependencies>qtmain.lib;QtCore4.lib;QtGui4.lib;QtXml4.lib;winmm.lib;wsock32.lib;msacm32.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalLibraryDirectories>$(QTDIR)\lib\crt10;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <SubSystem>Console</SubSystem>
+      <OptimizeReferences>true</OptimizeReferences>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <TargetMachine>MachineX86</TargetMachine>
+    </Link>
+    <PostBuildEvent>
+      <Command>set fsbank_libs_dir=..\..\..\lib\lib
+echo Copying Qt libs...
+copy $(QTDIR)\lib\crt10\QtCore4.dll $(OutDir)
+copy $(QTDIR)\lib\crt10\QtGui4.dll $(OutDir)
+copy $(QTDIR)\lib\crt10\QtXml4.dll $(OutDir)
+echo Copying encoder libs...
+copy %fsbank_libs_dir%\celt\win\celt_encoder.dll $(OutDir)
+copy %fsbank_libs_dir%\gcadpcm\win\dsptool.dll $(OutDir)
+copy %fsbank_libs_dir%\hevag\win\vagconv2.dll $(OutDir)
+copy %fsbank_libs_dir%\mp2\win\twolame.dll $(OutDir)
+copy %fsbank_libs_dir%\mp3\win\libmp3lame.dll $(OutDir)
+copy %fsbank_libs_dir%\vag\win\encvag.dll $(OutDir)
+copy %fsbank_libs_dir%\xma\win\xmaencoder.dll $(OutDir)
+copy %fsbank_libs_dir%\xwma\win\xwmaencoder.dll $(OutDir)
+copy %fsbank_libs_dir%\vorbis\win\libvorbis.dll $(OutDir)
+copy %fsbank_libs_dir%\vorbis\win\libogg.dll $(OutDir)
+copy %fsbank_libs_dir%\vorbis\win\libvorbisfile.dll $(OutDir)
+echo Copying CRT libs...
+copy "$(VCInstallDir)\redist\x86\Microsoft.VC100.CRT\msvcp100.dll" $(OutDir)
+copy "$(VCInstallDir)\redist\x86\Microsoft.VC100.CRT\msvcr100.dll" $(OutDir)</Command>
+    </PostBuildEvent>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="..\GeneratedFiles\moc_build_system.cpp" />
+    <ClCompile Include="..\GeneratedFiles\moc_file_io.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug CL|Win32'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release CL|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="..\GeneratedFiles\moc_mainwindow.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug CL|Win32'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release CL|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="..\GeneratedFiles\moc_project_browser.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug CL|Win32'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release CL|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="..\GeneratedFiles\moc_property_editor.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug CL|Win32'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release CL|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="..\GeneratedFiles\moc_settings_dialog.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug CL|Win32'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release CL|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="..\GeneratedFiles\moc_utility_widgets.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug CL|Win32'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release CL|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="..\GeneratedFiles\moc_workspace_model.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug CL|Win32'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release CL|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="..\GeneratedFiles\qrc_resources.cpp" />
+    <ClCompile Include="..\..\src\main.cpp" />
+    <ClCompile Include="..\..\src\command_line.cpp" />
+    <ClCompile Include="..\..\src\abstract_item.cpp" />
+    <ClCompile Include="..\..\src\sound_bank.cpp" />
+    <ClCompile Include="..\..\src\workspace.cpp" />
+    <ClCompile Include="..\..\src\file_io.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug CL|Win32'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release CL|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="..\..\src\mainwindow.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug CL|Win32'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release CL|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="..\..\src\notification_area.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug CL|Win32'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release CL|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="..\..\src\project_browser.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug CL|Win32'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release CL|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="..\..\src\property_editor.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug CL|Win32'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release CL|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="..\..\src\utility_widgets.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug CL|Win32'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release CL|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="..\..\src\workspace_model.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug CL|Win32'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release CL|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="..\..\src\build_context.cpp" />
+    <ClCompile Include="..\..\src\build_system.cpp" />
+    <ClCompile Include="..\..\src\progress_monitor.cpp" />
+    <ClCompile Include="..\..\src\logger.cpp" />
+    <ClCompile Include="..\..\src\utility_classes.cpp" />
+    <ClCompile Include="..\..\src\utility_functions.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="..\resources\fsbankex.rc" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="..\..\images\resources.qrc" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="..\..\src\command_line.hpp" />
+    <ClInclude Include="..\..\src\abstract_item.hpp" />
+    <ClInclude Include="..\..\src\sound_bank.hpp" />
+    <ClInclude Include="..\..\src\workspace.hpp" />
+    <ClInclude Include="..\..\src\xml_stream_iterator.hpp" />
+    <CustomBuildStep Include="..\..\src\file_io.hpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug CL|Win32'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release CL|Win32'">true</ExcludedFromBuild>
+    </CustomBuildStep>
+    <CustomBuildStep Include="..\..\src\mainwindow.hpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug CL|Win32'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release CL|Win32'">true</ExcludedFromBuild>
+    </CustomBuildStep>
+    <CustomBuildStep Include="..\..\src\notification_area.hpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug CL|Win32'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release CL|Win32'">true</ExcludedFromBuild>
+    </CustomBuildStep>
+    <CustomBuildStep Include="..\..\src\project_browser.hpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug CL|Win32'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release CL|Win32'">true</ExcludedFromBuild>
+    </CustomBuildStep>
+    <CustomBuildStep Include="..\..\src\property_editor.hpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug CL|Win32'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release CL|Win32'">true</ExcludedFromBuild>
+    </CustomBuildStep>
+    <CustomBuildStep Include="..\..\src\settings_dialog.hpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug CL|Win32'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release CL|Win32'">true</ExcludedFromBuild>
+    </CustomBuildStep>
+    <CustomBuildStep Include="..\..\src\utility_widgets.hpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug CL|Win32'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release CL|Win32'">true</ExcludedFromBuild>
+    </CustomBuildStep>
+    <CustomBuildStep Include="..\..\src\workspace_model.hpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug CL|Win32'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release CL|Win32'">true</ExcludedFromBuild>
+    </CustomBuildStep>
+    <ClInclude Include="..\..\src\build_context.hpp" />
+    <ClInclude Include="..\..\src\build_system.hpp" />
+    <ClInclude Include="..\..\src\progress_monitor.hpp" />
+    <ClInclude Include="..\..\src\logger.hpp" />
+    <ClInclude Include="..\..\src\settings.hpp" />
+    <ClInclude Include="..\..\src\utility_classes.hpp" />
+    <ClInclude Include="..\..\src\utility_functions.hpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\..\..\win\vs2010\fmodex.vcxproj">
+      <Project>{b23a0483-266f-48ed-b897-d380fd56e256}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\lib\win\vs2010\fsbanklibex.vcxproj">
+      <Project>{c78a75ff-9738-4d3d-82ae-8bd397f95062}</Project>
+      <ReferenceOutputAssembly>false</ReferenceOutputAssembly>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+  </ImportGroup>
+</Project>

@@ -1,0 +1,173 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|Win32">
+      <Configuration>Debug</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|Win32">
+      <Configuration>Release</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{551AD88D-F9A7-4A0E-91FC-397E0AFE07D0}</ProjectGuid>
+    <RootNamespace>fmod_profiler</RootNamespace>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <CharacterSet>NotSet</CharacterSet>
+    <WholeProgramOptimization>false</WholeProgramOptimization>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <CharacterSet>NotSet</CharacterSet>
+    <WholeProgramOptimization>false</WholeProgramOptimization>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings">
+  </ImportGroup>
+  <ImportGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'" Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup>
+    <_ProjectFileVersion>10.0.40219.1</_ProjectFileVersion>
+    <OutDir Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">..\..\..\..\win\version\tools\</OutDir>
+    <IntDir Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">$(SolutionDir)_builds\$(ProjectName)\$(Configuration)\$(Platform)\</IntDir>
+    <OutDir Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">..\..\..\..\win\version\tools\</OutDir>
+    <IntDir Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">$(SolutionDir)_builds\$(ProjectName)\$(Configuration)\$(Platform)\</IntDir>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <PreBuildEvent>
+      <Command>echo Process Qt for Profiler sources...
+..\..\..\..\win\bin\perl.exe -I..\..\..\..\scripts ..\..\..\fmod_designer\scripts\process_qt.pl ..\..\src ..\..\images ..\GeneratedFiles
+</Command>
+    </PreBuildEvent>
+    <ClCompile>
+      <Optimization>Disabled</Optimization>
+      <AdditionalIncludeDirectories>..\..\src;..\..\..\..\src;..\GeneratedFiles;$(QTDIR)\include;$(QTDIR)\include\QtCore;$(QTDIR)\include\QtGui;$(QTDIR)\include\QtNetwork;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>WIN32;UNICODE;_DEBUG;_CRT_SECURE_NO_DEPRECATE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <StringPooling>false</StringPooling>
+      <BasicRuntimeChecks>EnableFastChecks</BasicRuntimeChecks>
+      <RuntimeLibrary>MultiThreadedDebugDLL</RuntimeLibrary>
+      <WarningLevel>Level3</WarningLevel>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+    </ClCompile>
+    <Link>
+      <AdditionalDependencies>qtmaind.lib;QtCored4.lib;QtGuid4.lib;QtNetworkd4.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalLibraryDirectories>$(QTDIR)\lib\crt10;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <SubSystem>Windows</SubSystem>
+      <OptimizeReferences>
+      </OptimizeReferences>
+      <EnableCOMDATFolding>
+      </EnableCOMDATFolding>
+      <TargetMachine>MachineX86</TargetMachine>
+    </Link>
+    <PostBuildEvent>
+      <Command>echo Copying Qt libs...
+copy $(QTDIR)\lib\crt10\QtCored4.dll $(OutDir)
+copy $(QTDIR)\lib\crt10\QtGuid4.dll $(OutDir)
+copy $(QTDIR)\lib\crt10\QtNetworkd4.dll $(OutDir)
+echo Copying CRT libs...
+copy "$(VCInstallDir)\redist\Debug_NonRedist\x86\Microsoft.VC100.DebugCRT\msvcp100d.dll" $(OutDir)
+copy "$(VCInstallDir)\redist\Debug_NonRedist\x86\Microsoft.VC100.DebugCRT\msvcr100d.dll" $(OutDir)</Command>
+    </PostBuildEvent>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <PreBuildEvent>
+      <Command>echo Process Qt for Profiler sources...
+..\..\..\..\win\bin\perl.exe -I..\..\..\..\scripts ..\..\..\fmod_designer\scripts\process_qt.pl ..\..\src ..\..\images ..\GeneratedFiles
+</Command>
+    </PreBuildEvent>
+    <ClCompile>
+      <Optimization>MaxSpeed</Optimization>
+      <AdditionalIncludeDirectories>..\..\src;..\..\..\..\src;..\GeneratedFiles;$(QTDIR)\include;$(QTDIR)\include\QtCore;$(QTDIR)\include\QtGui;$(QTDIR)\include\QtNetwork;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>WIN32;UNICODE;NDEBUG;QT_NO_DEBUG;_CRT_SECURE_NO_DEPRECATE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <StringPooling>true</StringPooling>
+      <BasicRuntimeChecks>Default</BasicRuntimeChecks>
+      <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
+      <WarningLevel>Level3</WarningLevel>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+    </ClCompile>
+    <Link>
+      <AdditionalDependencies>qtmain.lib;QtCore4.lib;QtGui4.lib;QtNetwork4.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalLibraryDirectories>$(QTDIR)\lib\crt10;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <SubSystem>Windows</SubSystem>
+      <OptimizeReferences>true</OptimizeReferences>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <TargetMachine>MachineX86</TargetMachine>
+    </Link>
+    <PostBuildEvent>
+      <Command>echo Copying Qt libs...
+copy $(QTDIR)\lib\crt10\QtCore4.dll $(OutDir)
+copy $(QTDIR)\lib\crt10\QtGui4.dll $(OutDir)
+copy $(QTDIR)\lib\crt10\QtNetwork4.dll $(OutDir)
+echo Copying CRT libs...
+copy "$(VCInstallDir)\redist\x86\Microsoft.VC100.CRT\msvcp100.dll" $(OutDir)
+copy "$(VCInstallDir)\redist\x86\Microsoft.VC100.CRT\msvcr100.dll" $(OutDir)</Command>
+    </PostBuildEvent>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="..\GeneratedFiles\moc_channelhistory.cpp" />
+    <ClCompile Include="..\GeneratedFiles\moc_codechistory.cpp" />
+    <ClCompile Include="..\GeneratedFiles\moc_cpuhistory.cpp" />
+    <ClCompile Include="..\GeneratedFiles\moc_dspnetgraph.cpp" />
+    <ClCompile Include="..\GeneratedFiles\moc_dspnettree.cpp" />
+    <ClCompile Include="..\GeneratedFiles\moc_linegraph.cpp" />
+    <ClCompile Include="..\GeneratedFiles\moc_linegraphcontrol.cpp" />
+    <ClCompile Include="..\GeneratedFiles\moc_mainform.cpp" />
+    <ClCompile Include="..\GeneratedFiles\moc_profilerdspnetgraph.cpp" />
+    <ClCompile Include="..\GeneratedFiles\moc_profilerform.cpp" />
+    <ClCompile Include="..\GeneratedFiles\moc_profilerlinegraph.cpp" />
+    <ClCompile Include="..\GeneratedFiles\moc_profilernetwork.cpp" />
+    <ClCompile Include="..\GeneratedFiles\qrc_resources.cpp" />
+    <ClCompile Include="..\..\src\helpers.cpp" />
+    <ClCompile Include="..\..\src\main.cpp" />
+    <ClCompile Include="..\..\src\mainform.cpp" />
+    <ClCompile Include="..\..\src\profilerform.cpp" />
+    <ClCompile Include="..\..\src\profilernetwork.cpp" />
+    <ClCompile Include="..\..\src\dspnetnode.cpp" />
+    <ClCompile Include="..\..\src\dspnettree.cpp" />
+    <ClCompile Include="..\..\src\dspnetgraph.cpp" />
+    <ClCompile Include="..\..\src\profilerdspnetgraph.cpp" />
+    <ClCompile Include="..\..\src\channelhistory.cpp" />
+    <ClCompile Include="..\..\src\codechistory.cpp" />
+    <ClCompile Include="..\..\src\cpuhistory.cpp" />
+    <ClCompile Include="..\..\src\linegraph.cpp" />
+    <ClCompile Include="..\..\src\linegraphcontrol.cpp" />
+    <ClCompile Include="..\..\src\profilerlinegraph.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="..\Resources\fmod_profiler.rc" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="..\..\images\resources.qrc" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="..\..\src\helpers.h" />
+    <ClInclude Include="..\..\src\mainform.h" />
+    <ClInclude Include="..\..\src\profilerform.h" />
+    <ClInclude Include="..\..\src\profilernetwork.h" />
+    <ClInclude Include="..\..\src\dspnetnode.h" />
+    <ClInclude Include="..\..\src\dspnettree.h" />
+    <ClInclude Include="..\..\src\dspnetgraph.h" />
+    <ClInclude Include="..\..\src\profilerdspnetgraph.h" />
+    <ClInclude Include="..\..\src\channelhistory.h" />
+    <ClInclude Include="..\..\src\codechistory.h" />
+    <ClInclude Include="..\..\src\cpuhistory.h" />
+    <ClInclude Include="..\..\src\linegraph.h" />
+    <ClInclude Include="..\..\src\linegraphcontrol.h" />
+    <ClInclude Include="..\..\src\profilerlinegraph.h" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+  </ImportGroup>
+</Project>

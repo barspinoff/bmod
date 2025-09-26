@@ -1,0 +1,825 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 46;
+	objects = {
+
+/* Begin PBXAggregateTarget section */
+		AFE4FE530E1DC30500D53B99 /* Process Qt */ = {
+			isa = PBXAggregateTarget;
+			buildConfigurationList = AFE4FEBC0E1E0A7000D53B99 /* Build configuration list for PBXAggregateTarget "Process Qt" */;
+			buildPhases = (
+				AFE4FE520E1DC30500D53B99 /* ShellScript */,
+			);
+			dependencies = (
+			);
+			name = "Process Qt";
+			productName = "Process Qt";
+		};
+/* End PBXAggregateTarget section */
+
+/* Begin PBXBuildFile section */
+		AF34666A0E556F1D00D8F14B /* log_manager.cpp in Sources */ = {isa = PBXBuildFile; fileRef = AF3466680E556F1D00D8F14B /* log_manager.cpp */; };
+		AF34666D0E556F2A00D8F14B /* preferences_dialog.cpp in Sources */ = {isa = PBXBuildFile; fileRef = AF34666B0E556F2A00D8F14B /* preferences_dialog.cpp */; };
+		AF3466800E55763E00D8F14B /* moc_file_io.cpp in Sources */ = {isa = PBXBuildFile; fileRef = AF34667B0E55763D00D8F14B /* moc_file_io.cpp */; };
+		AF3466810E55763E00D8F14B /* moc_log_manager.cpp in Sources */ = {isa = PBXBuildFile; fileRef = AF34667C0E55763D00D8F14B /* moc_log_manager.cpp */; };
+		AF3466820E55763E00D8F14B /* moc_preferences_dialog.cpp in Sources */ = {isa = PBXBuildFile; fileRef = AF34667D0E55763D00D8F14B /* moc_preferences_dialog.cpp */; };
+		AF3466830E55763E00D8F14B /* moc_sound_emitter.cpp in Sources */ = {isa = PBXBuildFile; fileRef = AF34667E0E55763D00D8F14B /* moc_sound_emitter.cpp */; };
+		AF3466840E55763E00D8F14B /* qrc_resources.cpp in Sources */ = {isa = PBXBuildFile; fileRef = AF34667F0E55763D00D8F14B /* qrc_resources.cpp */; };
+		AF37D1DC0E47D36A00B38AA6 /* collapsible_subsection.cpp in Sources */ = {isa = PBXBuildFile; fileRef = AF37D1BE0E47D36A00B38AA6 /* collapsible_subsection.cpp */; };
+		AF37D1DD0E47D36A00B38AA6 /* file_io.cpp in Sources */ = {isa = PBXBuildFile; fileRef = AF37D1C00E47D36A00B38AA6 /* file_io.cpp */; };
+		AF37D1DE0E47D36A00B38AA6 /* game_engine.cpp in Sources */ = {isa = PBXBuildFile; fileRef = AF37D1C20E47D36A00B38AA6 /* game_engine.cpp */; };
+		AF37D1DF0E47D36A00B38AA6 /* helper_functions.cpp in Sources */ = {isa = PBXBuildFile; fileRef = AF37D1C40E47D36A00B38AA6 /* helper_functions.cpp */; };
+		AF37D1E00E47D36A00B38AA6 /* loaded_project_tree_widget.cpp in Sources */ = {isa = PBXBuildFile; fileRef = AF37D1C60E47D36A00B38AA6 /* loaded_project_tree_widget.cpp */; };
+		AF37D1E20E47D36A00B38AA6 /* main.cpp in Sources */ = {isa = PBXBuildFile; fileRef = AF37D1C90E47D36A00B38AA6 /* main.cpp */; };
+		AF37D1E30E47D36A00B38AA6 /* main_form.cpp in Sources */ = {isa = PBXBuildFile; fileRef = AF37D1CA0E47D36A00B38AA6 /* main_form.cpp */; };
+		AF37D1E40E47D36A00B38AA6 /* manipulator.cpp in Sources */ = {isa = PBXBuildFile; fileRef = AF37D1CC0E47D36A00B38AA6 /* manipulator.cpp */; };
+		AF37D1E50E47D36A00B38AA6 /* notification_area_widget.cpp in Sources */ = {isa = PBXBuildFile; fileRef = AF37D1CE0E47D36A00B38AA6 /* notification_area_widget.cpp */; };
+		AF37D1E60E47D36A00B38AA6 /* property_sheet_widget.cpp in Sources */ = {isa = PBXBuildFile; fileRef = AF37D1D00E47D36A00B38AA6 /* property_sheet_widget.cpp */; };
+		AF37D1E70E47D36A00B38AA6 /* sound_emitter.cpp in Sources */ = {isa = PBXBuildFile; fileRef = AF37D1D20E47D36A00B38AA6 /* sound_emitter.cpp */; };
+		AF37D1E80E47D36A00B38AA6 /* sound_emitter_list_widget.cpp in Sources */ = {isa = PBXBuildFile; fileRef = AF37D1D40E47D36A00B38AA6 /* sound_emitter_list_widget.cpp */; };
+		AF37D1E90E47D36A00B38AA6 /* sound_manager.cpp in Sources */ = {isa = PBXBuildFile; fileRef = AF37D1D60E47D36A00B38AA6 /* sound_manager.cpp */; };
+		AF37D1EA0E47D36A00B38AA6 /* sound_mesh.cpp in Sources */ = {isa = PBXBuildFile; fileRef = AF37D1D80E47D36A00B38AA6 /* sound_mesh.cpp */; };
+		AF37D1EB0E47D36A00B38AA6 /* tree_filter.cpp in Sources */ = {isa = PBXBuildFile; fileRef = AF37D1DA0E47D36A00B38AA6 /* tree_filter.cpp */; };
+		AF37D3AC0E47D77300B38AA6 /* moc_collapsible_subsection.cpp in Sources */ = {isa = PBXBuildFile; fileRef = AF37D3A40E47D77300B38AA6 /* moc_collapsible_subsection.cpp */; };
+		AF37D3AD0E47D77300B38AA6 /* moc_loaded_project_tree_widget.cpp in Sources */ = {isa = PBXBuildFile; fileRef = AF37D3A50E47D77300B38AA6 /* moc_loaded_project_tree_widget.cpp */; };
+		AF37D3AF0E47D77300B38AA6 /* moc_notification_area_widget.cpp in Sources */ = {isa = PBXBuildFile; fileRef = AF37D3A70E47D77300B38AA6 /* moc_notification_area_widget.cpp */; };
+		AF37D3B00E47D77300B38AA6 /* moc_property_sheet_widget.cpp in Sources */ = {isa = PBXBuildFile; fileRef = AF37D3A80E47D77300B38AA6 /* moc_property_sheet_widget.cpp */; };
+		AF37D3B10E47D77300B38AA6 /* moc_sound_emitter_list_widget.cpp in Sources */ = {isa = PBXBuildFile; fileRef = AF37D3A90E47D77300B38AA6 /* moc_sound_emitter_list_widget.cpp */; };
+		AF37D3B20E47D77300B38AA6 /* moc_sound_manager.cpp in Sources */ = {isa = PBXBuildFile; fileRef = AF37D3AA0E47D77300B38AA6 /* moc_sound_manager.cpp */; };
+		AF37D3B30E47D77300B38AA6 /* moc_tree_filter.cpp in Sources */ = {isa = PBXBuildFile; fileRef = AF37D3AB0E47D77300B38AA6 /* moc_tree_filter.cpp */; };
+		AF3DEB0A10154411005F9BF2 /* reverb_control.cpp in Sources */ = {isa = PBXBuildFile; fileRef = AF3DEB0810154411005F9BF2 /* reverb_control.cpp */; };
+		AF6E7A8B0DC2D783001472B6 /* IOKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = AF6E7A8A0DC2D783001472B6 /* IOKit.framework */; };
+		AF6E7A900DC2D7BB001472B6 /* Carbon.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = AF6E7A8F0DC2D7BB001472B6 /* Carbon.framework */; };
+		AF7FD8F80EDA7DC300808038 /* project_properties_dialog.cpp in Sources */ = {isa = PBXBuildFile; fileRef = AF7FD8F60EDA7DC300808038 /* project_properties_dialog.cpp */; };
+		AF7FD8FB0EDA7E1E00808038 /* moc_project_properties_dialog.cpp in Sources */ = {isa = PBXBuildFile; fileRef = AF7FD8FA0EDA7E1E00808038 /* moc_project_properties_dialog.cpp */; };
+		AF8C09500E1CAA4500DDDC47 /* libfmodeventnet.a in Frameworks */ = {isa = PBXBuildFile; fileRef = AF8C09460E1CAA2400DDDC47 /* libfmodeventnet.a */; };
+		AF9CA4000DE558B000348681 /* FMOD_Icon.icns in Resources */ = {isa = PBXBuildFile; fileRef = AF9CA3FE0DE558B000348681 /* FMOD_Icon.icns */; };
+		AFD484D30DDD4BD700057046 /* Ogre.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = AFD484D10DDD4BD700057046 /* Ogre.framework */; };
+		AFD488DD0DDD538C00057046 /* libfmodex.a in Frameworks */ = {isa = PBXBuildFile; fileRef = AFD484BE0DDD4BAC00057046 /* libfmodex.a */; };
+		AFD488DE0DDD539100057046 /* libfmodevent.a in Frameworks */ = {isa = PBXBuildFile; fileRef = AFD484CC0DDD4BBC00057046 /* libfmodevent.a */; };
+		AFD488F90DDD540000057046 /* AudioUnit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = AFD488F70DDD540000057046 /* AudioUnit.framework */; };
+		AFD488FA0DDD540000057046 /* CoreAudio.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = AFD488F80DDD540000057046 /* CoreAudio.framework */; };
+		AFD489000DDD561F00057046 /* Ogre.framework in Copy Bundle Frameworks */ = {isa = PBXBuildFile; fileRef = AFD484D10DDD4BD700057046 /* Ogre.framework */; };
+		AFE4FD990E1DBFBB00D53B99 /* libz.1.dylib in Frameworks */ = {isa = PBXBuildFile; fileRef = AFE4FD980E1DBFBB00D53B99 /* libz.1.dylib */; };
+		AFE4FE4E0E1DC0B700D53B99 /* AppKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = AFE4FE4D0E1DC0B700D53B99 /* AppKit.framework */; };
+		AFE4FE5F0E1DC3A400D53B99 /* moc_game_engine.cpp in Sources */ = {isa = PBXBuildFile; fileRef = AFE4FE5C0E1DC3A400D53B99 /* moc_game_engine.cpp */; };
+		AFE4FE610E1DC3A400D53B99 /* moc_main_form.cpp in Sources */ = {isa = PBXBuildFile; fileRef = AFE4FE5E0E1DC3A400D53B99 /* moc_main_form.cpp */; };
+		AFEEF9D410746693008F4A24 /* moc_reverb_control.cpp in Sources */ = {isa = PBXBuildFile; fileRef = AFEEF9D310746693008F4A24 /* moc_reverb_control.cpp */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		AF8C09430E1CAA2400DDDC47 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = AF8C093A0E1CAA2400DDDC47 /* fmod_event_net.xcodeproj */;
+			proxyType = 2;
+			remoteGlobalIDString = D2AAC0630554660B00DB518D;
+			remoteInfo = fmod_event_net;
+		};
+		AF8C09450E1CAA2400DDDC47 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = AF8C093A0E1CAA2400DDDC47 /* fmod_event_net.xcodeproj */;
+			proxyType = 2;
+			remoteGlobalIDString = AF38DEAB0C585D4B0091C69A;
+			remoteInfo = fmod_event_net_static;
+		};
+		AF8C09640E1CAABC00DDDC47 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = AF8C093A0E1CAA2400DDDC47 /* fmod_event_net.xcodeproj */;
+			proxyType = 1;
+			remoteGlobalIDString = AF38DEAA0C585D4B0091C69A;
+			remoteInfo = fmod_event_net_static;
+		};
+		AF8C09660E1CAAC600DDDC47 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = AFD484BF0DDD4BBC00057046 /* fmod_event.xcodeproj */;
+			proxyType = 1;
+			remoteGlobalIDString = AF6CDB390C8537B7001CC4E9;
+			remoteInfo = fmod_event_static;
+		};
+		AF8C09680E1CAACE00DDDC47 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = AFD484A80DDD4BAB00057046 /* fmodex.xcodeproj */;
+			proxyType = 1;
+			remoteGlobalIDString = AF949D160C4C9791002FBE8C;
+			remoteInfo = fmodex_static;
+		};
+		AFD484B90DDD4BAC00057046 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = AFD484A80DDD4BAB00057046 /* fmodex.xcodeproj */;
+			proxyType = 2;
+			remoteGlobalIDString = 8B30565B09064244009DEA0C;
+			remoteInfo = fmodex;
+		};
+		AFD484BD0DDD4BAC00057046 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = AFD484A80DDD4BAB00057046 /* fmodex.xcodeproj */;
+			proxyType = 2;
+			remoteGlobalIDString = AF949D170C4C9791002FBE8C;
+			remoteInfo = fmodex_static;
+		};
+		AFD484C90DDD4BBC00057046 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = AFD484BF0DDD4BBC00057046 /* fmod_event.xcodeproj */;
+			proxyType = 2;
+			remoteGlobalIDString = 8BE28CFD090788F500AC5C0A;
+			remoteInfo = fmod_event;
+		};
+		AFD484CB0DDD4BBC00057046 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = AFD484BF0DDD4BBC00057046 /* fmod_event.xcodeproj */;
+			proxyType = 2;
+			remoteGlobalIDString = AF6CDB540C8537B7001CC4E9;
+			remoteInfo = fmod_event_static;
+		};
+		AFD484CD0DDD4BBC00057046 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = AFD484BF0DDD4BBC00057046 /* fmod_event.xcodeproj */;
+			proxyType = 2;
+			remoteGlobalIDString = AF38DF180C5861920091C69A;
+			remoteInfo = fmod_event_static_tool;
+		};
+		AFE4FE580E1DC35500D53B99 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 20286C28FDCF999611CA2CEA /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = AFE4FE530E1DC30500D53B99;
+			remoteInfo = "Process Qt";
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		AFA8965F0DB2270F00CE7DA2 /* Copy Bundle Frameworks */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 10;
+			files = (
+				AFD489000DDD561F00057046 /* Ogre.framework in Copy Bundle Frameworks */,
+			);
+			name = "Copy Bundle Frameworks";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		8D0C4E970486CD37000505A6 /* fmod_sandbox.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = fmod_sandbox.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		AF3466680E556F1D00D8F14B /* log_manager.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = log_manager.cpp; path = ../src/log_manager.cpp; sourceTree = SOURCE_ROOT; };
+		AF3466690E556F1D00D8F14B /* log_manager.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = log_manager.h; path = ../src/log_manager.h; sourceTree = SOURCE_ROOT; };
+		AF34666B0E556F2A00D8F14B /* preferences_dialog.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = preferences_dialog.cpp; path = ../src/preferences_dialog.cpp; sourceTree = SOURCE_ROOT; };
+		AF34666C0E556F2A00D8F14B /* preferences_dialog.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = preferences_dialog.h; path = ../src/preferences_dialog.h; sourceTree = SOURCE_ROOT; };
+		AF34667B0E55763D00D8F14B /* moc_file_io.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = moc_file_io.cpp; path = GeneratedFiles/moc_file_io.cpp; sourceTree = "<group>"; };
+		AF34667C0E55763D00D8F14B /* moc_log_manager.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = moc_log_manager.cpp; path = GeneratedFiles/moc_log_manager.cpp; sourceTree = "<group>"; };
+		AF34667D0E55763D00D8F14B /* moc_preferences_dialog.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = moc_preferences_dialog.cpp; path = GeneratedFiles/moc_preferences_dialog.cpp; sourceTree = "<group>"; };
+		AF34667E0E55763D00D8F14B /* moc_sound_emitter.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = moc_sound_emitter.cpp; path = GeneratedFiles/moc_sound_emitter.cpp; sourceTree = "<group>"; };
+		AF34667F0E55763D00D8F14B /* qrc_resources.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = qrc_resources.cpp; path = GeneratedFiles/qrc_resources.cpp; sourceTree = "<group>"; };
+		AF37D1BE0E47D36A00B38AA6 /* collapsible_subsection.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = collapsible_subsection.cpp; path = ../src/collapsible_subsection.cpp; sourceTree = SOURCE_ROOT; };
+		AF37D1BF0E47D36A00B38AA6 /* collapsible_subsection.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = collapsible_subsection.h; path = ../src/collapsible_subsection.h; sourceTree = SOURCE_ROOT; };
+		AF37D1C00E47D36A00B38AA6 /* file_io.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = file_io.cpp; path = ../src/file_io.cpp; sourceTree = SOURCE_ROOT; };
+		AF37D1C10E47D36A00B38AA6 /* file_io.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = file_io.h; path = ../src/file_io.h; sourceTree = SOURCE_ROOT; };
+		AF37D1C20E47D36A00B38AA6 /* game_engine.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = game_engine.cpp; path = ../src/game_engine.cpp; sourceTree = SOURCE_ROOT; };
+		AF37D1C30E47D36A00B38AA6 /* game_engine.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = game_engine.h; path = ../src/game_engine.h; sourceTree = SOURCE_ROOT; };
+		AF37D1C40E47D36A00B38AA6 /* helper_functions.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = helper_functions.cpp; path = ../src/helper_functions.cpp; sourceTree = SOURCE_ROOT; };
+		AF37D1C50E47D36A00B38AA6 /* helper_functions.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = helper_functions.h; path = ../src/helper_functions.h; sourceTree = SOURCE_ROOT; };
+		AF37D1C60E47D36A00B38AA6 /* loaded_project_tree_widget.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = loaded_project_tree_widget.cpp; path = ../src/loaded_project_tree_widget.cpp; sourceTree = SOURCE_ROOT; };
+		AF37D1C70E47D36A00B38AA6 /* loaded_project_tree_widget.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = loaded_project_tree_widget.h; path = ../src/loaded_project_tree_widget.h; sourceTree = SOURCE_ROOT; };
+		AF37D1C90E47D36A00B38AA6 /* main.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = main.cpp; path = ../src/main.cpp; sourceTree = SOURCE_ROOT; };
+		AF37D1CA0E47D36A00B38AA6 /* main_form.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = main_form.cpp; path = ../src/main_form.cpp; sourceTree = SOURCE_ROOT; };
+		AF37D1CB0E47D36A00B38AA6 /* main_form.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = main_form.h; path = ../src/main_form.h; sourceTree = SOURCE_ROOT; };
+		AF37D1CC0E47D36A00B38AA6 /* manipulator.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = manipulator.cpp; path = ../src/manipulator.cpp; sourceTree = SOURCE_ROOT; };
+		AF37D1CD0E47D36A00B38AA6 /* manipulator.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = manipulator.h; path = ../src/manipulator.h; sourceTree = SOURCE_ROOT; };
+		AF37D1CE0E47D36A00B38AA6 /* notification_area_widget.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = notification_area_widget.cpp; path = ../src/notification_area_widget.cpp; sourceTree = SOURCE_ROOT; };
+		AF37D1CF0E47D36A00B38AA6 /* notification_area_widget.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = notification_area_widget.h; path = ../src/notification_area_widget.h; sourceTree = SOURCE_ROOT; };
+		AF37D1D00E47D36A00B38AA6 /* property_sheet_widget.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = property_sheet_widget.cpp; path = ../src/property_sheet_widget.cpp; sourceTree = SOURCE_ROOT; };
+		AF37D1D10E47D36A00B38AA6 /* property_sheet_widget.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = property_sheet_widget.h; path = ../src/property_sheet_widget.h; sourceTree = SOURCE_ROOT; };
+		AF37D1D20E47D36A00B38AA6 /* sound_emitter.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = sound_emitter.cpp; path = ../src/sound_emitter.cpp; sourceTree = SOURCE_ROOT; };
+		AF37D1D30E47D36A00B38AA6 /* sound_emitter.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = sound_emitter.h; path = ../src/sound_emitter.h; sourceTree = SOURCE_ROOT; };
+		AF37D1D40E47D36A00B38AA6 /* sound_emitter_list_widget.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = sound_emitter_list_widget.cpp; path = ../src/sound_emitter_list_widget.cpp; sourceTree = SOURCE_ROOT; };
+		AF37D1D50E47D36A00B38AA6 /* sound_emitter_list_widget.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = sound_emitter_list_widget.h; path = ../src/sound_emitter_list_widget.h; sourceTree = SOURCE_ROOT; };
+		AF37D1D60E47D36A00B38AA6 /* sound_manager.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = sound_manager.cpp; path = ../src/sound_manager.cpp; sourceTree = SOURCE_ROOT; };
+		AF37D1D70E47D36A00B38AA6 /* sound_manager.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = sound_manager.h; path = ../src/sound_manager.h; sourceTree = SOURCE_ROOT; };
+		AF37D1D80E47D36A00B38AA6 /* sound_mesh.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = sound_mesh.cpp; path = ../src/sound_mesh.cpp; sourceTree = SOURCE_ROOT; };
+		AF37D1D90E47D36A00B38AA6 /* sound_mesh.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = sound_mesh.h; path = ../src/sound_mesh.h; sourceTree = SOURCE_ROOT; };
+		AF37D1DA0E47D36A00B38AA6 /* tree_filter.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = tree_filter.cpp; path = ../src/tree_filter.cpp; sourceTree = SOURCE_ROOT; };
+		AF37D1DB0E47D36A00B38AA6 /* tree_filter.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = tree_filter.h; path = ../src/tree_filter.h; sourceTree = SOURCE_ROOT; };
+		AF37D3A40E47D77300B38AA6 /* moc_collapsible_subsection.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = moc_collapsible_subsection.cpp; path = GeneratedFiles/moc_collapsible_subsection.cpp; sourceTree = "<group>"; };
+		AF37D3A50E47D77300B38AA6 /* moc_loaded_project_tree_widget.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = moc_loaded_project_tree_widget.cpp; path = GeneratedFiles/moc_loaded_project_tree_widget.cpp; sourceTree = "<group>"; };
+		AF37D3A70E47D77300B38AA6 /* moc_notification_area_widget.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = moc_notification_area_widget.cpp; path = GeneratedFiles/moc_notification_area_widget.cpp; sourceTree = "<group>"; };
+		AF37D3A80E47D77300B38AA6 /* moc_property_sheet_widget.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = moc_property_sheet_widget.cpp; path = GeneratedFiles/moc_property_sheet_widget.cpp; sourceTree = "<group>"; };
+		AF37D3A90E47D77300B38AA6 /* moc_sound_emitter_list_widget.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = moc_sound_emitter_list_widget.cpp; path = GeneratedFiles/moc_sound_emitter_list_widget.cpp; sourceTree = "<group>"; };
+		AF37D3AA0E47D77300B38AA6 /* moc_sound_manager.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = moc_sound_manager.cpp; path = GeneratedFiles/moc_sound_manager.cpp; sourceTree = "<group>"; };
+		AF37D3AB0E47D77300B38AA6 /* moc_tree_filter.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = moc_tree_filter.cpp; path = GeneratedFiles/moc_tree_filter.cpp; sourceTree = "<group>"; };
+		AF3DEB0810154411005F9BF2 /* reverb_control.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = reverb_control.cpp; path = ../src/reverb_control.cpp; sourceTree = SOURCE_ROOT; };
+		AF3DEB0910154411005F9BF2 /* reverb_control.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = reverb_control.h; path = ../src/reverb_control.h; sourceTree = SOURCE_ROOT; };
+		AF4865D50E58FDB600729FE5 /* resources.qrc */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; name = resources.qrc; path = ../images/resources.qrc; sourceTree = SOURCE_ROOT; };
+		AF6E7A8A0DC2D783001472B6 /* IOKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = IOKit.framework; path = /System/Library/Frameworks/IOKit.framework; sourceTree = "<absolute>"; };
+		AF6E7A8F0DC2D7BB001472B6 /* Carbon.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Carbon.framework; path = /System/Library/Frameworks/Carbon.framework; sourceTree = "<absolute>"; };
+		AF7FD8F60EDA7DC300808038 /* project_properties_dialog.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = project_properties_dialog.cpp; path = ../src/project_properties_dialog.cpp; sourceTree = SOURCE_ROOT; };
+		AF7FD8F70EDA7DC300808038 /* project_properties_dialog.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = project_properties_dialog.h; path = ../src/project_properties_dialog.h; sourceTree = SOURCE_ROOT; };
+		AF7FD8FA0EDA7E1E00808038 /* moc_project_properties_dialog.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = moc_project_properties_dialog.cpp; path = GeneratedFiles/moc_project_properties_dialog.cpp; sourceTree = "<group>"; };
+		AF8C093A0E1CAA2400DDDC47 /* fmod_event_net.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; name = fmod_event_net.xcodeproj; path = ../../fmod_event_net/mac/fmod_event_net.xcodeproj; sourceTree = SOURCE_ROOT; };
+		AF9CA3FE0DE558B000348681 /* FMOD_Icon.icns */ = {isa = PBXFileReference; lastKnownFileType = image.icns; name = FMOD_Icon.icns; path = resources/FMOD_Icon.icns; sourceTree = "<group>"; };
+		AF9CA3FF0DE558B000348681 /* Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = Info.plist; path = resources/Info.plist; sourceTree = "<group>"; };
+		AFD484A80DDD4BAB00057046 /* fmodex.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; name = fmodex.xcodeproj; path = ../../../mac/fmodex.xcodeproj; sourceTree = SOURCE_ROOT; };
+		AFD484BF0DDD4BBC00057046 /* fmod_event.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; name = fmod_event.xcodeproj; path = ../../fmod_event/mac/fmod_event.xcodeproj; sourceTree = SOURCE_ROOT; };
+		AFD484D10DDD4BD700057046 /* Ogre.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Ogre.framework; path = lib/Ogre.framework; sourceTree = "<group>"; };
+		AFD488F70DDD540000057046 /* AudioUnit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AudioUnit.framework; path = /System/Library/Frameworks/AudioUnit.framework; sourceTree = "<absolute>"; };
+		AFD488F80DDD540000057046 /* CoreAudio.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreAudio.framework; path = /System/Library/Frameworks/CoreAudio.framework; sourceTree = "<absolute>"; };
+		AFE4FD980E1DBFBB00D53B99 /* libz.1.dylib */ = {isa = PBXFileReference; lastKnownFileType = "compiled.mach-o.dylib"; name = libz.1.dylib; path = /usr/lib/libz.1.dylib; sourceTree = "<absolute>"; };
+		AFE4FE4D0E1DC0B700D53B99 /* AppKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AppKit.framework; path = /System/Library/Frameworks/AppKit.framework; sourceTree = "<absolute>"; };
+		AFE4FE5C0E1DC3A400D53B99 /* moc_game_engine.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = moc_game_engine.cpp; path = GeneratedFiles/moc_game_engine.cpp; sourceTree = "<group>"; };
+		AFE4FE5E0E1DC3A400D53B99 /* moc_main_form.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = moc_main_form.cpp; path = GeneratedFiles/moc_main_form.cpp; sourceTree = "<group>"; };
+		AFEEF9D310746693008F4A24 /* moc_reverb_control.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = moc_reverb_control.cpp; path = GeneratedFiles/moc_reverb_control.cpp; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		8D0C4E910486CD37000505A6 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AFD488DD0DDD538C00057046 /* libfmodex.a in Frameworks */,
+				AFD488DE0DDD539100057046 /* libfmodevent.a in Frameworks */,
+				AF8C09500E1CAA4500DDDC47 /* libfmodeventnet.a in Frameworks */,
+				AFD484D30DDD4BD700057046 /* Ogre.framework in Frameworks */,
+				AF6E7A900DC2D7BB001472B6 /* Carbon.framework in Frameworks */,
+				AF6E7A8B0DC2D783001472B6 /* IOKit.framework in Frameworks */,
+				AFD488F90DDD540000057046 /* AudioUnit.framework in Frameworks */,
+				AFD488FA0DDD540000057046 /* CoreAudio.framework in Frameworks */,
+				AFE4FD990E1DBFBB00D53B99 /* libz.1.dylib in Frameworks */,
+				AFE4FE4E0E1DC0B700D53B99 /* AppKit.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		195DF8CFFE9D517E11CA2CBB /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				8D0C4E970486CD37000505A6 /* fmod_sandbox.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		20286C29FDCF999611CA2CEA /* ogre_test */ = {
+			isa = PBXGroup;
+			children = (
+				AFE4FE5B0E1DC38600D53B99 /* Generated */,
+				AF6E76760DC2CD32001472B6 /* Libraries */,
+				20286C2AFDCF999611CA2CEA /* Sources */,
+				20286C2CFDCF999611CA2CEA /* Resources */,
+				195DF8CFFE9D517E11CA2CBB /* Products */,
+			);
+			name = ogre_test;
+			sourceTree = "<group>";
+		};
+		20286C2AFDCF999611CA2CEA /* Sources */ = {
+			isa = PBXGroup;
+			children = (
+				AF37D1EC0E47D55B00B38AA6 /* Engine */,
+				AF37D1ED0E47D56200B38AA6 /* GUI */,
+				AF37D1C90E47D36A00B38AA6 /* main.cpp */,
+			);
+			name = Sources;
+			sourceTree = "<group>";
+		};
+		20286C2CFDCF999611CA2CEA /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				AF4865D50E58FDB600729FE5 /* resources.qrc */,
+				AF9CA3FE0DE558B000348681 /* FMOD_Icon.icns */,
+				AF9CA3FF0DE558B000348681 /* Info.plist */,
+			);
+			name = Resources;
+			sourceTree = "<group>";
+		};
+		AF37D1EC0E47D55B00B38AA6 /* Engine */ = {
+			isa = PBXGroup;
+			children = (
+				AF3466680E556F1D00D8F14B /* log_manager.cpp */,
+				AF3466690E556F1D00D8F14B /* log_manager.h */,
+				AF37D1C00E47D36A00B38AA6 /* file_io.cpp */,
+				AF37D1C10E47D36A00B38AA6 /* file_io.h */,
+				AF37D1C20E47D36A00B38AA6 /* game_engine.cpp */,
+				AF37D1C30E47D36A00B38AA6 /* game_engine.h */,
+				AF37D1C40E47D36A00B38AA6 /* helper_functions.cpp */,
+				AF37D1C50E47D36A00B38AA6 /* helper_functions.h */,
+				AF37D1CC0E47D36A00B38AA6 /* manipulator.cpp */,
+				AF37D1CD0E47D36A00B38AA6 /* manipulator.h */,
+				AF7FD8F60EDA7DC300808038 /* project_properties_dialog.cpp */,
+				AF7FD8F70EDA7DC300808038 /* project_properties_dialog.h */,
+				AF37D1D20E47D36A00B38AA6 /* sound_emitter.cpp */,
+				AF37D1D30E47D36A00B38AA6 /* sound_emitter.h */,
+				AF37D1D60E47D36A00B38AA6 /* sound_manager.cpp */,
+				AF37D1D70E47D36A00B38AA6 /* sound_manager.h */,
+				AF37D1D80E47D36A00B38AA6 /* sound_mesh.cpp */,
+				AF37D1D90E47D36A00B38AA6 /* sound_mesh.h */,
+			);
+			name = Engine;
+			sourceTree = "<group>";
+		};
+		AF37D1ED0E47D56200B38AA6 /* GUI */ = {
+			isa = PBXGroup;
+			children = (
+				AF34666B0E556F2A00D8F14B /* preferences_dialog.cpp */,
+				AF34666C0E556F2A00D8F14B /* preferences_dialog.h */,
+				AF37D1BE0E47D36A00B38AA6 /* collapsible_subsection.cpp */,
+				AF37D1BF0E47D36A00B38AA6 /* collapsible_subsection.h */,
+				AF37D1C60E47D36A00B38AA6 /* loaded_project_tree_widget.cpp */,
+				AF37D1C70E47D36A00B38AA6 /* loaded_project_tree_widget.h */,
+				AF37D1CA0E47D36A00B38AA6 /* main_form.cpp */,
+				AF37D1CB0E47D36A00B38AA6 /* main_form.h */,
+				AF37D1CE0E47D36A00B38AA6 /* notification_area_widget.cpp */,
+				AF37D1CF0E47D36A00B38AA6 /* notification_area_widget.h */,
+				AF37D1D00E47D36A00B38AA6 /* property_sheet_widget.cpp */,
+				AF37D1D10E47D36A00B38AA6 /* property_sheet_widget.h */,
+				AF3DEB0810154411005F9BF2 /* reverb_control.cpp */,
+				AF3DEB0910154411005F9BF2 /* reverb_control.h */,
+				AF37D1D40E47D36A00B38AA6 /* sound_emitter_list_widget.cpp */,
+				AF37D1D50E47D36A00B38AA6 /* sound_emitter_list_widget.h */,
+				AF37D1DA0E47D36A00B38AA6 /* tree_filter.cpp */,
+				AF37D1DB0E47D36A00B38AA6 /* tree_filter.h */,
+			);
+			name = GUI;
+			sourceTree = "<group>";
+		};
+		AF6E76760DC2CD32001472B6 /* Libraries */ = {
+			isa = PBXGroup;
+			children = (
+				AFD488FE0DDD544C00057046 /* FMOD */,
+				AFD488FD0DDD544000057046 /* System */,
+				AFD484D10DDD4BD700057046 /* Ogre.framework */,
+			);
+			name = Libraries;
+			sourceTree = "<group>";
+		};
+		AF8C093B0E1CAA2400DDDC47 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				AF8C09440E1CAA2400DDDC47 /* libfmodeventnet.dylib */,
+				AF8C09460E1CAA2400DDDC47 /* libfmodeventnet.a */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		AFD484A90DDD4BAB00057046 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				AFD484BA0DDD4BAC00057046 /* libfmodex.dylib */,
+				AFD484BE0DDD4BAC00057046 /* libfmodex.a */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		AFD484C00DDD4BBC00057046 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				AFD484CA0DDD4BBC00057046 /* libfmodevent.dylib */,
+				AFD484CC0DDD4BBC00057046 /* libfmodevent.a */,
+				AFD484CE0DDD4BBC00057046 /* libfmodevent_tool.a */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		AFD488FD0DDD544000057046 /* System */ = {
+			isa = PBXGroup;
+			children = (
+				AFE4FE4D0E1DC0B700D53B99 /* AppKit.framework */,
+				AFE4FD980E1DBFBB00D53B99 /* libz.1.dylib */,
+				AF6E7A8F0DC2D7BB001472B6 /* Carbon.framework */,
+				AF6E7A8A0DC2D783001472B6 /* IOKit.framework */,
+				AFD488F70DDD540000057046 /* AudioUnit.framework */,
+				AFD488F80DDD540000057046 /* CoreAudio.framework */,
+			);
+			name = System;
+			sourceTree = "<group>";
+		};
+		AFD488FE0DDD544C00057046 /* FMOD */ = {
+			isa = PBXGroup;
+			children = (
+				AFD484A80DDD4BAB00057046 /* fmodex.xcodeproj */,
+				AFD484BF0DDD4BBC00057046 /* fmod_event.xcodeproj */,
+				AF8C093A0E1CAA2400DDDC47 /* fmod_event_net.xcodeproj */,
+			);
+			name = FMOD;
+			sourceTree = "<group>";
+		};
+		AFE4FE5B0E1DC38600D53B99 /* Generated */ = {
+			isa = PBXGroup;
+			children = (
+				AFEEF9D310746693008F4A24 /* moc_reverb_control.cpp */,
+				AF7FD8FA0EDA7E1E00808038 /* moc_project_properties_dialog.cpp */,
+				AF34667B0E55763D00D8F14B /* moc_file_io.cpp */,
+				AF34667C0E55763D00D8F14B /* moc_log_manager.cpp */,
+				AF34667D0E55763D00D8F14B /* moc_preferences_dialog.cpp */,
+				AF34667E0E55763D00D8F14B /* moc_sound_emitter.cpp */,
+				AF34667F0E55763D00D8F14B /* qrc_resources.cpp */,
+				AF37D3A40E47D77300B38AA6 /* moc_collapsible_subsection.cpp */,
+				AF37D3A50E47D77300B38AA6 /* moc_loaded_project_tree_widget.cpp */,
+				AF37D3A70E47D77300B38AA6 /* moc_notification_area_widget.cpp */,
+				AF37D3A80E47D77300B38AA6 /* moc_property_sheet_widget.cpp */,
+				AF37D3A90E47D77300B38AA6 /* moc_sound_emitter_list_widget.cpp */,
+				AF37D3AA0E47D77300B38AA6 /* moc_sound_manager.cpp */,
+				AF37D3AB0E47D77300B38AA6 /* moc_tree_filter.cpp */,
+				AFE4FE5C0E1DC3A400D53B99 /* moc_game_engine.cpp */,
+				AFE4FE5E0E1DC3A400D53B99 /* moc_main_form.cpp */,
+			);
+			name = Generated;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		8D0C4E890486CD37000505A6 /* fmod_sandbox */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = C0E91AC508A95435008D54AB /* Build configuration list for PBXNativeTarget "fmod_sandbox" */;
+			buildPhases = (
+				8D0C4E8F0486CD37000505A6 /* Sources */,
+				8D0C4E910486CD37000505A6 /* Frameworks */,
+				AFA8965F0DB2270F00CE7DA2 /* Copy Bundle Frameworks */,
+				8D0C4E8C0486CD37000505A6 /* Resources */,
+				AFD489060DDD569C00057046 /* ShellScript */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				AFE4FE590E1DC35500D53B99 /* PBXTargetDependency */,
+				AF8C09690E1CAACE00DDDC47 /* PBXTargetDependency */,
+				AF8C09670E1CAAC600DDDC47 /* PBXTargetDependency */,
+				AF8C09650E1CAABC00DDDC47 /* PBXTargetDependency */,
+			);
+			name = fmod_sandbox;
+			productInstallPath = "$(HOME)/Applications";
+			productName = ogre_test;
+			productReference = 8D0C4E970486CD37000505A6 /* fmod_sandbox.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		20286C28FDCF999611CA2CEA /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				ORGANIZATIONNAME = "Firelight Technologies";
+			};
+			buildConfigurationList = C0E91AC908A95435008D54AB /* Build configuration list for PBXProject "fmod_sandbox" */;
+			compatibilityVersion = "Xcode 3.2";
+			developmentRegion = English;
+			hasScannedForEncodings = 1;
+			knownRegions = (
+				English,
+				Japanese,
+				French,
+				German,
+			);
+			mainGroup = 20286C29FDCF999611CA2CEA /* ogre_test */;
+			projectDirPath = "";
+			projectReferences = (
+				{
+					ProductGroup = AFD484C00DDD4BBC00057046 /* Products */;
+					ProjectRef = AFD484BF0DDD4BBC00057046 /* fmod_event.xcodeproj */;
+				},
+				{
+					ProductGroup = AF8C093B0E1CAA2400DDDC47 /* Products */;
+					ProjectRef = AF8C093A0E1CAA2400DDDC47 /* fmod_event_net.xcodeproj */;
+				},
+				{
+					ProductGroup = AFD484A90DDD4BAB00057046 /* Products */;
+					ProjectRef = AFD484A80DDD4BAB00057046 /* fmodex.xcodeproj */;
+				},
+			);
+			projectRoot = "";
+			targets = (
+				8D0C4E890486CD37000505A6 /* fmod_sandbox */,
+				AFE4FE530E1DC30500D53B99 /* Process Qt */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXReferenceProxy section */
+		AF8C09440E1CAA2400DDDC47 /* libfmodeventnet.dylib */ = {
+			isa = PBXReferenceProxy;
+			fileType = "compiled.mach-o.dylib";
+			path = libfmodeventnet.dylib;
+			remoteRef = AF8C09430E1CAA2400DDDC47 /* PBXContainerItemProxy */;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		AF8C09460E1CAA2400DDDC47 /* libfmodeventnet.a */ = {
+			isa = PBXReferenceProxy;
+			fileType = archive.ar;
+			path = libfmodeventnet.a;
+			remoteRef = AF8C09450E1CAA2400DDDC47 /* PBXContainerItemProxy */;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		AFD484BA0DDD4BAC00057046 /* libfmodex.dylib */ = {
+			isa = PBXReferenceProxy;
+			fileType = "compiled.mach-o.dylib";
+			path = libfmodex.dylib;
+			remoteRef = AFD484B90DDD4BAC00057046 /* PBXContainerItemProxy */;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		AFD484BE0DDD4BAC00057046 /* libfmodex.a */ = {
+			isa = PBXReferenceProxy;
+			fileType = archive.ar;
+			path = libfmodex.a;
+			remoteRef = AFD484BD0DDD4BAC00057046 /* PBXContainerItemProxy */;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		AFD484CA0DDD4BBC00057046 /* libfmodevent.dylib */ = {
+			isa = PBXReferenceProxy;
+			fileType = "compiled.mach-o.dylib";
+			path = libfmodevent.dylib;
+			remoteRef = AFD484C90DDD4BBC00057046 /* PBXContainerItemProxy */;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		AFD484CC0DDD4BBC00057046 /* libfmodevent.a */ = {
+			isa = PBXReferenceProxy;
+			fileType = archive.ar;
+			path = libfmodevent.a;
+			remoteRef = AFD484CB0DDD4BBC00057046 /* PBXContainerItemProxy */;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		AFD484CE0DDD4BBC00057046 /* libfmodevent_tool.a */ = {
+			isa = PBXReferenceProxy;
+			fileType = archive.ar;
+			path = libfmodevent_tool.a;
+			remoteRef = AFD484CD0DDD4BBC00057046 /* PBXContainerItemProxy */;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+/* End PBXReferenceProxy section */
+
+/* Begin PBXResourcesBuildPhase section */
+		8D0C4E8C0486CD37000505A6 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AF9CA4000DE558B000348681 /* FMOD_Icon.icns in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		AFD489060DDD569C00057046 /* ShellScript */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "# Must not use xcode strip, it happens after this script\nif [ \"${DEPLOYMENT_POSTPROCESSING}\" = \"YES\" ]\nthen\n\tstrip \"${BUILT_PRODUCTS_DIR}/${EXECUTABLE_NAME}.app/Contents/MacOS/${EXECUTABLE_NAME}\"\nfi\n\ncp -Rf ../media ${BUILT_PRODUCTS_DIR}/${EXECUTABLE_NAME}.app/Contents/Resources\n\nrm -Rf version/${EXECUTABLE_NAME}.app\ncp -Rf ${BUILT_PRODUCTS_DIR}/${EXECUTABLE_NAME}.app version";
+			showEnvVarsInLog = 0;
+		};
+		AFE4FE520E1DC30500D53B99 /* ShellScript */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "../../fmod_designer/scripts/process_qt.pl ../../fmod_sandbox/src ../../fmod_sandbox/images ../../fmod_sandbox/mac/GeneratedFiles\nif [ $? -ne 0 ]; then\n    exit 1\nfi";
+			showEnvVarsInLog = 0;
+		};
+/* End PBXShellScriptBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		8D0C4E8F0486CD37000505A6 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AFE4FE5F0E1DC3A400D53B99 /* moc_game_engine.cpp in Sources */,
+				AFE4FE610E1DC3A400D53B99 /* moc_main_form.cpp in Sources */,
+				AF37D1DC0E47D36A00B38AA6 /* collapsible_subsection.cpp in Sources */,
+				AF37D1DD0E47D36A00B38AA6 /* file_io.cpp in Sources */,
+				AF37D1DE0E47D36A00B38AA6 /* game_engine.cpp in Sources */,
+				AF37D1DF0E47D36A00B38AA6 /* helper_functions.cpp in Sources */,
+				AF37D1E00E47D36A00B38AA6 /* loaded_project_tree_widget.cpp in Sources */,
+				AF37D1E20E47D36A00B38AA6 /* main.cpp in Sources */,
+				AF37D1E30E47D36A00B38AA6 /* main_form.cpp in Sources */,
+				AF37D1E40E47D36A00B38AA6 /* manipulator.cpp in Sources */,
+				AF37D1E50E47D36A00B38AA6 /* notification_area_widget.cpp in Sources */,
+				AF37D1E60E47D36A00B38AA6 /* property_sheet_widget.cpp in Sources */,
+				AF37D1E70E47D36A00B38AA6 /* sound_emitter.cpp in Sources */,
+				AF37D1E80E47D36A00B38AA6 /* sound_emitter_list_widget.cpp in Sources */,
+				AF37D1E90E47D36A00B38AA6 /* sound_manager.cpp in Sources */,
+				AF37D1EA0E47D36A00B38AA6 /* sound_mesh.cpp in Sources */,
+				AF37D1EB0E47D36A00B38AA6 /* tree_filter.cpp in Sources */,
+				AF37D3AC0E47D77300B38AA6 /* moc_collapsible_subsection.cpp in Sources */,
+				AF37D3AD0E47D77300B38AA6 /* moc_loaded_project_tree_widget.cpp in Sources */,
+				AF37D3AF0E47D77300B38AA6 /* moc_notification_area_widget.cpp in Sources */,
+				AF37D3B00E47D77300B38AA6 /* moc_property_sheet_widget.cpp in Sources */,
+				AF37D3B10E47D77300B38AA6 /* moc_sound_emitter_list_widget.cpp in Sources */,
+				AF37D3B20E47D77300B38AA6 /* moc_sound_manager.cpp in Sources */,
+				AF37D3B30E47D77300B38AA6 /* moc_tree_filter.cpp in Sources */,
+				AF34666A0E556F1D00D8F14B /* log_manager.cpp in Sources */,
+				AF34666D0E556F2A00D8F14B /* preferences_dialog.cpp in Sources */,
+				AF3466800E55763E00D8F14B /* moc_file_io.cpp in Sources */,
+				AF3466810E55763E00D8F14B /* moc_log_manager.cpp in Sources */,
+				AF3466820E55763E00D8F14B /* moc_preferences_dialog.cpp in Sources */,
+				AF3466830E55763E00D8F14B /* moc_sound_emitter.cpp in Sources */,
+				AF3466840E55763E00D8F14B /* qrc_resources.cpp in Sources */,
+				AF7FD8F80EDA7DC300808038 /* project_properties_dialog.cpp in Sources */,
+				AF7FD8FB0EDA7E1E00808038 /* moc_project_properties_dialog.cpp in Sources */,
+				AF3DEB0A10154411005F9BF2 /* reverb_control.cpp in Sources */,
+				AFEEF9D410746693008F4A24 /* moc_reverb_control.cpp in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		AF8C09650E1CAABC00DDDC47 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = fmod_event_net_static;
+			targetProxy = AF8C09640E1CAABC00DDDC47 /* PBXContainerItemProxy */;
+		};
+		AF8C09670E1CAAC600DDDC47 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = fmod_event_static;
+			targetProxy = AF8C09660E1CAAC600DDDC47 /* PBXContainerItemProxy */;
+		};
+		AF8C09690E1CAACE00DDDC47 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = fmodex_static;
+			targetProxy = AF8C09680E1CAACE00DDDC47 /* PBXContainerItemProxy */;
+		};
+		AFE4FE590E1DC35500D53B99 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = AFE4FE530E1DC30500D53B99 /* Process Qt */;
+			targetProxy = AFE4FE580E1DC35500D53B99 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		AFE4FE550E1DC30600D53B99 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				COPY_PHASE_STRIP = NO;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				PRODUCT_NAME = "Process Qt";
+			};
+			name = Debug;
+		};
+		AFE4FE560E1DC30600D53B99 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				COPY_PHASE_STRIP = YES;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				GCC_ENABLE_FIX_AND_CONTINUE = NO;
+				PRODUCT_NAME = "Process Qt";
+				ZERO_LINK = NO;
+			};
+			name = Release;
+		};
+		C0E91AC608A95435008D54AB /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				PRODUCT_NAME = fmod_sandbox;
+			};
+			name = Debug;
+		};
+		C0E91AC708A95435008D54AB /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				PRODUCT_NAME = fmod_sandbox;
+			};
+			name = Release;
+		};
+		C0E91ACA08A95435008D54AB /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ARCHS = i386;
+				DEAD_CODE_STRIPPING = NO;
+				DEPLOYMENT_POSTPROCESSING = NO;
+				FRAMEWORK_SEARCH_PATHS = (
+					./lib,
+					"$(SDKROOT)/System/Library/Frameworks",
+				);
+				GCC_ENABLE_CPP_EXCEPTIONS = YES;
+				GCC_ENABLE_CPP_RTTI = YES;
+				GCC_GENERATE_DEBUGGING_SYMBOLS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREFIX_HEADER = "$(SYSTEM_LIBRARY_DIR)/Frameworks/Carbon.framework/Headers/Carbon.h";
+				GCC_PREPROCESSOR_DEFINITIONS = FMOD_DEBUG;
+				GCC_WARN_ABOUT_DEPRECATED_FUNCTIONS = NO;
+				HEADER_SEARCH_PATHS = (
+					../inc,
+					./lib/Ogre.framework/Headers,
+					../../../src,
+					../../../tools/fmod_event/src,
+					../../../tools/fmod_event_net/src,
+					"$(QTDIR)/include/**",
+				);
+				INFOPLIST_FILE = Resources/Info.plist;
+				INSTALL_PATH = $TARGET_BUILD_DIR;
+				LIBRARY_SEARCH_PATHS = "$(QTDIR)/lib";
+				MACOSX_DEPLOYMENT_TARGET = 10.4;
+				OTHER_CPLUSPLUSFLAGS = (
+					"-Wno-deprecated",
+					"-Wno-non-virtual-dtor",
+					"-Wno-uninitialized",
+				);
+				OTHER_LDFLAGS = (
+					"-lQtCore",
+					"-lQtGui",
+					"-lQtXml",
+				);
+				PREBINDING = NO;
+				QTDIR = "/usr/local/Trolltech/Qt-4.5.2";
+				SDKROOT = macosx10.5;
+				STRIP_INSTALLED_PRODUCT = NO;
+			};
+			name = Debug;
+		};
+		C0E91ACB08A95435008D54AB /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ARCHS = i386;
+				DEAD_CODE_STRIPPING = YES;
+				DEPLOYMENT_POSTPROCESSING = YES;
+				FRAMEWORK_SEARCH_PATHS = (
+					./lib,
+					"$(SDKROOT)/System/Library/Frameworks",
+				);
+				GCC_ENABLE_CPP_EXCEPTIONS = YES;
+				GCC_ENABLE_CPP_RTTI = YES;
+				GCC_GENERATE_DEBUGGING_SYMBOLS = NO;
+				GCC_OPTIMIZATION_LEVEL = s;
+				GCC_PREFIX_HEADER = "$(SYSTEM_LIBRARY_DIR)/Frameworks/Carbon.framework/Headers/Carbon.h";
+				GCC_PREPROCESSOR_DEFINITIONS = QT_NO_DEBUG;
+				GCC_WARN_ABOUT_DEPRECATED_FUNCTIONS = NO;
+				HEADER_SEARCH_PATHS = (
+					../inc,
+					./lib/Ogre.framework/Headers,
+					../../../src,
+					../../../tools/fmod_event/src,
+					../../../tools/fmod_event_net/src,
+					"$(QTDIR)/include/**",
+				);
+				INFOPLIST_FILE = Resources/Info.plist;
+				INSTALL_PATH = $TARGET_BUILD_DIR;
+				LIBRARY_SEARCH_PATHS = "$(QTDIR)/lib";
+				MACOSX_DEPLOYMENT_TARGET = 10.4;
+				OTHER_CPLUSPLUSFLAGS = (
+					"-Wno-deprecated",
+					"-Wno-non-virtual-dtor",
+					"-Wno-uninitialized",
+				);
+				OTHER_LDFLAGS = (
+					"-lQtCore",
+					"-lQtGui",
+					"-lQtXml",
+				);
+				PREBINDING = NO;
+				QTDIR = "/usr/local/Trolltech/Qt-4.5.2";
+				SDKROOT = macosx10.5;
+				STRIP_INSTALLED_PRODUCT = NO;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		AFE4FEBC0E1E0A7000D53B99 /* Build configuration list for PBXAggregateTarget "Process Qt" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				AFE4FE550E1DC30600D53B99 /* Debug */,
+				AFE4FE560E1DC30600D53B99 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		C0E91AC508A95435008D54AB /* Build configuration list for PBXNativeTarget "fmod_sandbox" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C0E91AC608A95435008D54AB /* Debug */,
+				C0E91AC708A95435008D54AB /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		C0E91AC908A95435008D54AB /* Build configuration list for PBXProject "fmod_sandbox" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C0E91ACA08A95435008D54AB /* Debug */,
+				C0E91ACB08A95435008D54AB /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 20286C28FDCF999611CA2CEA /* Project object */;
+}

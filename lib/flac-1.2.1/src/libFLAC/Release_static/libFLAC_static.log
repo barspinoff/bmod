@@ -1,0 +1,37 @@
+﻿Build started 31.01.2023 21:34:43.
+     1>Project "D:\FMOD Src\lib\flac-1.2.1\src\libFLAC\libFLAC_static.vcxproj" on node 2 (Build target(s)).
+     1>ClCompile:
+         F:\Microsoft Visual Studio 12.0\VC\bin\CL.exe /c /I.\include /I..\..\include /I..\..\..\ogg_vorbis\ogg\include\ /Zi /nologo /W3 /WX- /O2 /Oi /Ot /Oy /GL /D WIN32 /D NDEBUG /D _LIB /D FLAC__CPU_IA32 /D FLAC__HAS_NASM /D FLAC__USE_3DNOW /D "VERSION=\"1.2.0\"" /D FLAC__NO_DLL /Gm- /EHsc /MT /GS- /fp:precise /Zc:wchar_t /Zc:forScope /Fo"Release_static\\" /Fd"Release_static\vc120.pdb" /Gd /TC /wd4267 /wd4996 /analyze- /errorReport:prompt stream_encoder.c
+         stream_encoder.c
+     1>stream_encoder.c(4274): warning C4013: 'fseeko' undefined; assuming extern returning int
+     1>stream_encoder.c(4286): warning C4013: 'ftello' undefined; assuming extern returning int
+       Lib:
+         F:\Microsoft Visual Studio 12.0\VC\bin\Lib.exe /OUT:"..\..\obj\release\lib\libFLAC_static.lib" /NOLOGO ia32/bitreader_asm.obj
+         ia32/cpu_asm.obj
+         ia32/fixed_asm.obj
+         ia32/lpc_asm.obj
+         ia32/stream_encoder_asm.obj
+         Release_static\bitmath.obj
+         Release_static\bitreader.obj
+         Release_static\bitwriter.obj
+         Release_static\cpu.obj
+         Release_static\crc.obj
+         Release_static\fixed.obj
+         Release_static\float.obj
+         Release_static\format.obj
+         Release_static\lpc.obj
+         Release_static\md5.obj
+         Release_static\memory.obj
+         Release_static\metadata_iterators.obj
+         Release_static\metadata_object.obj
+         Release_static\stream_decoder.obj
+         Release_static\stream_encoder.obj
+         Release_static\stream_encoder_framing.obj
+         Release_static\window.obj
+         window.obj : MSIL .netmodule or module compiled with /GL found; restarting link with /LTCG; add /LTCG to the link command line to improve linker performance
+         libFLAC_static.vcxproj -> D:\FMOD Src\lib\flac-1.2.1\src\libFLAC\..\..\obj\release\lib\libFLAC_static.lib
+     1>Done Building Project "D:\FMOD Src\lib\flac-1.2.1\src\libFLAC\libFLAC_static.vcxproj" (Build target(s)).
+
+Build succeeded.
+
+Time Elapsed 00:00:01.70

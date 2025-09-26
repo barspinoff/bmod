@@ -1,0 +1,538 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 45;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		AF5B251A114F3AB300E6282D /* fsbank_analyser.cpp in Sources */ = {isa = PBXBuildFile; fileRef = AF5B24E2114F3AB300E6282D /* fsbank_analyser.cpp */; };
+		AF5B251B114F3AB300E6282D /* fsbank_cache.cpp in Sources */ = {isa = PBXBuildFile; fileRef = AF5B24E4114F3AB300E6282D /* fsbank_cache.cpp */; };
+		AF5B251C114F3AB300E6282D /* fsbank_decoder.cpp in Sources */ = {isa = PBXBuildFile; fileRef = AF5B24E6114F3AB300E6282D /* fsbank_decoder.cpp */; };
+		AF5B251D114F3AB300E6282D /* fsbank_dispatcher.cpp in Sources */ = {isa = PBXBuildFile; fileRef = AF5B24E8114F3AB300E6282D /* fsbank_dispatcher.cpp */; };
+		AF5B251E114F3AB300E6282D /* fsbank_dispatchjob.cpp in Sources */ = {isa = PBXBuildFile; fileRef = AF5B24EA114F3AB300E6282D /* fsbank_dispatchjob.cpp */; };
+		AF5B251F114F3AB300E6282D /* fsbank_dsp_convert.cpp in Sources */ = {isa = PBXBuildFile; fileRef = AF5B24EC114F3AB300E6282D /* fsbank_dsp_convert.cpp */; };
+		AF5B2520114F3AB300E6282D /* fsbank_dsp_lowpass.cpp in Sources */ = {isa = PBXBuildFile; fileRef = AF5B24EE114F3AB300E6282D /* fsbank_dsp_lowpass.cpp */; };
+		AF5B2521114F3AB300E6282D /* fsbank_dsp_resampler.cpp in Sources */ = {isa = PBXBuildFile; fileRef = AF5B24F0114F3AB300E6282D /* fsbank_dsp_resampler.cpp */; };
+		AF5B2523114F3AB300E6282D /* fsbank_encoder_imaadpcm.cpp in Sources */ = {isa = PBXBuildFile; fileRef = AF5B24F4114F3AB300E6282D /* fsbank_encoder_imaadpcm.cpp */; };
+		AF5B2524114F3AB300E6282D /* fsbank_encoder_mpeg_layer2.cpp in Sources */ = {isa = PBXBuildFile; fileRef = AF5B24F6114F3AB300E6282D /* fsbank_encoder_mpeg_layer2.cpp */; };
+		AF5B2525114F3AB300E6282D /* fsbank_encoder_mpeg_layer3.cpp in Sources */ = {isa = PBXBuildFile; fileRef = AF5B24F8114F3AB300E6282D /* fsbank_encoder_mpeg_layer3.cpp */; };
+		AF5B2526114F3AB300E6282D /* fsbank_encoder_mpeg.cpp in Sources */ = {isa = PBXBuildFile; fileRef = AF5B24FA114F3AB300E6282D /* fsbank_encoder_mpeg.cpp */; };
+		AF5B2527114F3AB300E6282D /* fsbank_encoder_pcm.cpp in Sources */ = {isa = PBXBuildFile; fileRef = AF5B24FC114F3AB300E6282D /* fsbank_encoder_pcm.cpp */; };
+		AF5B252A114F3AB300E6282D /* fsbank_encoder.cpp in Sources */ = {isa = PBXBuildFile; fileRef = AF5B2502114F3AB300E6282D /* fsbank_encoder.cpp */; };
+		AF5B252B114F3AB300E6282D /* fsbank_file_disk.cpp in Sources */ = {isa = PBXBuildFile; fileRef = AF5B2505114F3AB300E6282D /* fsbank_file_disk.cpp */; };
+		AF5B252C114F3AB300E6282D /* fsbank_file_memory.cpp in Sources */ = {isa = PBXBuildFile; fileRef = AF5B2507114F3AB300E6282D /* fsbank_file_memory.cpp */; };
+		AF5B252D114F3AB300E6282D /* fsbank_file.cpp in Sources */ = {isa = PBXBuildFile; fileRef = AF5B2509114F3AB300E6282D /* fsbank_file.cpp */; };
+		AF5B252E114F3AB300E6282D /* fsbank_logmanager.cpp in Sources */ = {isa = PBXBuildFile; fileRef = AF5B250B114F3AB300E6282D /* fsbank_logmanager.cpp */; };
+		AF5B252F114F3AB300E6282D /* fsbank_md5hash.cpp in Sources */ = {isa = PBXBuildFile; fileRef = AF5B250D114F3AB300E6282D /* fsbank_md5hash.cpp */; };
+		AF5B2530114F3AB300E6282D /* fsbank_misc.cpp in Sources */ = {isa = PBXBuildFile; fileRef = AF5B250F114F3AB300E6282D /* fsbank_misc.cpp */; };
+		AF5B2531114F3AB300E6282D /* fsbank_rawsound.cpp in Sources */ = {isa = PBXBuildFile; fileRef = AF5B2511114F3AB300E6282D /* fsbank_rawsound.cpp */; };
+		AF5B2532114F3AB300E6282D /* fsbank_system.cpp in Sources */ = {isa = PBXBuildFile; fileRef = AF5B2514114F3AB300E6282D /* fsbank_system.cpp */; };
+		AF5B2533114F3AB300E6282D /* fsbank_writer_fsb4.cpp in Sources */ = {isa = PBXBuildFile; fileRef = AF5B2516114F3AB300E6282D /* fsbank_writer_fsb4.cpp */; };
+		AF5B2534114F3AB300E6282D /* fsbank.cpp in Sources */ = {isa = PBXBuildFile; fileRef = AF5B2518114F3AB300E6282D /* fsbank.cpp */; };
+		AF5B253E114F3BC400E6282D /* fmod_dsp_resampler_spline.cpp in Sources */ = {isa = PBXBuildFile; fileRef = AF5B253A114F3BC400E6282D /* fmod_dsp_resampler_spline.cpp */; };
+		AF5B253F114F3BC400E6282D /* fmod_globals.cpp in Sources */ = {isa = PBXBuildFile; fileRef = AF5B253C114F3BC400E6282D /* fmod_globals.cpp */; };
+		AF5B2551114F3C5000E6282D /* fmod_memory.cpp in Sources */ = {isa = PBXBuildFile; fileRef = AF5B2545114F3C5000E6282D /* fmod_memory.cpp */; };
+		AF5B2554114F3C5000E6282D /* fmod_string.cpp in Sources */ = {isa = PBXBuildFile; fileRef = AF5B254B114F3C5000E6282D /* fmod_string.cpp */; };
+		AF5B2555114F3C5000E6282D /* fmod_thread.cpp in Sources */ = {isa = PBXBuildFile; fileRef = AF5B254D114F3C5000E6282D /* fmod_thread.cpp */; };
+		AF5B2558114F3C7500E6282D /* fmod_os_misc.cpp in Sources */ = {isa = PBXBuildFile; fileRef = AF5B2556114F3C7500E6282D /* fmod_os_misc.cpp */; };
+		AF5B255D114F3C9A00E6282D /* dlmalloc.cpp in Sources */ = {isa = PBXBuildFile; fileRef = AF5B255B114F3C9A00E6282D /* dlmalloc.cpp */; };
+		AF5B26691151A6BB00E6282D /* fsbank_platform_compat.cpp in Sources */ = {isa = PBXBuildFile; fileRef = AF5B26681151A6BB00E6282D /* fsbank_platform_compat.cpp */; };
+		AF5B27FC1151FFD400E6282D /* fmod_stringw.cpp in Sources */ = {isa = PBXBuildFile; fileRef = AF5B27FA1151FFD400E6282D /* fmod_stringw.cpp */; };
+		AF5B28D71156FEAE00E6282D /* fmod_debug.cpp in Sources */ = {isa = PBXBuildFile; fileRef = AF5B28D51156FEAE00E6282D /* fmod_debug.cpp */; };
+		AF5B29EB115AE00000E6282D /* imaadpcm.cpp in Sources */ = {isa = PBXBuildFile; fileRef = AF5B29EA115AE00000E6282D /* imaadpcm.cpp */; };
+		AFAA2F6911A3AF9700E1BACE /* fsbank_encoder_celt.cpp in Sources */ = {isa = PBXBuildFile; fileRef = AFAA2F6711A3AF9700E1BACE /* fsbank_encoder_celt.cpp */; };
+		AFEA5087149165ED006A07A6 /* fsbank_encoder_vorbis.cpp in Sources */ = {isa = PBXBuildFile; fileRef = AFEA5085149165ED006A07A6 /* fsbank_encoder_vorbis.cpp */; };
+		AFFBAA6913BA981600BDE780 /* fsbank_writer_fsb5.cpp in Sources */ = {isa = PBXBuildFile; fileRef = AFFBAA6613BA981600BDE780 /* fsbank_writer_fsb5.cpp */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		AF5B24E2114F3AB300E6282D /* fsbank_analyser.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = fsbank_analyser.cpp; path = ../src/fsbank_analyser.cpp; sourceTree = SOURCE_ROOT; };
+		AF5B24E3114F3AB300E6282D /* fsbank_analyser.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = fsbank_analyser.h; path = ../src/fsbank_analyser.h; sourceTree = SOURCE_ROOT; };
+		AF5B24E4114F3AB300E6282D /* fsbank_cache.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = fsbank_cache.cpp; path = ../src/fsbank_cache.cpp; sourceTree = SOURCE_ROOT; };
+		AF5B24E5114F3AB300E6282D /* fsbank_cache.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = fsbank_cache.h; path = ../src/fsbank_cache.h; sourceTree = SOURCE_ROOT; };
+		AF5B24E6114F3AB300E6282D /* fsbank_decoder.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = fsbank_decoder.cpp; path = ../src/fsbank_decoder.cpp; sourceTree = SOURCE_ROOT; };
+		AF5B24E7114F3AB300E6282D /* fsbank_decoder.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = fsbank_decoder.h; path = ../src/fsbank_decoder.h; sourceTree = SOURCE_ROOT; };
+		AF5B24E8114F3AB300E6282D /* fsbank_dispatcher.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = fsbank_dispatcher.cpp; path = ../src/fsbank_dispatcher.cpp; sourceTree = SOURCE_ROOT; };
+		AF5B24E9114F3AB300E6282D /* fsbank_dispatcher.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = fsbank_dispatcher.h; path = ../src/fsbank_dispatcher.h; sourceTree = SOURCE_ROOT; };
+		AF5B24EA114F3AB300E6282D /* fsbank_dispatchjob.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = fsbank_dispatchjob.cpp; path = ../src/fsbank_dispatchjob.cpp; sourceTree = SOURCE_ROOT; };
+		AF5B24EB114F3AB300E6282D /* fsbank_dispatchjob.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = fsbank_dispatchjob.h; path = ../src/fsbank_dispatchjob.h; sourceTree = SOURCE_ROOT; };
+		AF5B24EC114F3AB300E6282D /* fsbank_dsp_convert.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = fsbank_dsp_convert.cpp; path = ../src/fsbank_dsp_convert.cpp; sourceTree = SOURCE_ROOT; };
+		AF5B24ED114F3AB300E6282D /* fsbank_dsp_convert.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = fsbank_dsp_convert.h; path = ../src/fsbank_dsp_convert.h; sourceTree = SOURCE_ROOT; };
+		AF5B24EE114F3AB300E6282D /* fsbank_dsp_lowpass.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = fsbank_dsp_lowpass.cpp; path = ../src/fsbank_dsp_lowpass.cpp; sourceTree = SOURCE_ROOT; };
+		AF5B24EF114F3AB300E6282D /* fsbank_dsp_lowpass.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = fsbank_dsp_lowpass.h; path = ../src/fsbank_dsp_lowpass.h; sourceTree = SOURCE_ROOT; };
+		AF5B24F0114F3AB300E6282D /* fsbank_dsp_resampler.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = fsbank_dsp_resampler.cpp; path = ../src/fsbank_dsp_resampler.cpp; sourceTree = SOURCE_ROOT; };
+		AF5B24F1114F3AB300E6282D /* fsbank_dsp_resampler.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = fsbank_dsp_resampler.h; path = ../src/fsbank_dsp_resampler.h; sourceTree = SOURCE_ROOT; };
+		AF5B24F4114F3AB300E6282D /* fsbank_encoder_imaadpcm.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = fsbank_encoder_imaadpcm.cpp; path = ../src/fsbank_encoder_imaadpcm.cpp; sourceTree = SOURCE_ROOT; };
+		AF5B24F5114F3AB300E6282D /* fsbank_encoder_imaadpcm.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = fsbank_encoder_imaadpcm.h; path = ../src/fsbank_encoder_imaadpcm.h; sourceTree = SOURCE_ROOT; };
+		AF5B24F6114F3AB300E6282D /* fsbank_encoder_mpeg_layer2.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = fsbank_encoder_mpeg_layer2.cpp; path = ../src/fsbank_encoder_mpeg_layer2.cpp; sourceTree = SOURCE_ROOT; };
+		AF5B24F7114F3AB300E6282D /* fsbank_encoder_mpeg_layer2.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = fsbank_encoder_mpeg_layer2.h; path = ../src/fsbank_encoder_mpeg_layer2.h; sourceTree = SOURCE_ROOT; };
+		AF5B24F8114F3AB300E6282D /* fsbank_encoder_mpeg_layer3.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = fsbank_encoder_mpeg_layer3.cpp; path = ../src/fsbank_encoder_mpeg_layer3.cpp; sourceTree = SOURCE_ROOT; };
+		AF5B24F9114F3AB300E6282D /* fsbank_encoder_mpeg_layer3.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = fsbank_encoder_mpeg_layer3.h; path = ../src/fsbank_encoder_mpeg_layer3.h; sourceTree = SOURCE_ROOT; };
+		AF5B24FA114F3AB300E6282D /* fsbank_encoder_mpeg.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = fsbank_encoder_mpeg.cpp; path = ../src/fsbank_encoder_mpeg.cpp; sourceTree = SOURCE_ROOT; };
+		AF5B24FB114F3AB300E6282D /* fsbank_encoder_mpeg.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = fsbank_encoder_mpeg.h; path = ../src/fsbank_encoder_mpeg.h; sourceTree = SOURCE_ROOT; };
+		AF5B24FC114F3AB300E6282D /* fsbank_encoder_pcm.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = fsbank_encoder_pcm.cpp; path = ../src/fsbank_encoder_pcm.cpp; sourceTree = SOURCE_ROOT; };
+		AF5B24FD114F3AB300E6282D /* fsbank_encoder_pcm.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = fsbank_encoder_pcm.h; path = ../src/fsbank_encoder_pcm.h; sourceTree = SOURCE_ROOT; };
+		AF5B2502114F3AB300E6282D /* fsbank_encoder.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = fsbank_encoder.cpp; path = ../src/fsbank_encoder.cpp; sourceTree = SOURCE_ROOT; };
+		AF5B2503114F3AB300E6282D /* fsbank_encoder.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = fsbank_encoder.h; path = ../src/fsbank_encoder.h; sourceTree = SOURCE_ROOT; };
+		AF5B2504114F3AB300E6282D /* fsbank_errors.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = fsbank_errors.h; path = ../src/fsbank_errors.h; sourceTree = SOURCE_ROOT; };
+		AF5B2505114F3AB300E6282D /* fsbank_file_disk.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = fsbank_file_disk.cpp; path = ../src/fsbank_file_disk.cpp; sourceTree = SOURCE_ROOT; };
+		AF5B2506114F3AB300E6282D /* fsbank_file_disk.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = fsbank_file_disk.h; path = ../src/fsbank_file_disk.h; sourceTree = SOURCE_ROOT; };
+		AF5B2507114F3AB300E6282D /* fsbank_file_memory.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = fsbank_file_memory.cpp; path = ../src/fsbank_file_memory.cpp; sourceTree = SOURCE_ROOT; };
+		AF5B2508114F3AB300E6282D /* fsbank_file_memory.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = fsbank_file_memory.h; path = ../src/fsbank_file_memory.h; sourceTree = SOURCE_ROOT; };
+		AF5B2509114F3AB300E6282D /* fsbank_file.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = fsbank_file.cpp; path = ../src/fsbank_file.cpp; sourceTree = SOURCE_ROOT; };
+		AF5B250A114F3AB300E6282D /* fsbank_file.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = fsbank_file.h; path = ../src/fsbank_file.h; sourceTree = SOURCE_ROOT; };
+		AF5B250B114F3AB300E6282D /* fsbank_logmanager.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = fsbank_logmanager.cpp; path = ../src/fsbank_logmanager.cpp; sourceTree = SOURCE_ROOT; };
+		AF5B250C114F3AB300E6282D /* fsbank_logmanager.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = fsbank_logmanager.h; path = ../src/fsbank_logmanager.h; sourceTree = SOURCE_ROOT; };
+		AF5B250D114F3AB300E6282D /* fsbank_md5hash.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = fsbank_md5hash.cpp; path = ../src/fsbank_md5hash.cpp; sourceTree = SOURCE_ROOT; };
+		AF5B250E114F3AB300E6282D /* fsbank_md5hash.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = fsbank_md5hash.h; path = ../src/fsbank_md5hash.h; sourceTree = SOURCE_ROOT; };
+		AF5B250F114F3AB300E6282D /* fsbank_misc.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = fsbank_misc.cpp; path = ../src/fsbank_misc.cpp; sourceTree = SOURCE_ROOT; };
+		AF5B2510114F3AB300E6282D /* fsbank_misc.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = fsbank_misc.h; path = ../src/fsbank_misc.h; sourceTree = SOURCE_ROOT; };
+		AF5B2511114F3AB300E6282D /* fsbank_rawsound.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = fsbank_rawsound.cpp; path = ../src/fsbank_rawsound.cpp; sourceTree = SOURCE_ROOT; };
+		AF5B2512114F3AB300E6282D /* fsbank_rawsound.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = fsbank_rawsound.h; path = ../src/fsbank_rawsound.h; sourceTree = SOURCE_ROOT; };
+		AF5B2513114F3AB300E6282D /* fsbank_subsoundsource.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = fsbank_subsoundsource.h; path = ../src/fsbank_subsoundsource.h; sourceTree = SOURCE_ROOT; };
+		AF5B2514114F3AB300E6282D /* fsbank_system.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = fsbank_system.cpp; path = ../src/fsbank_system.cpp; sourceTree = SOURCE_ROOT; };
+		AF5B2515114F3AB300E6282D /* fsbank_system.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = fsbank_system.h; path = ../src/fsbank_system.h; sourceTree = SOURCE_ROOT; };
+		AF5B2516114F3AB300E6282D /* fsbank_writer_fsb4.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = fsbank_writer_fsb4.cpp; path = ../src/fsbank_writer_fsb4.cpp; sourceTree = SOURCE_ROOT; };
+		AF5B2517114F3AB300E6282D /* fsbank_writer_fsb4.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = fsbank_writer_fsb4.h; path = ../src/fsbank_writer_fsb4.h; sourceTree = SOURCE_ROOT; };
+		AF5B2518114F3AB300E6282D /* fsbank.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = fsbank.cpp; path = ../src/fsbank.cpp; sourceTree = SOURCE_ROOT; };
+		AF5B2519114F3AB300E6282D /* fsbank.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = fsbank.h; path = ../src/fsbank.h; sourceTree = SOURCE_ROOT; };
+		AF5B253A114F3BC400E6282D /* fmod_dsp_resampler_spline.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = fmod_dsp_resampler_spline.cpp; path = ../../../../src/fmod_dsp_resampler_spline.cpp; sourceTree = SOURCE_ROOT; };
+		AF5B253B114F3BC400E6282D /* fmod_dsp_resampler_spline.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = fmod_dsp_resampler_spline.h; path = ../../../../src/fmod_dsp_resampler_spline.h; sourceTree = SOURCE_ROOT; };
+		AF5B253C114F3BC400E6282D /* fmod_globals.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = fmod_globals.cpp; path = ../../../../src/fmod_globals.cpp; sourceTree = SOURCE_ROOT; };
+		AF5B253D114F3BC400E6282D /* fmod_globals.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = fmod_globals.h; path = ../../../../src/fmod_globals.h; sourceTree = SOURCE_ROOT; };
+		AF5B2542114F3C5000E6282D /* fmod_autocleanup.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = fmod_autocleanup.h; path = ../../../../src/fmod_autocleanup.h; sourceTree = SOURCE_ROOT; };
+		AF5B2545114F3C5000E6282D /* fmod_memory.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = fmod_memory.cpp; path = ../../../../src/fmod_memory.cpp; sourceTree = SOURCE_ROOT; };
+		AF5B2546114F3C5000E6282D /* fmod_memory.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = fmod_memory.h; path = ../../../../src/fmod_memory.h; sourceTree = SOURCE_ROOT; };
+		AF5B254B114F3C5000E6282D /* fmod_string.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = fmod_string.cpp; path = ../../../../src/fmod_string.cpp; sourceTree = SOURCE_ROOT; };
+		AF5B254C114F3C5000E6282D /* fmod_string.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = fmod_string.h; path = ../../../../src/fmod_string.h; sourceTree = SOURCE_ROOT; };
+		AF5B254D114F3C5000E6282D /* fmod_thread.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = fmod_thread.cpp; path = ../../../../src/fmod_thread.cpp; sourceTree = SOURCE_ROOT; };
+		AF5B254E114F3C5000E6282D /* fmod_thread.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = fmod_thread.h; path = ../../../../src/fmod_thread.h; sourceTree = SOURCE_ROOT; };
+		AF5B254F114F3C5000E6282D /* fmod_types.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = fmod_types.h; path = ../../../../src/fmod_types.h; sourceTree = SOURCE_ROOT; };
+		AF5B2556114F3C7500E6282D /* fmod_os_misc.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = fmod_os_misc.cpp; path = ../../../../mac/src/fmod_os_misc.cpp; sourceTree = SOURCE_ROOT; };
+		AF5B255B114F3C9A00E6282D /* dlmalloc.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = dlmalloc.cpp; path = ../../../../lib/dlmalloc/dlmalloc.cpp; sourceTree = SOURCE_ROOT; };
+		AF5B255C114F3C9A00E6282D /* dlmalloc.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = dlmalloc.h; path = ../../../../lib/dlmalloc/dlmalloc.h; sourceTree = SOURCE_ROOT; };
+		AF5B26671151A6BB00E6282D /* fsbank_platform_compat.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = fsbank_platform_compat.h; path = ../src/fsbank_platform_compat.h; sourceTree = SOURCE_ROOT; };
+		AF5B26681151A6BB00E6282D /* fsbank_platform_compat.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = fsbank_platform_compat.cpp; path = ../src/fsbank_platform_compat.cpp; sourceTree = SOURCE_ROOT; };
+		AF5B27FA1151FFD400E6282D /* fmod_stringw.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = fmod_stringw.cpp; path = ../../../../src/fmod_stringw.cpp; sourceTree = SOURCE_ROOT; };
+		AF5B27FB1151FFD400E6282D /* fmod_stringw.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = fmod_stringw.h; path = ../../../../src/fmod_stringw.h; sourceTree = SOURCE_ROOT; };
+		AF5B28D51156FEAE00E6282D /* fmod_debug.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = fmod_debug.cpp; path = ../../../../src/fmod_debug.cpp; sourceTree = SOURCE_ROOT; };
+		AF5B28D61156FEAE00E6282D /* fmod_debug.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = fmod_debug.h; path = ../../../../src/fmod_debug.h; sourceTree = SOURCE_ROOT; };
+		AF5B29C7115AD43500E6282D /* imaadpcm.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = imaadpcm.h; path = ../lib/imaadpcm/inc/imaadpcm.h; sourceTree = SOURCE_ROOT; };
+		AF5B29C8115AD44000E6282D /* twolame.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = twolame.h; path = ../lib/mp2/inc/twolame.h; sourceTree = SOURCE_ROOT; };
+		AF5B29EA115AE00000E6282D /* imaadpcm.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = imaadpcm.cpp; path = ../lib/imaadpcm/src/imaadpcm.cpp; sourceTree = SOURCE_ROOT; };
+		AFAA2F6711A3AF9700E1BACE /* fsbank_encoder_celt.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = fsbank_encoder_celt.cpp; path = ../src/fsbank_encoder_celt.cpp; sourceTree = SOURCE_ROOT; };
+		AFAA2F6811A3AF9700E1BACE /* fsbank_encoder_celt.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = fsbank_encoder_celt.h; path = ../src/fsbank_encoder_celt.h; sourceTree = SOURCE_ROOT; };
+		AFEA5085149165ED006A07A6 /* fsbank_encoder_vorbis.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = fsbank_encoder_vorbis.cpp; path = ../src/fsbank_encoder_vorbis.cpp; sourceTree = SOURCE_ROOT; };
+		AFEA5086149165ED006A07A6 /* fsbank_encoder_vorbis.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = fsbank_encoder_vorbis.h; path = ../src/fsbank_encoder_vorbis.h; sourceTree = SOURCE_ROOT; };
+		AFF34EE811AA660F008C55E3 /* lame.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = lame.h; path = ../lib/mp3/inc/lame.h; sourceTree = SOURCE_ROOT; };
+		AFFBAA6613BA981600BDE780 /* fsbank_writer_fsb5.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = fsbank_writer_fsb5.cpp; path = ../src/fsbank_writer_fsb5.cpp; sourceTree = SOURCE_ROOT; };
+		AFFBAA6713BA981600BDE780 /* fsbank_writer_fsb5.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = fsbank_writer_fsb5.h; path = ../src/fsbank_writer_fsb5.h; sourceTree = SOURCE_ROOT; };
+		AFFBAA6813BA981600BDE780 /* fsbank_writer.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = fsbank_writer.h; path = ../src/fsbank_writer.h; sourceTree = SOURCE_ROOT; };
+		D2AAC046055464E500DB518D /* libfsbankex.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = libfsbankex.a; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		08FB7794FE84155DC02AAC07 /* fsbankex */ = {
+			isa = PBXGroup;
+			children = (
+				08FB7795FE84155DC02AAC07 /* Source */,
+				1AB674ADFE9D54B511CA2CBB /* Products */,
+			);
+			name = fsbankex;
+			sourceTree = "<group>";
+		};
+		08FB7795FE84155DC02AAC07 /* Source */ = {
+			isa = PBXGroup;
+			children = (
+				AF5B2535114F3AC000E6282D /* dsp */,
+				AF5B2536114F3ACE00E6282D /* encoders */,
+				AF5B2539114F3B8200E6282D /* fmod */,
+				AF5B2518114F3AB300E6282D /* fsbank.cpp */,
+				AF5B2519114F3AB300E6282D /* fsbank.h */,
+				AF5B24E2114F3AB300E6282D /* fsbank_analyser.cpp */,
+				AF5B24E3114F3AB300E6282D /* fsbank_analyser.h */,
+				AF5B24E4114F3AB300E6282D /* fsbank_cache.cpp */,
+				AF5B24E5114F3AB300E6282D /* fsbank_cache.h */,
+				AF5B24E6114F3AB300E6282D /* fsbank_decoder.cpp */,
+				AF5B24E7114F3AB300E6282D /* fsbank_decoder.h */,
+				AF5B24E8114F3AB300E6282D /* fsbank_dispatcher.cpp */,
+				AF5B24E9114F3AB300E6282D /* fsbank_dispatcher.h */,
+				AF5B24EA114F3AB300E6282D /* fsbank_dispatchjob.cpp */,
+				AF5B24EB114F3AB300E6282D /* fsbank_dispatchjob.h */,
+				AF5B2504114F3AB300E6282D /* fsbank_errors.h */,
+				AF5B2509114F3AB300E6282D /* fsbank_file.cpp */,
+				AF5B250A114F3AB300E6282D /* fsbank_file.h */,
+				AF5B2505114F3AB300E6282D /* fsbank_file_disk.cpp */,
+				AF5B2506114F3AB300E6282D /* fsbank_file_disk.h */,
+				AF5B2507114F3AB300E6282D /* fsbank_file_memory.cpp */,
+				AF5B2508114F3AB300E6282D /* fsbank_file_memory.h */,
+				AF5B250B114F3AB300E6282D /* fsbank_logmanager.cpp */,
+				AF5B250C114F3AB300E6282D /* fsbank_logmanager.h */,
+				AF5B250D114F3AB300E6282D /* fsbank_md5hash.cpp */,
+				AF5B250E114F3AB300E6282D /* fsbank_md5hash.h */,
+				AF5B250F114F3AB300E6282D /* fsbank_misc.cpp */,
+				AF5B2510114F3AB300E6282D /* fsbank_misc.h */,
+				AF5B26681151A6BB00E6282D /* fsbank_platform_compat.cpp */,
+				AF5B26671151A6BB00E6282D /* fsbank_platform_compat.h */,
+				AF5B2511114F3AB300E6282D /* fsbank_rawsound.cpp */,
+				AF5B2512114F3AB300E6282D /* fsbank_rawsound.h */,
+				AF5B2513114F3AB300E6282D /* fsbank_subsoundsource.h */,
+				AF5B2514114F3AB300E6282D /* fsbank_system.cpp */,
+				AF5B2515114F3AB300E6282D /* fsbank_system.h */,
+				AFFBAA6813BA981600BDE780 /* fsbank_writer.h */,
+				AF5B2516114F3AB300E6282D /* fsbank_writer_fsb4.cpp */,
+				AF5B2517114F3AB300E6282D /* fsbank_writer_fsb4.h */,
+				AFFBAA6613BA981600BDE780 /* fsbank_writer_fsb5.cpp */,
+				AFFBAA6713BA981600BDE780 /* fsbank_writer_fsb5.h */,
+			);
+			name = Source;
+			sourceTree = "<group>";
+		};
+		1AB674ADFE9D54B511CA2CBB /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				D2AAC046055464E500DB518D /* libfsbankex.a */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		AF5B2535114F3AC000E6282D /* dsp */ = {
+			isa = PBXGroup;
+			children = (
+				AF5B24EC114F3AB300E6282D /* fsbank_dsp_convert.cpp */,
+				AF5B24ED114F3AB300E6282D /* fsbank_dsp_convert.h */,
+				AF5B24EE114F3AB300E6282D /* fsbank_dsp_lowpass.cpp */,
+				AF5B24EF114F3AB300E6282D /* fsbank_dsp_lowpass.h */,
+				AF5B24F0114F3AB300E6282D /* fsbank_dsp_resampler.cpp */,
+				AF5B24F1114F3AB300E6282D /* fsbank_dsp_resampler.h */,
+			);
+			name = dsp;
+			sourceTree = "<group>";
+		};
+		AF5B2536114F3ACE00E6282D /* encoders */ = {
+			isa = PBXGroup;
+			children = (
+				AF5B2538114F3B5300E6282D /* external */,
+				AF5B2502114F3AB300E6282D /* fsbank_encoder.cpp */,
+				AF5B2503114F3AB300E6282D /* fsbank_encoder.h */,
+				AFAA2F6711A3AF9700E1BACE /* fsbank_encoder_celt.cpp */,
+				AFAA2F6811A3AF9700E1BACE /* fsbank_encoder_celt.h */,
+				AF5B24F4114F3AB300E6282D /* fsbank_encoder_imaadpcm.cpp */,
+				AF5B24F5114F3AB300E6282D /* fsbank_encoder_imaadpcm.h */,
+				AF5B24FA114F3AB300E6282D /* fsbank_encoder_mpeg.cpp */,
+				AF5B24FB114F3AB300E6282D /* fsbank_encoder_mpeg.h */,
+				AF5B24F6114F3AB300E6282D /* fsbank_encoder_mpeg_layer2.cpp */,
+				AF5B24F7114F3AB300E6282D /* fsbank_encoder_mpeg_layer2.h */,
+				AF5B24F8114F3AB300E6282D /* fsbank_encoder_mpeg_layer3.cpp */,
+				AF5B24F9114F3AB300E6282D /* fsbank_encoder_mpeg_layer3.h */,
+				AF5B24FC114F3AB300E6282D /* fsbank_encoder_pcm.cpp */,
+				AF5B24FD114F3AB300E6282D /* fsbank_encoder_pcm.h */,
+				AFEA5085149165ED006A07A6 /* fsbank_encoder_vorbis.cpp */,
+				AFEA5086149165ED006A07A6 /* fsbank_encoder_vorbis.h */,
+			);
+			name = encoders;
+			sourceTree = "<group>";
+		};
+		AF5B2538114F3B5300E6282D /* external */ = {
+			isa = PBXGroup;
+			children = (
+				AF5B259A114F41EF00E6282D /* imaadpcm */,
+				AF5B259D114F420300E6282D /* mp2 */,
+				AF5B259E114F420900E6282D /* mp3 */,
+			);
+			name = external;
+			sourceTree = "<group>";
+		};
+		AF5B2539114F3B8200E6282D /* fmod */ = {
+			isa = PBXGroup;
+			children = (
+				AF5B2541114F3BE400E6282D /* kernel */,
+				AF5B2540114F3BD800E6282D /* mac */,
+				AF5B253A114F3BC400E6282D /* fmod_dsp_resampler_spline.cpp */,
+				AF5B253B114F3BC400E6282D /* fmod_dsp_resampler_spline.h */,
+				AF5B253C114F3BC400E6282D /* fmod_globals.cpp */,
+				AF5B253D114F3BC400E6282D /* fmod_globals.h */,
+			);
+			name = fmod;
+			sourceTree = "<group>";
+		};
+		AF5B2540114F3BD800E6282D /* mac */ = {
+			isa = PBXGroup;
+			children = (
+				AF5B2556114F3C7500E6282D /* fmod_os_misc.cpp */,
+			);
+			name = mac;
+			sourceTree = "<group>";
+		};
+		AF5B2541114F3BE400E6282D /* kernel */ = {
+			isa = PBXGroup;
+			children = (
+				AF5B255A114F3C7A00E6282D /* dlmalloc */,
+				AF5B2542114F3C5000E6282D /* fmod_autocleanup.h */,
+				AF5B28D51156FEAE00E6282D /* fmod_debug.cpp */,
+				AF5B28D61156FEAE00E6282D /* fmod_debug.h */,
+				AF5B2545114F3C5000E6282D /* fmod_memory.cpp */,
+				AF5B2546114F3C5000E6282D /* fmod_memory.h */,
+				AF5B254B114F3C5000E6282D /* fmod_string.cpp */,
+				AF5B254C114F3C5000E6282D /* fmod_string.h */,
+				AF5B27FA1151FFD400E6282D /* fmod_stringw.cpp */,
+				AF5B27FB1151FFD400E6282D /* fmod_stringw.h */,
+				AF5B254D114F3C5000E6282D /* fmod_thread.cpp */,
+				AF5B254E114F3C5000E6282D /* fmod_thread.h */,
+				AF5B254F114F3C5000E6282D /* fmod_types.h */,
+			);
+			name = kernel;
+			sourceTree = "<group>";
+		};
+		AF5B255A114F3C7A00E6282D /* dlmalloc */ = {
+			isa = PBXGroup;
+			children = (
+				AF5B255B114F3C9A00E6282D /* dlmalloc.cpp */,
+				AF5B255C114F3C9A00E6282D /* dlmalloc.h */,
+			);
+			name = dlmalloc;
+			sourceTree = "<group>";
+		};
+		AF5B259A114F41EF00E6282D /* imaadpcm */ = {
+			isa = PBXGroup;
+			children = (
+				AF5B29EA115AE00000E6282D /* imaadpcm.cpp */,
+				AF5B29C7115AD43500E6282D /* imaadpcm.h */,
+			);
+			name = imaadpcm;
+			sourceTree = "<group>";
+		};
+		AF5B259D114F420300E6282D /* mp2 */ = {
+			isa = PBXGroup;
+			children = (
+				AF5B29C8115AD44000E6282D /* twolame.h */,
+			);
+			name = mp2;
+			sourceTree = "<group>";
+		};
+		AF5B259E114F420900E6282D /* mp3 */ = {
+			isa = PBXGroup;
+			children = (
+				AFF34EE811AA660F008C55E3 /* lame.h */,
+			);
+			name = mp3;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		D2AAC045055464E500DB518D /* fsbankex */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 8BE28D5A09078F7400AC5C0A /* Build configuration list for PBXNativeTarget "fsbankex" */;
+			buildPhases = (
+				D2AAC044055464E500DB518D /* Sources */,
+				8BE28D88090792CF00AC5C0A /* ShellScript */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = fsbankex;
+			productName = fsbankex;
+			productReference = D2AAC046055464E500DB518D /* libfsbankex.a */;
+			productType = "com.apple.product-type.library.static";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		08FB7793FE84155DC02AAC07 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+			};
+			buildConfigurationList = 8BE28D5E09078F7400AC5C0A /* Build configuration list for PBXProject "fsbankex" */;
+			compatibilityVersion = "Xcode 3.1";
+			developmentRegion = English;
+			hasScannedForEncodings = 1;
+			knownRegions = (
+				English,
+				Japanese,
+				French,
+				German,
+			);
+			mainGroup = 08FB7794FE84155DC02AAC07 /* fsbankex */;
+			projectDirPath = "";
+			projectRoot = ../../../..;
+			targets = (
+				D2AAC045055464E500DB518D /* fsbankex */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		8BE28D88090792CF00AC5C0A /* ShellScript */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "# Must not use xcode strip, it happens after this script\nif [ \"${DEPLOYMENT_POSTPROCESSING}\" = \"YES\" ]\nthen\n\tstrip -S -x -r \"${BUILT_PRODUCTS_DIR}/${EXECUTABLE_NAME}\"\nfi\n\ncp -f \"${BUILT_PRODUCTS_DIR}/${EXECUTABLE_NAME}\" \"../../../../mac/version/tools/fsbanklib/${EXECUTABLE_NAME}\"\n\ncp -f ../src/fsbank.h               \t\t../../../../mac/version/tools/fsbanklib\ncp -f ../src/fsbank_errors.h           \t\t../../../../mac/version/tools/fsbanklib\ncp -f ../lib/mp3/mac/libmp3lame.dylib\t\t../../../../mac/version/tools/fsbanklib\ncp -f ../lib/mp2/mac/twolame.dylib\t\t\t../../../../mac/version/tools/fsbanklib\ncp -f ../lib/celt/mac/celt_encoder.dylib\t../../../../mac/version/tools/fsbanklib\ncp -f ../lib/vorbis/mac/libvorbis.dylib     ../../../../mac/version/tools/fsbanklib";
+			showEnvVarsInLog = 0;
+		};
+/* End PBXShellScriptBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		D2AAC044055464E500DB518D /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AF5B251A114F3AB300E6282D /* fsbank_analyser.cpp in Sources */,
+				AF5B251B114F3AB300E6282D /* fsbank_cache.cpp in Sources */,
+				AF5B251C114F3AB300E6282D /* fsbank_decoder.cpp in Sources */,
+				AF5B251D114F3AB300E6282D /* fsbank_dispatcher.cpp in Sources */,
+				AF5B251E114F3AB300E6282D /* fsbank_dispatchjob.cpp in Sources */,
+				AF5B251F114F3AB300E6282D /* fsbank_dsp_convert.cpp in Sources */,
+				AF5B2520114F3AB300E6282D /* fsbank_dsp_lowpass.cpp in Sources */,
+				AF5B2521114F3AB300E6282D /* fsbank_dsp_resampler.cpp in Sources */,
+				AF5B2523114F3AB300E6282D /* fsbank_encoder_imaadpcm.cpp in Sources */,
+				AF5B2524114F3AB300E6282D /* fsbank_encoder_mpeg_layer2.cpp in Sources */,
+				AF5B2525114F3AB300E6282D /* fsbank_encoder_mpeg_layer3.cpp in Sources */,
+				AF5B2526114F3AB300E6282D /* fsbank_encoder_mpeg.cpp in Sources */,
+				AF5B2527114F3AB300E6282D /* fsbank_encoder_pcm.cpp in Sources */,
+				AF5B252A114F3AB300E6282D /* fsbank_encoder.cpp in Sources */,
+				AF5B252B114F3AB300E6282D /* fsbank_file_disk.cpp in Sources */,
+				AF5B252C114F3AB300E6282D /* fsbank_file_memory.cpp in Sources */,
+				AF5B252D114F3AB300E6282D /* fsbank_file.cpp in Sources */,
+				AF5B252E114F3AB300E6282D /* fsbank_logmanager.cpp in Sources */,
+				AF5B252F114F3AB300E6282D /* fsbank_md5hash.cpp in Sources */,
+				AF5B2530114F3AB300E6282D /* fsbank_misc.cpp in Sources */,
+				AF5B2531114F3AB300E6282D /* fsbank_rawsound.cpp in Sources */,
+				AF5B2532114F3AB300E6282D /* fsbank_system.cpp in Sources */,
+				AF5B2533114F3AB300E6282D /* fsbank_writer_fsb4.cpp in Sources */,
+				AF5B2534114F3AB300E6282D /* fsbank.cpp in Sources */,
+				AF5B253E114F3BC400E6282D /* fmod_dsp_resampler_spline.cpp in Sources */,
+				AF5B253F114F3BC400E6282D /* fmod_globals.cpp in Sources */,
+				AF5B2551114F3C5000E6282D /* fmod_memory.cpp in Sources */,
+				AF5B2554114F3C5000E6282D /* fmod_string.cpp in Sources */,
+				AF5B2555114F3C5000E6282D /* fmod_thread.cpp in Sources */,
+				AF5B2558114F3C7500E6282D /* fmod_os_misc.cpp in Sources */,
+				AF5B255D114F3C9A00E6282D /* dlmalloc.cpp in Sources */,
+				AF5B26691151A6BB00E6282D /* fsbank_platform_compat.cpp in Sources */,
+				AF5B27FC1151FFD400E6282D /* fmod_stringw.cpp in Sources */,
+				AF5B28D71156FEAE00E6282D /* fmod_debug.cpp in Sources */,
+				AF5B29EB115AE00000E6282D /* imaadpcm.cpp in Sources */,
+				AFAA2F6911A3AF9700E1BACE /* fsbank_encoder_celt.cpp in Sources */,
+				AFFBAA6913BA981600BDE780 /* fsbank_writer_fsb5.cpp in Sources */,
+				AFEA5087149165ED006A07A6 /* fsbank_encoder_vorbis.cpp in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		8BE28D5B09078F7400AC5C0A /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				PRODUCT_NAME = fsbankex;
+			};
+			name = Debug;
+		};
+		8BE28D5C09078F7400AC5C0A /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				PRODUCT_NAME = fsbankex;
+			};
+			name = Release;
+		};
+		8BE28D5F09078F7400AC5C0A /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ARCHS = (
+					i386,
+					x86_64,
+				);
+				DEAD_CODE_STRIPPING = NO;
+				DEPLOYMENT_POSTPROCESSING = NO;
+				GCC_DEBUGGING_SYMBOLS = full;
+				GCC_ENABLE_CPP_EXCEPTIONS = NO;
+				GCC_ENABLE_CPP_RTTI = NO;
+				GCC_GENERATE_DEBUGGING_SYMBOLS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					FMOD_DEBUG,
+					FMOD_USE_GETGLOBALS,
+					__FSBANK_LIB,
+				);
+				GCC_SYMBOLS_PRIVATE_EXTERN = YES;
+				HEADER_SEARCH_PATHS = (
+					../../../../src,
+					"../lib/vorbis/libvorbis-1.3.2/include",
+					"../lib/vorbis/libogg-1.3.0/include",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 10.4;
+				ONLY_ACTIVE_ARCH = YES;
+				PREBINDING = NO;
+				SDKROOT = macosx10.5;
+				STRIP_INSTALLED_PRODUCT = NO;
+			};
+			name = Debug;
+		};
+		8BE28D6009078F7400AC5C0A /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ARCHS = (
+					i386,
+					x86_64,
+				);
+				DEAD_CODE_STRIPPING = YES;
+				DEPLOYMENT_POSTPROCESSING = YES;
+				GCC_DEBUGGING_SYMBOLS = full;
+				GCC_ENABLE_CPP_EXCEPTIONS = NO;
+				GCC_ENABLE_CPP_RTTI = NO;
+				GCC_GENERATE_DEBUGGING_SYMBOLS = NO;
+				GCC_OPTIMIZATION_LEVEL = 2;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					FMOD_USE_GETGLOBALS,
+					__FSBANK_LIB,
+				);
+				GCC_SYMBOLS_PRIVATE_EXTERN = YES;
+				HEADER_SEARCH_PATHS = (
+					../../../../src,
+					"../lib/vorbis/libvorbis-1.3.2/include",
+					"../lib/vorbis/libogg-1.3.0/include",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 10.4;
+				ONLY_ACTIVE_ARCH = NO;
+				PREBINDING = NO;
+				SDKROOT = macosx10.5;
+				STRIP_INSTALLED_PRODUCT = NO;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		8BE28D5A09078F7400AC5C0A /* Build configuration list for PBXNativeTarget "fsbankex" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				8BE28D5B09078F7400AC5C0A /* Debug */,
+				8BE28D5C09078F7400AC5C0A /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		8BE28D5E09078F7400AC5C0A /* Build configuration list for PBXProject "fsbankex" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				8BE28D5F09078F7400AC5C0A /* Debug */,
+				8BE28D6009078F7400AC5C0A /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 08FB7793FE84155DC02AAC07 /* Project object */;
+}

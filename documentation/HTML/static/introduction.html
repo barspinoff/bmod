@@ -1,0 +1,305 @@
+﻿<LINK REL="stylesheet" HREF="styles.css">
+<HTML>
+<HEAD>
+<TITLE>Introduction</TITLE>
+</HEAD>
+<BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Firelight Technologies FMOD Ex</TD></TR>
+</TABLE>
+
+<br>
+<P>
+<P>
+<center>
+<img src = "logo.png"></img>
+</center>
+<H1>Introduction</H1>
+<br>
+The FMOD Ex sound system is an audio engine for game developers, multimedia developers, sound designers, musicians and audio engineers, based on the years of experience in audio technology.<br>
+It also aims high - to push the boundaries of audio implementation for games and the like while at the same time using minimal resources and being scalable.<br>
+<br>
+Some of the most exciting features, which are described in more detail later are:<br>
+<br>
+<li>Suite of <b>built in DSP special effects</b> which do not rely on any platform or operating system.  (for a 100% cross platform audio experience).  Includes <b>high quality I3DL2 compatible reverb</b>!
+<li><b>Next-gen console support</b>.&nbsp; PS3, Xbox 360 and Wii are fully supported.
+<li><b>Sound designer focus and tool</b>.  The new suite of tools and functionality means FMOD is usable by sound designers and musicians and not just programmers.  Sound authors will have the ability to create complex audio models and tweak them in real-time over the network (or even internet) while the game/application is still running!
+<li><b>Full 3D sound support</b> including linear/nonlinear/custom rolloff models, multiple listener support, occlusion and obstruction, sound cones, and support for stereo or multichannel samples being played in 3d!.
+<li><b>Geometry occlusion engine</b>.  You can supply FMOD with a polygon scene and it will automatically occlude and obstruct direct path and reverb signals for you!
+<li><b>Virtual voices</b> to allow a game to play thousands of sounds at once on limited hardware without worrying about handling the logic to switch sounds off and on themselves.
+<li>Support for <b>over 20 file formats</b>.
+<li><b>Advanced streaming engine</b> supporting gapless stitching/sentencing of sounds, low cpu overhead, multiple stream support, over-ridable file callbacks and more.
+<li><b>Compressed sample playback</b>.  ADPCM, MPEG and XMA are able to be stored in memory without decompressing or streaming them, as if they were normal static samples!
+<li><b>Sub mixing</b> and channel groups.
+<li><b>2D / 3D sound morphing</b>.  Set up a user supplied 5.1 or 7.1 2D mix, and morph between it and directional 3D sound!  Great for entering and leaving volumetric sound sources.
+<li><b>Advanced 'DSP network' based software engine </b>to rival the most complex software synthesizer packages, all performed in real-time while the game/application is running!
+<b>Matrix panning</b> allows sound channels to be mapped to any speaker in any combination.
+<li><b>Object oriented API</b> supporting C, C++ and C#.
+<li><b>Plug-in support</b> for ultimate flexibility. FMOD and VST plugins are supported. Everything in FMOD Ex has been designed with future expansion in mind.
+<li><b>SIMD optimized </b>(ie SSE, VMX, VFPU, ALTIVEC) mixing and filter routines for low cpu overhead.  It is faster to use FMOD's software mixer than go through the driver overhead of DirectSound!
+<br>
+<br>
+<br>
+<H1>Platform support</H1>
+<br>
+FMOD Ex supports the following hardware platforms.  No other audio system available supports this many platforms.<br>
+<br>
+<li> Microsoft Windows 32/64bit.
+<li> Linux 32/64bit. 
+<li> Macintosh OS X 32/64bit.
+<li> Sony PlayStation 2, Playstation 3, Playstation Portable, PlayStation Vita
+<li> Microsoft Xbox 360.
+<li> Nintendo Wii, 3DS, Wii U.
+<li> Apple iOS devices (iPhone, iPod Touch, iPad).
+<li> Android
+<li> Google Native Client
+<br>
+<br>
+<br>
+That's 14 platforms with more coming!  No other game audio library can claim to match anywhere near that many platforms!<br>
+<br>
+<br>
+<H1>Feature list</H1>
+<br>
+
+<b><u>Unified API. </u></b><br>
+<br>
+Samples, streams, music and CD access are accessed via a 'Sound' class<br>
+All types of sounds, including mods, midi files, wavs, oggs, samples, streams, cd tracks and fsb files can be accessed seamlessly through the one API.<br>
+<br>
+<b><u>Virtual Channels </u></b><br>
+<br>
+Virtual channels allow thousands of channels to play on limited hardware/software. Voices are swapped in and out according to 3d distance and priority. <br>
+<br>
+<b><u>Plug-in System </u></b><br>
+<br>
+New file formats, output modes, and encoders can be added or downloaded by the user as DLLs. <br>
+VST and Winamp DSP plug-in support for effects is included. <br>
+<br>
+<b><u>Digital CD Playback </u></b><br>
+<br>
+Digital CDDA playback allows dsp effects / spectrum analysis, ripping etc just as if it was a normal PCM file being played back.<br>
+<br>
+<b><u>C++ API </u></b><br>
+<br>
+In FMOD Ex, a C++ API is available as well as a standard C API. <br>
+All FMOD API features are accessible through simple class types, such as the system class, sound class, channel class, DSP class. C/C++ headers naming conventions closely mapped. <br>
+For example - FMOD::System::init() in the C++ header would become FMOD_System_Init() in the C header. <br>
+<br>
+<b><u>C# and Visual Basic API </u></b><br>
+<br>
+FMOD Ex has full support for managed C# and Visual Basic interfaces<br>
+<br>
+<b><u>Multiple simultaneous soundcard support </u></b><br>
+<br>
+FMOD 3 was limited by only supporting 1 sound card at a time, so if you wanted to output to multiple cards at once you would have to instance fmod.dll multiple times. <br>
+Multiple output at once support is simply done by initializing multiple 'System' objects. <br>
+<br>
+<b><u>Multi-speaker output support</u></b><br>
+<br>
+Now FMOD has a full multichannel mixer, even 2D sounds can be played in 5.1 (or 7.1!).  Sounds can even swap their channel assignments around so left and right of a stereo sound are swapped around, mixed or all placed in the rear left speaker for example.<br>
+The way this is available is FMOD supports pan matrices.  Any input sound channel can be redirected to any output speaker, and on top of this percentages/fractional levels are supported, so there are no absolute speaker assignments.<br>
+<br>
+Via ASIO, FMOD Ex now also supports full multichannel output access to up to 16 output channels for high end sound devices.<br>
+<br>
+<b><u>Multi-speaker input support</u></b><br>
+<br>
+Multichannel wavs, oggs and FSB files are supported for 5.1 music for example.<br>
+<br>
+<b><u>Low latency recording support</u></b><br>
+<br>
+FMOD Ex supports super low latency recording, processing and output.<br>
+Via ASIO the recording->DSP->playback latency can be as low as 1-3ms!  This is great for realtime processing and playback of recorded audio.<br>
+<br>
+<b><u>Enhanced Internet features </u></b><br>
+<br>
+<li> Internet audio streaming.
+Custom internet streaming code is included, which allows for seamless SHOUTcast, Icecast and http streaming support. <br>
+<br>
+<li> Download capability.
+A side effect of the FMOD&trade modular file system which supports network files, even static samples can be loaded off the internet. <br>
+In fact you can use the FMOD&trade API to write an arbitrary file downloader! <br>
+<br>
+<br>
+<b><u>File format support</u></b><br>
+<br>
+FMOD currently supports a wide range of audio file formats.<br>
+<li>AIFF - (Audio Interchange File Format)
+<li>ASF - (Advanced Streaming format, includes support for the audio tracks in video streams)
+<li>ASX - (playlist format - contains links to other audio files.  To access contents, the FMOD Ex tag API is used)
+<li>DLS - (DownLoadable Sound format for midi playback.  Can also be used as a stand alone container format in FMOD)
+<li>FLAC - (Lossless compression codec)
+<li>FSB - (FMOD sample bank format generated by FSBank and FMOD designer tool)
+<li>IT - (Impulse tracker sequenced mod format.  FMOD Ex also fully supports resonant filters in .IT files, and the per channel or per instrument echo effect send, that can be enabled in ModPlug Tracker.  This is <b>cross platform</b> effect support and does not require DirectX like other libraries do.)
+<li>M3U - (playlist format - contains links to other audio files.  To access contents, the FMOD Ex tag API is used)
+<li>MID - MIDI using operating system or custom DLS patches.
+<li>MOD - (Protracker / Fasttracker and others sequenced mod format)
+<li>MP2 - (MPEG I/II Layer 2)
+<li>MP3 - (MPEG I/II Layer 3, including VBR support)
+<li>OGG - (Ogg Vorbis format)
+<li>PLS - (playlist format - contains links to other audio files.  To access contents, the FMOD Ex tag API is used)
+<li>RAW - (Raw file format support.  The user can specify the number of channels, bitdepth, format etc)
+<li>S3M - (ScreamTracker 3 sequenced mod format)
+<li>VAG - (PS2 / PSP format, playable on all platforms!)
+<li>WAV - (Microsoft Wave files, inlcluding compressed wavs.  PCM, MP3 and IMA ADPCM compressed wav files are supported across all platforms in FMOD Ex, and other compression formats are supported via windows codecs on that platform).
+<li>WAX - (playlist format - contains links to other audio files.  To access contents, the FMOD Ex tag API is used)
+<li>WMA - (Windows Media Audio format)
+<li>XM  - (FastTracker 2 sequenced format)
+<li>XMA - (Xbox 360 only)
+<li>XWMA - (Xbox 360 only)
+<li>AudioQueue - (Apple iOS devices only, supports AAC, ALAC and MP3 decoding in software and hardware)
+<br>
+<br>
+File format plugins are also supported so the number of formats supported is limitless!<br>
+Note AAC is not included in FMOD Ex because the only reference source for this is GPL and FMOD Ex does not contain GPL protected code.  To support this a user may add their own plugin to support it externally.<br>
+<br>
+<br>
+<b><u>Wav Writer output</u></b><br>
+<br>
+All output can be written to a wav file, and with encoder plug-ins, it can even be encoded in real-time to MP3 or other file formats! <br>
+<br>
+<b><u>Sample accurate seeking </u></b><br>
+<br>
+Most systems seek to a compression block boundary such as mp3 which decodes in blocks of 1152 samples at a time. FMOD Ex supports sample accurate seeking and decoding. For example you could seek to sample offset 1,000,000 exactly, and extract 1 sample of audio. <br>
+This accuracy is good for DJ type programs that need to sync streams properly. <br>
+<br>
+<b><u>Enhanced streaming engine </u></b><br>
+<br>
+A low latency stream decoder spreads the decode burden over time instead of doing it in chunks (cpu spikes!) is included. This means smoother frame-rates in game. <br>
+<br>
+<b><u>Enhanced sample format support </u></b><br>
+<br>
+24bit, 32bit integer and 32bit IEEE float sample support is included. <br>
+Alongside standard mono/stereo sample support, now multi-channel sample support is included!<br>
+Wav, ogg and user created sounds are examples of sound formats that support multi-channel sound.<br>
+<br>
+<b><u>Advanced mixing engine </u></b><br>
+<br>
+<li> <b>Enhanced output channel support</b><br>
+Most systems only allow mixing to mono or stereo output. FMOD Ex allows mixing to any number of output channels, for example 6 channel output (with panning) to allow for 5.1 or Dolby digital output in real-time for 3d sound! <br>
+Stereo and 5.1 are optimized as a special case fast-path for extra speed.
+<li> <b>Full DSP data flow network based mixing engine.</b><br>
+New mixing routines with separate resample/mix/effects stages. <br>
+This is a node based multiple input/output DSP engine which is extremely flexible and allows submixing, splitting and advanced speaker location and selection. <br>
+<li> <b>High quality mixing</b><br>
+All mixing is floating point with full 32bit interpolation. <br>
+Resampling modes supported are <br>
+o No interpolation <br>
+o Linear interpolation <br>
+o Cubic interpolation <br>
+o 5 point spline interpolation! <br>
+All resampling is done with true 32bit precision using a 32bit fractional, it is not downscaled or compromised in any way.<br>
+<li> <b>Matrix Panning</b><br> 
+Sounds can have their input channels mapped to any output channel through a simple 2D matrix.  For example the left and right parts of a stereo sound can be positioned anywhere in a 5.1 speaker array, in any combination, in one speaker, or all speakers.  It is totally flexible.<br>
+<li> <b>Volume ramping</b><br>
+Linear volume ramps between pan/volume changes are included as standard. 
+This removes clicks in sound that changes pan or volume frequently.<br>
+<br>
+
+<b><u>3D Sound enhancements </u></b><br>
+<br>
+<li> <b>Rolloff models.</b><br>
+Logarithmic, linear, or custom rolloff models supported (per voice).
+<li> <b>Geometry API.</b><br>
+A revolutionary step up in audio realism is supported with FMOD Ex's custom geometry engine. This allows polygon scenes to be added to FMOD so that it can automatically calculate obstruction/occlusion as the user moves around the world.
+<li> <b>Multiple listener support.</b><br>
+Multiple 3d listeners for split screen support are supported.
+<li> <b>Sound cone support.</b><br>
+Sound cones are supported to give sounds direction.
+<li> <b>Stereo / multichannel sound support.</b><br>
+Stereo samples or even multichannel samples can be positioned in 3D, with their component channels 
+(ie left/right parts of a stereo sound) positioned in 3D space, configurable by the user. 
+<li> <b>3D / 2D morphing.</b><br>
+Now sounds can morph between being totally 3d directional point sources, and descrete 2D sources with speaker levels set by the user!  This is great for entering and leaving a volumetric sound source.  As an example, a stereo 3D sound can morph between being a directional point source, to a stereo 2D sound that envelopes you, then back again.
+<br>
+<br>
+<b><u>User delay on sound playback </u></b><br>
+<br>
+A new 'setDelay' function is available so a sound can be specified to start after a certain period of time (samples or ms) - can be called between init and start on a channel <br>
+<br>
+<b><u>MIDI Support </u></b><br>
+<br>
+FMOD Ex includes its own software midi playback, so that midi playback works cross platform. <br>
+Patch sets / DLS banks have to currently be provided with the song, or FMOD Ex will take advantage of any found in the operating system. <br>
+<br>
+<b><u>Stitching / sentencing </u></b><br>
+<br>
+Seamless stitching, for sounds allows one sound to end then another starts immediately afterwards without gaps. This is great for commentary or interactive music. <br>
+<br>
+<b><u>Built in software based special effects. </u></b><br>
+<br>
+FMOD Ex hosts a whole suite of special effects surpassing any system available considering it will work on every platform FMOD supports. <br>
+Here are some of the effects that are supported as default. More can be added through plugins. <br>
+<br>
+<li> Oscillators - sine, square, saw up, saw down, triangle and noise wave oscillators.
+<li> 3 Low-pass with varying speed/quality.
+<li> High-pass.
+<li> 2 Echo filters.
+<li> Flange.
+<li> Distortion.
+<li> Normalizer.
+<li> Compressor.
+<li> Tremolo.
+<li> Delay.
+<li> Parametric EQ.
+<li> Realtime pitch shifter (changes pitch not playback speed)
+<li> Chorus.
+<li> Freeverb simple reverb.
+<li> SFX high quality I3DL2 compatible reverb.
+<br>
+<br>
+<b><u>Channel groups, and submixing.</u></b><br>
+<br>
+Multiple channel groups can be created and channels assigned to these groups.<br>
+From there a variety of commands can be issued on a group such as volume, mute, frequency, pause and more.<br>
+Master volume can be controlled through the use of a channel group, and multiple channel groups can be used for multiple master volume assignments, which is very useful for things like relative volume of GUI sounds vs in game sounds for example, or music vs special effects volume.<br>
+This allows greater flexibility in controlling audio levels. <br>
+<br>
+Submixing allows effects to be placed on groups of channels, without affecting other channels.  This is an advanced feature which is really useful for saving CPU usage or keeping some sounds dry while others are affected by DSP effects for example.<br>
+<br>
+<b><u>Enhanced callback support </u></b><br>
+<br>
+<li> 'latency adjusted' or 'real-time' flag for callbacks. This means you can get a callback at mix time, or audible time (the 2 are different, by the length of time determined by the mixer's buffer size)
+<br>
+<li> sample accurate user timer callbacks (ms or sample based) for global or per channel
+<br>
+<br>
+<b><u>Memory and filesystem overrides</u></b><br>
+<br>
+FMOD Ex of course allows the user to override FMOD's file and memory system through callbacks.<br>
+<br>
+
+
+
+<b><u>FMOD Designer tool and API</u></b><br>
+<br>
+<li> Sound Designer Tool
+	<ul>
+		This easy to use and flexible sound designer tool allows simple or complex multi-layer/effect/envelope based sound events to be modeled and created by the sound designer. The capabilities would include such things as layering, effects, random behaviour, and stitching of sounds. <br>
+		<br>
+		The aim is for a sound designer to totally design the in game audio from an external tool, and simply supply the programmer with assets and an event list to implement. If the audio behaviour needs to be changed within the game, it should be up to the sound designer not the programmer to do this. <br>
+		<br>
+		The layering screen allows for complex audio models (such as a car engine with multiple cross fading channels, sounds and effects) to be totally controlled by the author, then all the programmer has to do is call the previously defined set of simple commands, such as SendEvent and UpdateParameter. In the car model cast, the ‘parameter’ in UpdateParameter might just be ‘revs’ or ‘torque’ or some other English type value, rather than a value defined by a programmer. <br>
+	</ul>
+<br>
+<li> FMOD Event API
+	This is an API for programmers to interface to the data produced by the FMOD Designer tool. This API consists of very simple commands such as: 
+	<ul>
+		o Init <br>
+		o Close <br>
+		o Load <br>
+		o GetEvent / Start <br>
+		o UpdateParameter <br>
+		All event behaviour is specified by the FMOD Designer tool, not the programmer, to make it totally data driven. <br>
+	</ul>
+<br>
+<li> Network tweaking features
+	<ul>
+		As part of the sound designer tool, the user can tweak the audio parameters in a game over the network while the game is running! 
+		A sound designer now gets even more control over the outcome of the audio mix by being able to alter sound parameters such as volume / frequency / randomization etc while the game is running. This will save hours of time instead of the usual routine of testing, quitting, tweaking, recompiling, running. Even with that old method it can lead to mistakes which take several attempts to perfect. Using the network tweaking tool the sound designer can get it right first time.
+	</ul>
+<P>
+&nbsp;<P>
+</BODY>
+</HTML>

@@ -1,0 +1,196 @@
+<LINK REL="stylesheet" HREF="styles.css">
+<HTML>
+<HEAD>
+<TITLE>Getting started.</TITLE>
+</HEAD>
+<BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Firelight Technologies FMOD Ex</TD></TR>
+</TABLE>
+
+<H1>GETTING STARTED.</H1>
+
+<h2>Introduction</h2>
+	The FMOD Ex API has been designed to be intuitive and flexible.  In this tutorial an introduction to using the engine as well as the key issues involved in using it effectively will be explained.
+
+<h2>Set up.  What to include and what to link.</h2>
+
+See <b>"Platform specific issues"</b> in this documentation to see what files to link into your project to make FMOD Ex function for each platform.<br>
+<br>
+In C/C++, include "<b>fmod.h</b>" if you want to use the C interface only.  Include "<b>fmod.hpp</b>" if you want to use the C++ interface.<br>
+Note that the constants, callbacks, defines and enums are stored within fmod.h, so fmod.hpp includes fmod.h.  If you are using C++ you will be interchanging between both.<br>
+<br>
+For Delphi, C# and Visual Basic, you will see equivalent headers to use in your application.<br>
+
+<h2>Initialization.</h2>
+
+The simplest way to initialize fmod is to simply call <a href="..\generated\FMOD_System_Init.html">System::init</a>.   Thats it.  FMOD will set up the soundcard and other factors using default parameters.<br>
+<br>
+When looking at the documentation for <a href="..\generated\FMOD_System_Init.html">System::init</a>, remember that the <b>maxchannels</b> parameter is the number of simultaneous voices you would like to be played in your game at once.  This is nothing to do with how many hardware voices the soundcard may have, or how many software mixed voices there may be available.<br>
+<br>
+These voices are <a href="virtualvoices.html">virtual voices</a>.  This means you can play as many sounds as you want at once and not worry about the issue of hardware or software resources available.<br>
+You can safely play EVERY sound in your game simultanously without fear of <a href="..\generated\FMOD_System_PlaySound.html">System::playSound</a> running out of voices or stealing other playing voices, and for this reason, it is acceptable to set maxchannels to a high number.  1, 100, 200, 1000.  It is up to you and your type of title.<br>
+Note 1000 voices playing at once does not negatively impact performance because the majority of those will not be audible (non audible voices are 'virtualized').  There is only a small cost in sorting and swapping those voices as the FMOD Ex virtual voice manager controls which voices are heard and which aren't.
+<br>
+Let's have a look at an example of initializing FMOD Ex.<br>
+<PRE>
+FMOD_RESULT result;
+FMOD::System *system;
+
+result = FMOD::System_Create(&system);		<b>// Create the main system object.</b>
+if (result != FMOD_OK)
+{
+    printf("FMOD error! (%d) %s\n", result, FMOD_ErrorString(result));
+    exit(-1);
+}
+
+result = system->init(100, FMOD_INIT_NORMAL, 0);	<b>// Initialize FMOD.</b>
+if (result != FMOD_OK)
+{
+    printf("FMOD error! (%d) %s\n", result, FMOD_ErrorString(result));
+    exit(-1);
+}
+</PRE>
+Here we have the most basic setup of the FMOD engine.  It will use 100 virtual voices.<br>
+Note that mod/s3m/xm/it/midi formats use 1 voice when playing.  Do not extend the voice count here thinking it will give more voices to these file formats when playing, because they won't.  These formats have their own internal pool voices that they use.<br>
+
+<h2>Configuration options</h2>
+The output hardware, FMOD's resource usage, and other types of configuration options can be set if you desire behaviour differing from the default.<br>
+These are generally called before <a href="..\generated\FMOD_System_Init.html">System::init</a>.<br>
+The main ones are.<br>
+<br>
+<li><a href="..\generated\FMOD_System_SetOutput.html">System::setOutput</a> - To choose an alternative output method.  For example you can choose between DirectSound, WinMM, ASIO, no-sound, wave-writer or a number of other output options in windows.  Each platform will have their own output choices.  Don't call this unless you need to.  You don't need to call it especially if all you are doing is setting the default.  That would be pointless.
+<li><a href="..\generated\FMOD_System_SetDriver.html">System::setDriver</a> - To choose an alternative sound card driver for a particular output mode.  This is useful if you have multiple sound cards and want to choose one beside the default.  Again, don't bother calling this if all you are doing is setting it to the default.  You should enumerate devices with <a href="..\generated\FMOD_System_GetNumDrivers.html">System::getNumDrivers</a> and <a href = "..\generated\FMOD_System_GetDriverInfo.html">System::getDriverInfo</a> if you want to give the user the choice.
+<li><a href="..\generated\FMOD_System_SetHardwareChannels.html">System::setHardwareChannels</a> - Call this if you want to limit the number of audible hardware voices, or request that a minimum number of hardware voices be available before reverting to 100% software mixed voice support.  The 'minimum' option is to guarantee a certain number of voices are audible at once.
+<li><a href="..\generated\FMOD_System_SetSoftwareChannels.html">System::setSoftwareChannels</a> - Call this if you want to set a different number of audible software mixed voices used by FMOD Channels.  This will be purely for polyphony reasons or CPU / memory resource usage reasons.  Do not adjust this thinking it will give more voices to mod/s3m/xm/it/midi formats.  They do not use this channel pool and have their own internally.
+<li><a href="..\generated\FMOD_System_SetSoftwareFormat.html">System::setSoftwareFormat</a> - Call this to change settings in the FMOD software mixer.  This includes sample rate, output format (ie integer vs float), output channel count (ie for multi-output channel asio devices for example), memory usage and mixing quality.
+<li><a href="..\generated\FMOD_System_SetDSPBufferSize.html">System::setDSPBufferSize</a> - Call this only if there are issues with stuttering on slow machines or bad soundcard drivers.  This will affect software mixing latency, and can have adverse effects if misused.  Some titles may want to let the user select between 'low latency' and 'compatible' modes, so they can trade off latency to audible stability by adjusting the buffersize.
+<li><a href="..\generated\FMOD_System_SetSpeakerMode.html">System::setSpeakerMode</a> - Call this to set the output speaker mode.  This only affects the FMOD software mixing engine.  The default is stereo (5.1 on xbox and xbox360 and 7.1 on ps3), and can be changed if desired.  Note speaker modes with higher channel counts leads to higher memory usage.
+<br>
+<br>
+Here is an example of initializing FMOD with some configuration options.  <b>Remember these options are just that.  Optional! Do not call these if you don't need to and don't just cut and paste this code without knowing what it does! </b> For example you can't just go setting the speaker mode to 5.1 if the user doesn't have a 5.1 speaker system!<br>
+<PRE>
+FMOD_RESULT result;
+FMOD::System *system;
+
+result = FMOD::System_Create(&system);			<b>// Create the main system object.</b>
+ERRCHECK(result);
+
+result = system->setSpeakerMode(FMOD_SPEAKERMODE_5POINT1);	<b>// Set the output to 5.1.</b>
+ERRCHECK(result);
+
+result = system->setSoftwareChannels(100);		<b>// Allow 100 software mixed voices to be audible at once.</b>
+ERRCHECK(result);
+
+result = system->setHardwareChannels(32, 64, 32, 64);	<b>// Require the soundcard to have at least 32 2D and 3D hardware voices, and clamp it to using 64 if it has more than this.</b>
+ERRCHECK(result);
+
+result = system->init(200, FMOD_INIT_NORMAL, 0);		<b>// Initialize FMOD with 200 virtual voices.</b>
+ERRCHECK(result);
+</PRE>
+
+
+<h2>Loading and playing.</h2>
+
+To play the sounds you must load them first!<br>
+To do this, use <a href="..\generated\FMOD_System_CreateSound.html">System::createSound</a> or <a href="..\generated\FMOD_System_CreateSound.html">System::createStream</a>.<br>
+A sound by default will try to decompress the whole sound into memory (if <a href="..\generated\FMOD_System_CreateSound.html">System::createSound</a> is used), that is why if the sound is large, it is better to stream it (by using <a href="..\generated\FMOD_System_CreateStream.html">System::createStream</a>) which means it will decode at runtime, with a small fixed size memory buffer, and not use the memory a sample would.<br>
+For more on this see the <a href="terminology.html">Terminology/Basic Concepts tutorial.</a><br>
+<br>
+Here is an example of loading an mp3 file.  By default <a href="..\generated\FMOD_System_CreateSound.html">System::createSound</a> will decompress the whole MP3 into 16bit PCM.  This could mean the amount of memory used is many times more than the size of the file.<br>
+<PRE>
+FMOD::Sound *sound;
+result = system->create<b><u>Sound</b></u>("../media/wave.mp3", FMOD_DEFAULT, 0, &sound);		<b>// FMOD_DEFAULT uses the defaults.  These are the same as FMOD_LOOP_OFF | FMOD_2D | FMOD_HARDWARE.</b>
+ERRCHECK(result);
+</PRE>
+<br>
+<br>
+Here is an example of opening an mp3 file to be streamed.  <a href="..\generated\FMOD_System_CreateStream.html">System::createStream</a> will open the file, and pre-buffer a small amount of data so that it will be able to play instantly when <a href="..\generated\FMOD_System_PlaySound.html">System::playSound</a> is called.<br>
+<PRE>
+FMOD::Sound *sound;
+result = system->create<u><b>Stream</b></u>("../media/wave.mp3", FMOD_DEFAULT, 0, &sound);		<b>// FMOD_DEFAULT uses the defaults.  These are the same as FMOD_LOOP_OFF | FMOD_2D | FMOD_HARDWARE.</b>
+ERRCHECK(result);
+</PRE>
+<br>
+<br>
+To specifically make a sound software mixed, you must use <a href="..\generated\FMOD_MODE.html">FMOD_SOFTWARE</a>.  This is necessary if you want to use things such as DSP effects, spectrum analysis, getwavedata, point to point looping and other more advanced techniques.
+<PRE>
+FMOD::Sound *sound;
+result = system->createSound("../media/wave.mp3", <b><u>FMOD_SOFTWARE</b></u>, 0, &sound);		<b>// Make the sound software mixed.</b>
+ERRCHECK(result);
+</PRE>
+<br>
+<br>
+Here is an example of loading an mp3 file into memory as a sample, but not decompressing it when it loads, using the use <a href="..\generated\FMOD_MODE.html">FMOD_CREATECOMPRESSEDSAMPLE</a> flag.  This will automatically make the sound software mixed if <a href="..\generated\FMOD_MODE.html">FMOD_HARDWARE</a> or <a href="..\generated\FMOD_MODE.html">FMOD_SOFTWARE</a> is not specified.  <i>Hardware</i> sound playback cannot support this flag unless the format is ADPCM on Xbox, VAG on PS2/PSP and GCADPCM on Gamecube/Wii.  Platforms like PS3 and Xbox 360 are all done one the cpu (usually a different core to the main cpu so it does not affect performance).<br>
+<PRE>
+FMOD::Sound *sound;
+result = system->createSound("../media/wave.mp3", <b><u>FMOD_CREATECOMPRESSEDSAMPLE</u></b>, 0, &sound);<b>// FMOD_CREATECOMPRESSEDSAMPLE tells the sample to attempt playing it as it is, without decompressing it into memory first.  This is only supported for IMA ADPCM, MP2, MP3 and XMA audio formats.</b>
+ERRCHECK(result);
+</PRE>
+<b>Warning!</b>  This mode is to be used with care.  It acts just like a PCM sample, but incurs a heavier CPU cost at runtime.  FMOD decodes the sound from its compressed format as it plays it.<br>
+<br>
+<br>
+Now to play the sound or stream.  This is as simple as calling <a href="..\generated\FMOD_System_PlaySound.html">System::playSound</a>.
+<PRE>
+FMOD::Channel *channel;
+result = system->playSound(FMOD_CHANNEL_FREE, sound, false, &channel);
+ERRCHECK(result);
+</PRE>
+This sound is now playing in the background!  Your app will continue on from this point.<br>
+Things to note about playSound.<br>
+<li><b>You do not need to store the channel handle</b> if you do not want to.  That parameter can be 0 or NULL.  This is useful if you don't care about updating that instance of the sound, and if it is a one shot sound (ie it does not loop).
+For example 
+	<UL>
+	<PRE>
+	FMOD::Channel *channel;
+	result = system->playSound(FMOD_CHANNEL_FREE, sound, false, 0);
+	ERRCHECK(result);
+	</PRE>
+	</UL>
+<li><b>You can start the sound paused</b>, so you can update its attributes without the change being audible.  That is what the 'paused' parameter is used for.  For example, if you set it to true, set the volume to 0.5, then unpaused it, the sound would play at half volume.  If you had set the paused flag to false and executed the same logic, you may hear the sound play at full volume for a fraction of a second.  This can be undesirable.
+	<UL>
+	<PRE>
+	FMOD::Channel *channel;
+	result = system->playSound(FMOD_CHANNEL_FREE, sound, true, &channel);
+	ERRCHECK(result);
+	result = channel->setVolume(0.5f);		<b>// Set the volume while it is paused.</b>
+	ERRCHECK(result);
+	result = channel->setPaused(false);		<b>// This is where the sound really starts.</b>
+	ERRCHECK(result);
+	</PRE>
+<li><b>A 'channel' is an instance of a sound</b>.  You can play a sound many times at once, and each time you play a sound you will get a new channel handle.  Not ethat this is only if it is not a stream.  Streams can only be played once at a time, and if you attempt to play it multiple times, it will simply restart the existing stream and return the same handle that it was using before.  This is because streams only have 1 stream buffer, and 1 file handle.  To play a stream twice at once, open and play it twice.
+<li><b>Always use <a href="..\generated\FMOD_CHANNELINDEX.html">FMOD_CHANNEL_FREE</a></b>.  This lets FMOD pick the channels for you, meaning that it uses FMOD's channel manager to pick a non playing channel.  <a href="..\generated\FMOD_CHANNELINDEX.html">FMOD_CHANNEL_REUSE</a> can be used if the desired effect is to pass in an existing channel handle and use that for the playsound.  It can be used to stop a sound spawning a new instance every time <a href="..\generated\FMOD_System_PlaySound.html">System::playSound</a> is called, and only play once at a time.
+<li><b>You do not have to 'free' or 'release' a channel handle.</b> Channels come from a pool which you created by specifying a channel count in <a href="..\generated\FMOD_System_Init.html">System::init</a>.  Channel handles get re-used if old sounds have stopped on them.  If all channels are playing, then one of the existing channels will get stolen based on the lowest priority sound.  Make sure this doesnt happen by simply increasing the channel count in <a href="..\generated\FMOD_System_Init.html">System::init</a>.
+<li><b>A channel becomes invalid once it is finished playing.</b> This means you can't update it, and doing so would be pointless anyway becuase it isn't going to start again.  Referencing a stopped channel will most likely result in an <a href="..\generated\FMOD_RESULT.html">FMOD_ERR_INVALID_HANDLE</a>.
+
+<h2>Update. (This is important!)</h2>
+
+It is important that <a href="..\generated\FMOD_System_Update.html">System::update</a> be called once per frame.  Do not call this more than once per frame, as this is not necessary and is just inefficient.<br>
+This function updates the following aspects of FMOD Ex. <br>
+<li><b>Platform specific routines</b> such as the once a frame command packet send to the IOP on the PlayStation 2.  Without the update no sound would be audible on this platform.
+<li><b>Virtual voice emulation</b>.  Without update being called, virtual voices would pause.
+<li><b>3D voice calculation</b>.  If update is not called, sounds will not audibly move in 3D even though the channel or listener has been had its 3D attributes set.
+<li><b>Geometry engine</b>.  The FMOD polygon/geometry engine is updated from this function.  Without it, the occlusion/obstruction properties defined by the user will not be audible.
+<li><b>Non realtime output</b>.  <a href="..\generated\FMOD_OUTPUTTYPE.html">FMOD_OUTPUTTYPE_NOSOUND_NRT</a> and <a href="..\generated\FMOD_OUTPUTTYPE.html">FMOD_OUTPUTTYPE_WAVWRITER_NRT</a> need this function to be called to update to the output.  (ie write to the file in FMOD_OUTPUTTYPE_WAVWRITER_NRT).
+<li><b>Streaming engine</b>, if <a href="..\generated\FMOD_INITFLAGS.html">FMOD_INIT_STREAM_FROM_UPDATE</a> is specified.  If the user has decided to drive the streaming engine themselves from the main thread, then update must be called regularly or the streamer will stutter and cause buffer underrun.
+<br>
+
+<h2>Shutdown.</h2>
+
+Call <a href="..\generated\FMOD_System_Release.html">System::release</a> to close the output device and free all memory associated with that object.<br>
+Channels are stopped, but sounds are <i>not</i> released.  You will have to free them first.  You do not have to stop channels yourself.<br>
+You can of course do it if you want, it is just redundant, but releasing sounds is good programming practice anyway.<br>
+You do not have to call <a href="..\generated\FMOD_System_Close.html">System::close</a> if you are releasing the system object.  <a href="..\generated\FMOD_System_Release.html">System::release</a> internally calls <a href="..\generated\FMOD_System_Close.html">System::close</a> anyway.
+
+<h2>Resource usage configuration.</h2>
+
+In application development, some developers will want to have all disk or memory access going through their own functions rather than using the default system.<br>
+In FMOD Ex, you can configure the FMOD file system to use your own file routines with <a href="..\generated\FMOD_System_SetFileSystem.html">System::setFileSystem</a>.<br>
+<br>
+To make FMOD use your memory system, or to confine FMOD to 1 block of memory that it will not allocate outside of, use <a href="..\generated\FMOD_Memory_Initialize.html">Memory_Initialize</a>.<br>
+
+<P>
+&nbsp;<P>
+</BODY>
+</HTML>

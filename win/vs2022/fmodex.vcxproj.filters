@@ -1,0 +1,740 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="Source Files">
+      <UniqueIdentifier>{4FC737F1-C7A5-4376-A066-2A32D752A2FF}</UniqueIdentifier>
+      <Extensions>cpp;c;cc;cxx;def;odl;idl;hpj;bat;asm;asmx</Extensions>
+    </Filter>
+    <Filter Include="Header Files">
+      <UniqueIdentifier>{93995380-89BD-4b04-88EB-625FBE52EBFB}</UniqueIdentifier>
+      <Extensions>h;hh;hpp;hxx;hm;inl;inc;xsd</Extensions>
+    </Filter>
+    <Filter Include="Resource Files">
+      <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
+      <Extensions>rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav;mfcribbon-ms</Extensions>
+    </Filter>
+    <Filter Include="Source Files\os">
+      <UniqueIdentifier>{82ef2635-a341-40c6-ace3-a94a51206cbf}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\os\asio">
+      <UniqueIdentifier>{bdcd6793-6a0b-4a24-b5a2-34c04220b3cf}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\lib">
+      <UniqueIdentifier>{42b60ba9-b9b6-4298-9d66-d70adc3e505e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\lib\celt">
+      <UniqueIdentifier>{1787234c-a2d6-4b6c-aa83-568d6dd6605a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\lib\flac">
+      <UniqueIdentifier>{b0b34126-e4d3-4ff9-a5a7-a78004c9e033}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\lib\ogg">
+      <UniqueIdentifier>{39e15087-21e4-4fa8-a622-f65ae7a549c1}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\lib\tremor">
+      <UniqueIdentifier>{35a98cab-38fd-4620-b3b0-03c491ddfff1}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\lib\vorbis">
+      <UniqueIdentifier>{040e6b3e-1e6f-4f27-a6eb-5f5bea484c8c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\lib\dlmalloc">
+      <UniqueIdentifier>{199d12b0-3b62-4336-a7ae-04afc766d40e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\lib\sfx">
+      <UniqueIdentifier>{98848fd3-f984-41b3-8646-b48196ebf480}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\lib\rsa">
+      <UniqueIdentifier>{85013977-b2fe-405e-ab3d-9fe1fe7dfd76}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\os\simd">
+      <UniqueIdentifier>{b93ac20e-481a-42d9-8f09-c63f2bf92d08}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="..\..\src\fmod.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\fmod_async.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\fmod_channel.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\fmod_channel_emulated.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\fmod_channel_real.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\fmod_channel_realmanual3d.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\fmod_channel_software.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\fmod_channel_stream.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\fmod_channelgroup.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\fmod_channelgroupi.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\fmod_channeli.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\fmod_channelpool.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\fmod_codec.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\fmod_codec_aiff.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\fmod_codec_celt.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\fmod_codec_dls.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\fmod_codec_flac.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\fmod_codec_fsb.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\fmod_codec_fsb5.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\fmod_codec_fsbvorbis.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\fmod_codec_fsbvorbis_books.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\fmod_codec_it.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\fmod_codec_midi.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\fmod_codec_mod.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\fmod_codec_mpeg.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\fmod_codec_mpeg_decode.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\fmod_codec_mpeg_layer2.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\fmod_codec_mpeg_layer3.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\fmod_codec_oggvorbis.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\fmod_codec_playlist.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\fmod_codec_raw.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\fmod_codec_s3m.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\fmod_codec_swvag.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\fmod_codec_tag.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\fmod_codec_user.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\fmod_codec_wav.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\fmod_codec_wav_imaadpcm.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\fmod_codec_wav_riff.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\fmod_codec_xm.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\fmod_debug.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\fmod_downmix_dolby_pl2.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\fmod_downmix_myears.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\fmod_downmix_srs.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\fmod_dsp.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\fmod_dsp_chorus.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\fmod_dsp_codec.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\fmod_dsp_codecpool.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\fmod_dsp_compressor.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\fmod_dsp_connection.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\fmod_dsp_connectioni.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\fmod_dsp_connectionpool.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\fmod_dsp_convert.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\fmod_dsp_delay.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\fmod_dsp_distortion.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\fmod_dsp_echo.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\fmod_dsp_fft.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\fmod_dsp_filter.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\fmod_dsp_flange.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\fmod_dsp_hardware.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\fmod_dsp_highpass.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\fmod_dsp_highpass_simple.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\fmod_dsp_itecho.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\fmod_dsp_ladspaplugin.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\fmod_dsp_lowpass.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\fmod_dsp_lowpass_simple.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\fmod_dsp_lowpass2.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\fmod_dsp_normalize.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\fmod_dsp_oscillator.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\fmod_dsp_parameq.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\fmod_dsp_pitchshift.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\fmod_dsp_resampler.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\fmod_dsp_resampler_cubic.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\fmod_dsp_resampler_linear.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\fmod_dsp_resampler_multiinput.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\fmod_dsp_resampler_nointerp.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\fmod_dsp_resampler_spline.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\fmod_dsp_sfxreverb.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\fmod_dsp_soundcard.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\fmod_dsp_tremolo.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\fmod_dsp_vstplugin.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\fmod_dsp_wavetable.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\fmod_dspi.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\fmod_file.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\fmod_file_disk.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\fmod_file_memory.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\fmod_file_net.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\fmod_file_null.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\fmod_file_user.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\fmod_geometry.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\fmod_geometry_mgr.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\fmod_geometryi.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\fmod_globals.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\fmod_historybuffer_pool.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\fmod_listener.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\fmod_memory.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\fmod_memorytracker.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\fmod_metadata.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\fmod_music.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\fmod_net.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\fmod_octree.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\fmod_output.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\fmod_output_emulated.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\fmod_output_nosound.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\fmod_output_nosound_nrt.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\fmod_output_polled.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\fmod_output_software.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\fmod_output_wavwriter.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\fmod_output_wavwriter_nrt.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\fmod_plugin.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\fmod_pluginfactory.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\fmod_profile.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\fmod_profile_channel.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\fmod_profile_codec.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\fmod_profile_cpu.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\fmod_profile_dsp.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\fmod_reverb.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\fmod_reverbi.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\fmod_sample_software.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\fmod_sound.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\fmod_sound_sample.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\fmod_sound_stream.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\fmod_soundgroup.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\fmod_soundgroupi.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\fmod_soundi.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\fmod_speakerlevels_pool.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\fmod_string.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\fmod_stringw.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\fmod_system.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\fmod_systemi.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\fmod_thread.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\fmod_time.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\lib\ogg_vorbis\vorbis\lib\block.c">
+      <Filter>Source Files\lib\vorbis</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\lib\ogg_vorbis\vorbis\lib\codebook.c">
+      <Filter>Source Files\lib\vorbis</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\lib\ogg_vorbis\vorbis\lib\floor1.c">
+      <Filter>Source Files\lib\vorbis</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\lib\ogg_vorbis\vorbis\lib\info.c">
+      <Filter>Source Files\lib\vorbis</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\lib\ogg_vorbis\vorbis\lib\lookup.c">
+      <Filter>Source Files\lib\vorbis</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\lib\ogg_vorbis\vorbis\lib\lpc.c">
+      <Filter>Source Files\lib\vorbis</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\lib\ogg_vorbis\vorbis\lib\lsp.c">
+      <Filter>Source Files\lib\vorbis</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\lib\ogg_vorbis\vorbis\lib\mapping0.c">
+      <Filter>Source Files\lib\vorbis</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\lib\ogg_vorbis\vorbis\lib\mdct.c">
+      <Filter>Source Files\lib\vorbis</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\lib\ogg_vorbis\vorbis\lib\registry.c">
+      <Filter>Source Files\lib\vorbis</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\lib\ogg_vorbis\vorbis\lib\res0.c">
+      <Filter>Source Files\lib\vorbis</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\lib\ogg_vorbis\vorbis\lib\sharedbook.c">
+      <Filter>Source Files\lib\vorbis</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\lib\ogg_vorbis\vorbis\lib\smallft.c">
+      <Filter>Source Files\lib\vorbis</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\lib\ogg_vorbis\vorbis\lib\synthesis.c">
+      <Filter>Source Files\lib\vorbis</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\lib\ogg_vorbis\vorbis\lib\vorbisfile.c">
+      <Filter>Source Files\lib\vorbis</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\lib\ogg_vorbis\vorbis\lib\window.c">
+      <Filter>Source Files\lib\vorbis</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\lib\ogg_vorbis\ogg\src\bitwise.c">
+      <Filter>Source Files\lib\ogg</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\lib\ogg_vorbis\ogg\src\framing.c">
+      <Filter>Source Files\lib\ogg</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\lib\libcelt\bands_spu.c">
+      <Filter>Source Files\lib\celt</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\lib\libcelt\celt.c">
+      <Filter>Source Files\lib\celt</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\lib\libcelt\celt_spu.c">
+      <Filter>Source Files\lib\celt</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\lib\libcelt\cwrs.c">
+      <Filter>Source Files\lib\celt</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\lib\libcelt\dump_modes.c">
+      <Filter>Source Files\lib\celt</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\lib\libcelt\entcode.c">
+      <Filter>Source Files\lib\celt</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\lib\libcelt\entdec.c">
+      <Filter>Source Files\lib\celt</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\lib\libcelt\entenc.c">
+      <Filter>Source Files\lib\celt</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\lib\libcelt\header.c">
+      <Filter>Source Files\lib\celt</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\lib\libcelt\kfft_single.c">
+      <Filter>Source Files\lib\celt</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\lib\libcelt\kiss_fft.c">
+      <Filter>Source Files\lib\celt</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\lib\libcelt\laplace.c">
+      <Filter>Source Files\lib\celt</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\lib\libcelt\mathops.c">
+      <Filter>Source Files\lib\celt</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\lib\libcelt\modes.c">
+      <Filter>Source Files\lib\celt</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\lib\libcelt\pitch.c">
+      <Filter>Source Files\lib\celt</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\lib\libcelt\plc.c">
+      <Filter>Source Files\lib\celt</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\lib\libcelt\quant_bands.c">
+      <Filter>Source Files\lib\celt</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\lib\libcelt\rate.c">
+      <Filter>Source Files\lib\celt</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\lib\libcelt\static_modes_float.c">
+      <Filter>Source Files\lib\celt</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\lib\libcelt\vq.c">
+      <Filter>Source Files\lib\celt</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\lib\libcelt\vq_spu.c">
+      <Filter>Source Files\lib\celt</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\lib\libcelt\bands.c">
+      <Filter>Source Files\lib\celt</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\lib\libcelt\mdct_spu.c">
+      <Filter>Source Files\lib\celt</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\lib\libcelt\mdct2.c">
+      <Filter>Source Files\lib\celt</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\lib\tremor_lowmem\tremor_codebook_simd.c">
+      <Filter>Source Files\lib\tremor</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\lib\tremor_lowmem\tremor_dsp.c">
+      <Filter>Source Files\lib\tremor</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\lib\tremor_lowmem\tremor_dsp_simd.c">
+      <Filter>Source Files\lib\tremor</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\lib\tremor_lowmem\tremor_floor_lookup.c">
+      <Filter>Source Files\lib\tremor</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\lib\tremor_lowmem\tremor_floor1.c">
+      <Filter>Source Files\lib\tremor</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\lib\tremor_lowmem\tremor_info.c">
+      <Filter>Source Files\lib\tremor</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\lib\tremor_lowmem\tremor_mapping0.c">
+      <Filter>Source Files\lib\tremor</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\lib\tremor_lowmem\tremor_mdct_float.c">
+      <Filter>Source Files\lib\tremor</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\lib\tremor_lowmem\tremor_mdct_float_lookup.c">
+      <Filter>Source Files\lib\tremor</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\lib\tremor_lowmem\tremor_mdct_simd.c">
+      <Filter>Source Files\lib\tremor</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\lib\tremor_lowmem\tremor_res012.c">
+      <Filter>Source Files\lib\tremor</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\lib\tremor_lowmem\tremor_bitwise.c">
+      <Filter>Source Files\lib\tremor</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\lib\tremor_lowmem\tremor_bitwise_simd.c">
+      <Filter>Source Files\lib\tremor</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\lib\tremor_lowmem\tremor_codebook.c">
+      <Filter>Source Files\lib\tremor</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\lib\flac-1.2.1\src\libFLAC\bitwriter.c">
+      <Filter>Source Files\lib\flac</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\lib\flac-1.2.1\src\libFLAC\cpu.c">
+      <Filter>Source Files\lib\flac</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\lib\flac-1.2.1\src\libFLAC\crc.c">
+      <Filter>Source Files\lib\flac</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\lib\flac-1.2.1\src\libFLAC\fixed.c">
+      <Filter>Source Files\lib\flac</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\lib\flac-1.2.1\src\libFLAC\float.c">
+      <Filter>Source Files\lib\flac</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\lib\flac-1.2.1\src\libFLAC\format.c">
+      <Filter>Source Files\lib\flac</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\lib\flac-1.2.1\src\libFLAC\md5.c">
+      <Filter>Source Files\lib\flac</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\lib\flac-1.2.1\src\libFLAC\memory.c">
+      <Filter>Source Files\lib\flac</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\lib\flac-1.2.1\src\libFLAC\metadata_iterators.c">
+      <Filter>Source Files\lib\flac</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\lib\flac-1.2.1\src\libFLAC\metadata_object.c">
+      <Filter>Source Files\lib\flac</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\lib\flac-1.2.1\src\libFLAC\stream_decoder.c">
+      <Filter>Source Files\lib\flac</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\lib\flac-1.2.1\src\libFLAC\bitmath.c">
+      <Filter>Source Files\lib\flac</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\lib\flac-1.2.1\src\libFLAC\bitreader.c">
+      <Filter>Source Files\lib\flac</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\lib\flac-1.2.1\src\libFLAC\lpc2.c">
+      <Filter>Source Files\lib\flac</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\lib\flac-1.2.1\src\libFLAC\window2.c">
+      <Filter>Source Files\lib\flac</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\fmod_os_misc.cpp">
+      <Filter>Source Files\os</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\fmod_os_net.cpp">
+      <Filter>Source Files\os</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\fmod_output_dsound.cpp">
+      <Filter>Source Files\os</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\fmod_output_dsound_record.cpp">
+      <Filter>Source Files\os</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\MeteredSection.cpp">
+      <Filter>Source Files\os</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\fmod_os_output.cpp">
+      <Filter>Source Files\os</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\fmod_output_winmm.cpp">
+      <Filter>Source Files\os</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\fmod_output_wasapi.cpp">
+      <Filter>Source Files\os</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\asio\asiolist.cpp">
+      <Filter>Source Files\os\asio</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\fmod_output_asio.cpp">
+      <Filter>Source Files\os</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\asio\asiodrivers.cpp">
+      <Filter>Source Files\os\asio</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\asio\asio.cpp">
+      <Filter>Source Files\os\asio</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\lib\dlmalloc\dlmalloc.cpp">
+      <Filter>Source Files\lib\dlmalloc</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\lib\sfx\foreverb\aSfxDsp.cpp">
+      <Filter>Source Files\lib\sfx</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\lib\rsa\mpuint.cpp">
+      <Filter>Source Files\lib\rsa</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\lib\rsa\fmod_rsafile.cpp">
+      <Filter>Source Files\lib\rsa</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\fmod_dsp_winampplugin.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\fmod_codec_asf.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="..\resources\fmodex.rc">
+      <Filter>Resource Files</Filter>
+    </ResourceCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <Object Include="..\src\asm\fmod_codec_mpeg_asm.obj">
+      <Filter>Source Files\os\simd</Filter>
+    </Object>
+    <Object Include="..\src\asm\fmod_dsp_connection_asm.obj">
+      <Filter>Source Files\os\simd</Filter>
+    </Object>
+    <Object Include="..\src\asm\fmod_dsp_convert_asm.obj">
+      <Filter>Source Files\os\simd</Filter>
+    </Object>
+    <Object Include="..\src\asm\fmod_dsp_distortion_asm.obj">
+      <Filter>Source Files\os\simd</Filter>
+    </Object>
+    <Object Include="..\src\asm\fmod_dsp_resampler_linear_asm.obj">
+      <Filter>Source Files\os\simd</Filter>
+    </Object>
+    <Object Include="..\src\asm\fmod_os_misc_asm.obj">
+      <Filter>Source Files\os\simd</Filter>
+    </Object>
+  </ItemGroup>
+</Project>

@@ -1,0 +1,128 @@
+<LINK REL="stylesheet" HREF="styles.css">
+<HTML>
+<HEAD>
+<TITLE>Terminology / Basic Concepts.</TITLE>
+</HEAD>
+<BODY TOPMARGIN="0">
+<TABLE CLASS="buttonbarshade" CELLSPACING=0><TR><TD>&nbsp;</TD></TR></TABLE>
+<TABLE CLASS="buttonbartable" CELLSPACING=0>
+<TR ID="hdr"><TD CLASS="runninghead" NOWRAP>Firelight Technologies FMOD Ex</TD></TR>
+</TABLE>
+
+<H1>TERMINOLOGY / BASIC CONCEPTS.</H1>
+
+<h2>Introduction</h2>
+	Throughout FMOD documentation certain terms and concepts will be used.  This section will explain some of these to alleviate confusion.<br>
+	<br>
+	It is recommended when you see an API function highlighted as a link, that you check the API reference for more detail. 
+
+<h2>Samples vs bytes vs milliseconds</h2>
+	Within FMOD functions you will see references to PCM samples, bytes and milliseconds.<br>
+	To understand what the difference is a diagram has been provided to show how raw PCM sample data is stored in FMOD buffers.<br>
+	<br>
+	<center>
+	<img src = "sampledata.gif"></img>
+	</center>
+	In this diagram you will see that a stereo sound has its left/right data interleaved one after the other.<br>
+	<br>
+	<li>A left/right pair (a sound with 2 <b>channels</b>) is called a <b>sample</b>.
+	<li>Because this is made up of 16bit data, <b>1 sample = 4 bytes</b>.
+	<li>If the sample rate, or playback rate is 44.1khz, or 44100 samples per second, then <b>1 sample is 1/44100th of a second</b>, or <b>1/44th of a millisecond</b>.  Therefore 44100 samples = 1 second or 1000ms worth of data.
+	<br>
+	<br>
+	To convert between the different terminologies, the following formulas can be used.<br>
+	<br>
+	<li><b>ms</b> = samples * 1000 / samplerate.
+	<li><b>samples</b> = ms * samplerate / 1000.
+	<li><b>samplerate</b> = samples * 1000 / ms.
+	<li><b>bytes</b> = samples * bits * channels / 8.
+	<li><b>samples</b> = bytes * 8 / bits / channels.
+	<br>
+	<br>
+	Some functions like <a href="..\generated\FMOD_Sound_GetLength.html">Sound::getLength</a> provide the length in milliseconds, bytes and samples to avoid needing to do these calculations.<br>
+
+<h2>Sounds.  Samples vs compressed samples vs streams.</h2>
+	When a sound is loaded, it is either decompressed as a static sample into memory as PCM (samples), loaded into memory in its native format and decompressed at runtime (compressed samples), or streamed and decoded in realtime (in chunks) from an external media such as a harddisk or CD (streams).<br>
+	<br>
+	<li>"<b>Samples</b>" are good for small sounds that need to be played more than once at a time, for example sound effects.  These generally use little or no CPU to play back and can be hardware accelerated.  See <a href="..\generated\FMOD_MODE.html">FMOD_CREATESAMPLE</a>.
+	<li>"<b>Streams</b>" are good for large sounds that are too large to fit into memory and need to be streamed from disk into a small ringbuffer that FMOD manages.  These take a small amount of CPU and disk bandwidth based on the file format.  For example mp3 takes more cpu power to decode in real-time than a PCM decompressed wav file does.  A streaming sound can only be played once, not multiple times due to it only having 1 file handle per stream and 1 ringbuffer to decode into.  See <a href="..\generated\FMOD_MODE.html">FMOD_CREATESTREAM</a>.
+	<li>"<b>Compressed samples</b>" are a new advanced option that allows the user to load a certain compressed file format (such as IMA ADPCM, MP2, MP3 and XMA formats currently), and leave them compressed in memory without decompressing them.  They are software mixed on the CPU and don't have the 'once only' limitation of streams.  They take more cpu than a standard PCM sample, but actually less than a stream due to not doing any disk access and much smaller memory buffers. See <a href="..\generated\FMOD_MODE.html">FMOD_CREATECOMPRESSEDSAMPLE</a>.
+	<br>
+	<br>
+	You may notice "Sample" and "Stream" terminology is used here but there is no class name with this terminology in them.  That is because all FMOD APIs are now consolidated into one "<a href ="sound.html">Sound</a>" type.<br>
+	<b>By default <a href="..\generated\FMOD_System_CreateSound.html">System::createSound</a> will want to decode the whole sound fully into memory</b> (ie, as a decompressed sample).<br>
+	To have it stream in realtime and save memory, use the <a href="..\generated\FMOD_MODE.html">FMOD_CREATESTREAM</a> flag when creating a sound, or use the helper function <a href="..\generated\FMOD_System_CreateStream.html">System::createStream</a> which is essentially the same as <a href="..\generated\FMOD_System_CreateSound.html">System::createSound</a> but just has the <a href="..\generated\FMOD_MODE.html">FMOD_CREATESTREAM</a> flag added in automatically for you.<br>
+	To make a compressed sample use <a href="..\generated\FMOD_System_CreateSound.html">System::createSound</a> with <a href="..\generated\FMOD_MODE.html">FMOD_CREATECOMPRESSEDSAMPLE</a>.<br>
+
+<h2>Hardware vs Software</h2>
+	FMOD Ex has its support for either hardware accelerated sound playback, via DirectSound or console hardware API's, but FMOD also has its own fallback software mixing mechanism.<br>
+        <b>Note:</b> Only Windows with a high spec soundcard, PS2, PSP, and Wii support FMOD_HARDWARE.<br>
+	With hardware and software based sounds comes certain features and trade-offs when they are used.<br>
+	Hardware sounds (created with <a href="..\generated\FMOD_MODE.html">FMOD_HARDWARE</a> usually have lower CPU impact, have lower latency, and can get access to hardware reverb like EAX4 for example.<br>
+	Hardware sounds are also limited in some ways, for example due to DirectSound limitations on Windows for example, arbitrary loop points are not supported with static samples (it is either loop the whole sound, or don't loop the sample), and non reverb effects cannot be played on them (ie chorus, distortion, lowpass etc).<br>
+	<br>
+	Software sounds (created with <a href="..\generated\FMOD_MODE.html">FMOD_SOFTWARE</a> sometimes have higher CPU impact, but can do much more, for example complex looping, realtime analysis, effects and sample accurate synchronization.<br>
+	<br>
+	<b>Hardware vs Software.</b><br>
+	<br>
+	<u>Hardware Pros.</u><br>
+	<br>
+	<li>Usually lower latency. (Although on consoles or ASIO output in windows, using FMOD_SOFTWARE can have extremely low latency as low as 2-5ms)
+	<li>Less CPU time. (Although on Windows software is a lot faster due to bad hardware sound card driver design, and inefficiencies in the DirectSound API).
+	<li>On Windows, access to EAX2, EAX3, EAX4, I3DL2 reverb per voice.  (FMOD Ex has its own high quality I3DL2 reverb solution in software, but may not be as flexible or have the quality of EAX4 for example.).
+	<li>Free hardware obstruction / occlusion (this is usually equivalent to a lowpass filter or reverb attenuation which can also be performed in software at some expense to the CPU), but only on EAX compatible sound cards on Windows.  FMOD_SOFTWARE is cross platform.
+	<li>On PS2, PSP, XBox, GameCube, Wii, hardware voices can play back ADPCM compressed sound data with no cpu hit.
+	<li>On a limited number of soundcards, hardware 3d sounds will be realtime encoded into an AC3 Dolby Digital stream via a digital / optical output on the card so an amplifier can play it in 3D surround sound.  FMOD software mixing now supports 5.1 and 7.1 mixing at slightly higher CPU expense, and will work via analog outputs such as soundcards with 3 stereo jacks to run to a 5.1 speaker setup.
+	<br>
+	<br>
+	<u>Hardware Cons.</u><br>
+	<br>
+	<li>No point to point looping on win32.  XBox and GameCube allow point to point looping and PS2 only allows loopstart, so therefore cross platform compatibility cannot be assured.
+	<li>No access to hardware effects per voice.  Most PC sound cards and consoles do not support hardware accelerated effects such as lowpass, distortion, flange, chorus etc.
+	<li>No loop count control.  A sound can only be looped infinitely or not at all.
+	<li>Inconsistent feature support, for example a PS2 does not support EAX reverb, and 3d sound implementations always sound different.
+    <li>Sometimes a lot slower than FMOD software mixing on Windows.  Virtual voices that make a lot of state changes when swapping in and out can be very expensive in hardware (noticable framerate drops), but for free in software.
+	<br>
+	<br>
+	<u>Software Pros.</u><br>
+	<br>
+	<li>Consistent sound on every platform, there is no variation in playback.
+	<li>Sample accurate synchronization callbacks and events.
+	<li>Compressed sample playback support without using streams.
+	<li>Cross platform reverb.
+	<li>Complex looping and loop counts.
+	<li>Reverse sample playback.
+	<li>Spectrum analysis.
+	<li>Filters per channel or for the global mix, to perform effects such as lowpass, distortion, flange, chorus etc.
+	<li>Complex DSP network construction for realtime sound synthesis.
+	<li>Access to final mix buffer to allow analyzing, drawing to screen, or saving to file.
+	<br>
+	<br>
+	<u>Software Cons.</u><br>
+	<br>
+	<li>Latency on some sound devices (such as win32 waveout output) can be high.
+	<li>Memory usage is higher due to allocation of mix units and mix buffers, or simply the fact of having to store sounds in main ram rather than sound ram. (becoming less relevant these days).
+
+<h2>Channels and sounds.</h2>
+	When you have loaded your sounds, you will want to play them.  When you play them you will use System::playSound, which will return you a pointer to a Channel / FMOD_CHANNEL handle.<br>
+	The index that <a href="..\generated\FMOD_System_PlaySound.html">System::playSound</a> requires is generally recommended to always be <a href="..\generated\FMOD_CHANNELINDEX.html">FMOD_CHANNEL_FREE</a>.  This will mean FMOD will choose a non playing channel for you to play on.<br>
+
+<h2>2D vs 3D.</h2>
+	A 3D sound <b>source</b> is a channel that has a position and a velocity.  When a 3D channel is playing, its volume, speaker placement and pitch will be affected automatically based on the relation to the <b>listener</b>.<br>
+	A <b>listener</b> is the player, or the game camera.  It has a position, velocity like a sound <b>source</b>, but it also has an <i>orientation</i>.<br>
+	<br>
+	The <b>listener</b> and the <b>source</b> distance from each other determine the <i>volume</i>.<br>
+	The <b>listener</b> and the <b>source</b> relative velocity determines the <i>pitch</i> (doppler effect).<br>
+	The orientation of the <b>listener</b> to the <b>source</b> determines the <i>pan</i> or <i>speaker placement</i>.<br>
+	<br>
+	A 2D sound is simply different in that it is not affected by the 3D sound <b>listener</b>, and does not have doppler or attenuation or speaker placement affected by it.
+	<br>
+	A 2D sound can call <a href="..\generated\FMOD_Channel_SetSpeakerMix.html">Channel::setSpeakerMix</a>, <a href="..\generated\FMOD_Channel_SetSpeakerLevels.html">Channel::setSpeakerLevels</a> or <a href="..\generated\FMOD_Channel_SetPan.html">Channel::setPan</a>, whereas a 3D sound cannot.<br>
+	A 3D sound can call any function with the word <b>3D</b> in the function name, whereas a 2D sound cannot.<br>
+	<br>
+	For a more detailed description of 3D sound, read the tutorial in the documentation on 3D sound.<br>
+
+<P>
+&nbsp;<P>
+</BODY>
+</HTML>
